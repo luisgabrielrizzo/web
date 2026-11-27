@@ -16,7 +16,24 @@ function parsearNumero(valor) {
     return isNaN(num) ? 0 : Math.round(num * 100) / 100;
 }
 
-function armarAsiento(datos) {
+function validarYFormatearCuit(cuitRaw) {
+    const digitos = String(cuitRaw || "").replace(/\D/g, "");
+    if (digitos.length !== 11) {
+        return { cuit: cuitRaw || "No detectado", cuitValido: false };
+    }
+    const pesos = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+    let suma = 0;
+    for (let i = 0; i < 10; i++) {
+        suma += parseInt(digitos[i], 10) * pesos[i];
+    }
+    const resto = suma % 11;
+    const verificadorEsperado = resto === 0 ? 0 : resto === 1 ? 9 : 11 - resto;
+    const valido = verificadorEsperado === parseInt(digitos[10], 10);
+    const formateado = `${digitos.slice(0, 2)}-${digitos.slice(2, 10)}-${digitos.slice(10)}`;
+    return { cuit: formateado, cuitValido: valido };
+}
+
+function armarAsientoYBalanceo(datos) {
     const asiento = [];
     const esFacturaA = /factura\s*a/i.test(datos.tipoComprobante);
 
@@ -36,7 +53,19 @@ function armarAsiento(datos) {
         asiento.push({ cuenta: "Proveedores / Caja", debe: 0, haber: datos.total });
     }
 
-    return asiento;
+    const totalDebe = Math.round(asiento.reduce((acc, a) => acc + (a.debe || 0), 0) * 100) / 100;
+    const totalHaber = Math.round(asiento.reduce((acc, a) => acc + (a.haber || 0), 0) * 100) / 100;
+    const diferencia = Math.round((totalDebe - totalHaber) * 100) / 100;
+
+    return {
+        asiento,
+        balanceo: {
+            totalDebe,
+            totalHaber,
+            diferencia,
+            balanceado: Math.abs(diferencia) < 0.01 && totalDebe > 0
+        }
+    };
 }
 
 export async function onRequestPost(context) {
@@ -54,9 +83,9 @@ export async function onRequestPost(context) {
         const prompt = `Extraé únicamente los datos de esta factura o ticket argentino. Completá estas 9 líneas exactas sin agregar explicaciones:
 
 RAZON_SOCIAL: [Nombre de la empresa emisora]
-CUIT: [XX-XXXXXXXX-X]
+CUIT: [11 dígitos del CUIT del emisor]
 TIPO: [Factura A / Factura B / Factura C / Ticket]
-NUMERO: [Punto de venta y número]
+NUMERO: [Punto de venta y número completo, formato 00001-00012345]
 FECHA: [DD/MM/AAAA]
 NETO: [Importe Subtotal o Neto Gravado, solo número]
 IVA: [Importe de IVA, solo número, 0 si no discrimina]
@@ -82,6 +111,7 @@ TOTAL: [Importe Total final, solo número]`;
         const resultado = {
             razonSocial: "No detectado",
             cuit: "No detectado",
+            cuitValido: false,
             tipoComprobante: "Comprobante",
             numeroComprobante: "",
             fecha: "-",
@@ -89,7 +119,8 @@ TOTAL: [Importe Total final, solo número]`;
             iva: 0,
             otrosTributos: 0,
             total: 0,
-            asientoSugerido: []
+            asientoSugerido: [],
+            balanceo: { totalDebe: 0, totalHaber: 0, diferencia: 0, balanceado: false }
         };
 
         for (const linea of rawText.split("\n")) {
@@ -101,7 +132,11 @@ TOTAL: [Importe Total final, solo número]`;
             const valor = limpia.slice(idx + 1).trim();
 
             if (clave.includes("RAZON")) resultado.razonSocial = valor;
-            else if (clave === "CUIT") resultado.cuit = valor;
+            else if (clave === "CUIT") {
+                const { cuit, cuitValido } = validarYFormatearCuit(valor);
+                resultado.cuit = cuit;
+                resultado.cuitValido = cuitValido;
+            }
             else if (clave === "TIPO") resultado.tipoComprobante = valor;
             else if (clave.includes("NUMERO") || clave.includes("NÚMERO")) resultado.numeroComprobante = valor;
             else if (clave === "FECHA") resultado.fecha = valor;
@@ -111,14 +146,16 @@ TOTAL: [Importe Total final, solo número]`;
             else if (clave === "TOTAL") resultado.total = parsearNumero(valor);
         }
 
-        // Validación matemática: si faltó el Neto pero tenemos Total, lo calculamos por diferencia
+        // Si faltó el Neto pero tenemos Total, lo calculamos por diferencia
         if (resultado.netoGravado === 0 && resultado.total > 0) {
             const calculado = resultado.total - resultado.iva - resultado.otrosTributos;
             resultado.netoGravado = calculado > 0 ? Math.round(calculado * 100) / 100 : resultado.total;
         }
 
-        // Armamos el asiento contable de forma determinística (siempre balanceado)
-        resultado.asientoSugerido = armarAsiento(resultado);
+        // Armamos el asiento y calculamos sumas iguales (balanceo)
+        const { asiento, balanceo } = armarAsientoYBalanceo(resultado);
+        resultado.asientoSugerido = asiento;
+        resultado.balanceo = balanceo;
 
         return new Response(JSON.stringify(resultado), {
             headers: { "Content-Type": "application/json" }
