@@ -680,7 +680,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
 
                 <!-- CONTROLES DE CARGA Y DEMOS -->
-                <div class="panel-box" style="margin-bottom: 24px;">
+                <div class="panel-box" style="margin-bottom: 20px;">
                     <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
                             <input type="file" id="inputForense" accept=".xlsx,.xls,.csv" style="display: none;" onchange="procesarArchivoForense(event)" />
@@ -696,10 +696,34 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
                         <small id="forense-archivo-info" style="color: var(--texto-suave);">Ningún archivo cargado aún</small>
                     </div>
+
+                    <!-- SELECTOR DE COLUMNAS (SE MUESTRA AL SUBIR EXCEL/CSV REAL) -->
+                    <div id="forense-selector-cols" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde);">
+                        <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
+                            <div class="input-grupo" style="flex: 1; min-width: 200px;">
+                                <label>Columna de Importes (Obligatoria)</label>
+                                <select id="sel-col-importe"></select>
+                            </div>
+                            <div class="input-grupo" style="flex: 1; min-width: 200px;">
+                                <label>Columna de Fechas (Opcional — Fines de semana)</label>
+                                <select id="sel-col-fecha"></select>
+                            </div>
+                            <button onclick="analizarColumnasSeleccionadas()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); margin: 0; height: 44px;">
+                                <i class="fa-solid fa-play"></i> Ejecutar Auditoría
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- RESULTADOS (OCULTO HASTA ANALIZAR) -->
                 <div id="forense-resultados" style="display: none;">
+                    <!-- BARRA DE EXPORTACIÓN -->
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+                        <button onclick="exportarPapelDeTrabajo()" class="btn-calc" style="background: linear-gradient(135deg, #0F172A, #1E293B); margin: 0; font-size: 0.9rem; padding: 10px 18px;">
+                            <i class="fa-solid fa-file-arrow-down" style="color: #10b981;"></i> Exportar Papel de Trabajo (.xlsx)
+                        </button>
+                    </div>
+
                     <!-- KPIs DE RIESGO -->
                     <div class="kpi-grid">
                         <div class="kpi-card" id="kpi-riesgo-card">
@@ -720,7 +744,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <div class="kpi-card">
                             <small>Alertas Detectadas</small>
                             <div class="valor" id="forense-alertas-num">0</div>
-                            <div class="sub" id="forense-alertas-sub">Redondos / Duplicados / Outliers</div>
+                            <div class="sub" id="forense-alertas-sub">Redondos / Duplicados / Outliers / Finde</div>
                         </div>
                     </div>
 
@@ -1402,28 +1426,65 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
     };
 
-    // 11. MOTOR DE AUDITORÍA FORENSE (LEY DE BENFORD + ANOMALÍAS)
+// 11. MOTOR DE AUDITORÍA FORENSE PRO (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
     let graficoBenfordInst = null;
+    let forenseFilasRaw = [];
+    let forenseEncabezados = [];
+    let ultimoInformeForense = null;
+
+    function parsearFechaExcel(valor) {
+        if (!valor) return null;
+        if (typeof valor === 'number' && valor > 20000 && valor < 60000) {
+            return new Date(Math.round((valor - 25569) * 86400 * 1000));
+        }
+        const str = String(valor).trim();
+        // Formato DD/MM/YYYY o DD-MM-YYYY
+        const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        if (m) {
+            const anio = m[3].length === 2 ? 2000 + parseInt(m[3], 10) : parseInt(m[3], 10);
+            return new Date(anio, parseInt(m[2], 10) - 1, parseInt(m[1], 10));
+        }
+        const d = new Date(str);
+        return isNaN(d.getTime()) ? null : d;
+    }
 
     window.cargarDemoForense = function(tipo) {
-        const importes = [];
+        document.getElementById('forense-selector-cols').style.display = 'none';
+        const registros = [];
+        const baseFecha = new Date(2026, 9, 1);
+
         if (tipo === 'limpio') {
             for (let i = 0; i < 350; i++) {
-                const val = Math.pow(10, 2 + Math.random() * 3.5);
-                importes.push(Math.round(val * 100) / 100);
+                const val = Math.round(Math.pow(10, 2 + Math.random() * 3.5) * 100) / 100;
+                const d = new Date(baseFecha.getTime() + (i % 28) * 86400000);
+                if (d.getDay() === 0) d.setDate(d.getDate() + 1);
+                if (d.getDay() === 6) d.setDate(d.getDate() + 2);
+                registros.push({ fila: i + 2, importe: val, fecha: d, raw: { Nro: i + 1, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
             }
             document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Compras Normales (350 reg.)";
         } else {
             for (let i = 0; i < 180; i++) {
-                const val = Math.pow(10, 2.5 + Math.random() * 2.5);
-                importes.push(Math.round(val * 100) / 100);
+                const val = Math.round(Math.pow(10, 2.5 + Math.random() * 2.5) * 100) / 100;
+                const d = new Date(baseFecha.getTime() + (i % 28) * 86400000);
+                registros.push({ fila: i + 2, importe: val, fecha: d, raw: { Nro: i + 1, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
             }
-            for (let i = 0; i < 90; i++) importes.push(95000 + Math.floor(Math.random() * 4900));
-            for (let i = 0; i < 60; i++) importes.push((Math.floor(Math.random() * 8) + 2) * 10000);
-            for (let i = 0; i < 20; i++) importes.push(48750.50);
+            for (let i = 0; i < 90; i++) {
+                const val = 95000 + Math.floor(Math.random() * 4900);
+                const d = new Date(2026, 9, 18); // Domingo
+                registros.push({ fila: 182 + i, importe: val, fecha: d, raw: { Nro: 181 + i, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
+            }
+            for (let i = 0; i < 60; i++) {
+                const val = (Math.floor(Math.random() * 8) + 2) * 10000;
+                const d = new Date(2026, 9, 14);
+                registros.push({ fila: 272 + i, importe: val, fecha: d, raw: { Nro: 271 + i, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
+            }
+            for (let i = 0; i < 20; i++) {
+                const d = new Date(2026, 9, 20);
+                registros.push({ fila: 332 + i, importe: 48750.50, fecha: d, raw: { Nro: 331 + i, Fecha: d.toLocaleDateString('es-AR'), Importe: 48750.50 } });
+            }
             document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Posible Fraude / Manipulación (350 reg.)";
         }
-        ejecutarAuditoriaForense(importes);
+        ejecutarAuditoriaForense(registros, document.getElementById('forense-archivo-info').innerText);
     };
 
     window.procesarArchivoForense = function(event) {
@@ -1437,21 +1498,30 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 const data = new Uint8Array(e.target.result);
                 const workbook = XLSX.read(data, { type: 'array' });
                 const hoja = workbook.Sheets[workbook.SheetNames[0]];
-                const filas = XLSX.utils.sheet_to_json(hoja, { header: 1 });
+                const filas = XLSX.utils.sheet_to_json(hoja, { header: 1, defval: '' });
 
-                const importes = [];
-                filas.forEach(fila => {
-                    fila.forEach(celda => {
-                        let num = typeof celda === 'number' ? celda : parseFloat(String(celda || '').replace(/[^0-9.-]/g, ''));
-                        if (!isNaN(num) && num >= 10) importes.push(Math.abs(num));
-                    });
-                });
-
-                if (importes.length < 15) {
-                    alert("Se necesitan al menos 15 importes numéricos en el archivo para aplicar la Ley de Benford.");
+                if (filas.length < 2) {
+                    alert("El archivo está vacío o no tiene suficientes filas.");
                     return;
                 }
-                ejecutarAuditoriaForense(importes);
+
+                forenseEncabezados = filas[0].map((h, idx) => String(h || `Columna ${idx + 1}`).trim());
+                forenseFilasRaw = filas.slice(1);
+
+                const selImp = document.getElementById('sel-col-importe');
+                const selFec = document.getElementById('sel-col-fecha');
+                selImp.innerHTML = '';
+                selFec.innerHTML = '<option value="-1">-- No analizar fechas --</option>';
+
+                forenseEncabezados.forEach((nombre, idx) => {
+                    selImp.innerHTML += `<option value="${idx}">${nombre}</option>`;
+                    selFec.innerHTML += `<option value="${idx}">${nombre}</option>`;
+                    if (/total|importe|monto|haber|debe|neto/i.test(nombre)) selImp.value = idx;
+                    if (/fecha|date|emisi/i.test(nombre)) selFec.value = idx;
+                });
+
+                document.getElementById('forense-selector-cols').style.display = 'block';
+                analizarColumnasSeleccionadas();
             } catch (err) {
                 alert("No se pudo leer el archivo: " + err.message);
             }
@@ -1459,11 +1529,43 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         reader.readAsArrayBuffer(file);
     };
 
-    function ejecutarAuditoriaForense(importes) {
+    window.analizarColumnasSeleccionadas = function() {
+        const idxImp = parseInt(document.getElementById('sel-col-importe').value, 10);
+        const idxFec = parseInt(document.getElementById('sel-col-fecha').value, 10);
+        const registros = [];
+
+        forenseFilasRaw.forEach((fila, i) => {
+            const valRaw = fila[idxImp];
+            let num = typeof valRaw === 'number'
+                ? valRaw
+                : parseFloat(String(valRaw || '').replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, ''));
+
+            if (!isNaN(num) && Math.abs(num) >= 10) {
+                const objRaw = {};
+                forenseEncabezados.forEach((h, j) => objRaw[h] = fila[j]);
+                registros.push({
+                    fila: i + 2,
+                    importe: Math.abs(num),
+                    fecha: idxFec >= 0 ? parsearFechaExcel(fila[idxFec]) : null,
+                    raw: objRaw
+                });
+            }
+        });
+
+        if (registros.length < 15) {
+            alert("La columna elegida tiene menos de 15 importes válidos. Probá seleccionando otra columna.");
+            return;
+        }
+        ejecutarAuditoriaForense(registros, document.getElementById('forense-archivo-info').innerText);
+    };
+
+    function ejecutarAuditoriaForense(registros, nombreFuente) {
         document.getElementById('forense-resultados').style.display = 'block';
-        const n = importes.length;
+        const n = registros.length;
+        const importes = registros.map(r => r.importe);
         const sumaTotal = importes.reduce((a, b) => a + b, 0);
 
+        // 1. Ley de Benford
         const conteo = Array(10).fill(0);
         importes.forEach(v => {
             const primerDigito = parseInt(String(v).replace(/[^1-9]/g, '')[0], 10);
@@ -1482,29 +1584,64 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const mad = sumaDesvios / 9;
 
         let madLabel = "Conformidad Alta", madColor = "#10b981", riesgoBenford = 10;
-        if (mad > 0.015) { madLabel = "No Conforme (Alerta)"; madColor = "#ef4444"; riesgoBenford = 50; }
-        else if (mad > 0.012) { madLabel = "Conformidad Marginal"; madColor = "#f59e0b"; riesgoBenford = 30; }
+        if (mad > 0.015) { madLabel = "No Conforme (Alerta)"; madColor = "#ef4444"; riesgoBenford = 45; }
+        else if (mad > 0.012) { madLabel = "Conformidad Marginal"; madColor = "#f59e0b"; riesgoBenford = 25; }
         else if (mad > 0.006) { madLabel = "Conformidad Aceptable"; madColor = "#0891B2"; riesgoBenford = 15; }
 
-        const redondos = importes.filter(v => v >= 1000 && v % 1000 === 0);
-        const pctRedondos = (redondos.length / n) * 100;
-
+        // 2. Anomalías (Redondos, Duplicados, Outliers, Fines de semana)
         const freq = {};
-        importes.forEach(v => { const k = v.toFixed(2); freq[k] = (freq[k] || 0) + 1; });
+        registros.forEach(r => { const k = r.importe.toFixed(2); freq[k] = (freq[k] || 0) + 1; });
         const duplicados = Object.entries(freq).filter(([_, c]) => c >= 3).sort((a, b) => b[1] - a[1]);
 
         const media = sumaTotal / n;
         const desvStd = Math.sqrt(importes.reduce((a, b) => a + Math.pow(b - media, 2), 0) / n);
-        const outliers = importes.filter(v => desvStd > 0 && Math.abs((v - media) / desvStd) > 3);
 
-        const riesgoRedondos = pctRedondos > 15 ? 25 : pctRedondos > 8 ? 10 : 0;
-        const riesgoDup = duplicados.length > 0 ? Math.min(25, duplicados.length * 8) : 0;
-        const score = Math.min(100, riesgoBenford + riesgoRedondos + riesgoDup);
+        const sospechosos = [];
+        let cantRedondos = 0, cantOutliers = 0, cantFinde = 0;
+
+        registros.forEach(r => {
+            const motivos = [];
+            if (r.importe >= 1000 && r.importe % 1000 === 0) { cantRedondos++; motivos.push("Importe Redondo"); }
+            if (freq[r.importe.toFixed(2)] >= 3) { motivos.push(`Duplicado (${freq[r.importe.toFixed(2)]}x)`); }
+            if (desvStd > 0 && Math.abs((r.importe - media) / desvStd) > 3) { cantOutliers++; motivos.push("Outlier (>3σ)"); }
+            if (r.fecha && (r.fecha.getDay() === 0 || r.fecha.getDay() === 6)) { cantFinde++; motivos.push("Fin de Semana"); }
+
+            if (motivos.length > 0) {
+                sospechosos.push({ Fila_Excel: r.fila, ...r.raw, Alertas_Auditoria: motivos.join(" | ") });
+            }
+        });
+
+        const pctRedondos = (cantRedondos / n) * 100;
+        const pctFinde = (cantFinde / n) * 100;
+
+        // 3. Scoring de Riesgo (0 a 100)
+        const riesgoRedondos = pctRedondos > 15 ? 20 : pctRedondos > 8 ? 10 : 0;
+        const riesgoDup = duplicados.length > 0 ? Math.min(20, duplicados.length * 7) : 0;
+        const riesgoFinde = pctFinde > 5 ? 15 : cantFinde > 0 ? 5 : 0;
+        const score = Math.min(100, riesgoBenford + riesgoRedondos + riesgoDup + riesgoFinde);
 
         let scoreLabel = "Riesgo Bajo", scoreColor = "#10b981";
         if (score >= 60) { scoreLabel = "Riesgo Alto — Requiere Revisión"; scoreColor = "#ef4444"; }
         else if (score >= 30) { scoreLabel = "Riesgo Moderado"; scoreColor = "#f59e0b"; }
 
+        // Guardamos el resumen para el botón de Exportar Papel de Trabajo
+        ultimoInformeForense = {
+            fuente: nombreFuente,
+            fechaAnalisis: new Date().toLocaleString('es-AR'),
+            registros: n,
+            sumaTotal,
+            score,
+            scoreLabel,
+            mad,
+            madLabel,
+            cantRedondos,
+            cantOutliers,
+            cantFinde,
+            cantDuplicados: duplicados.length,
+            sospechosos
+        };
+
+        // 4. Actualizar KPIs
         document.getElementById('forense-riesgo-score').innerText = `${score} / 100`;
         document.getElementById('forense-riesgo-score').style.color = scoreColor;
         document.getElementById('forense-riesgo-label').innerText = scoreLabel;
@@ -1518,27 +1655,32 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('forense-mad-label').innerText = madLabel;
         document.getElementById('forense-mad-label').style.color = madColor;
 
-        const totalAlertas = (pctRedondos > 10 ? 1 : 0) + duplicados.length + (outliers.length > 0 ? 1 : 0) + (mad > 0.015 ? 1 : 0);
+        const totalAlertas = (pctRedondos > 10 ? 1 : 0) + duplicados.length + (cantOutliers > 0 ? 1 : 0) + (mad > 0.015 ? 1 : 0) + (cantFinde > 0 ? 1 : 0);
         document.getElementById('forense-alertas-num').innerText = totalAlertas;
 
+        // 5. Renderizar Hallazgos
         const hallazgos = [];
         if (mad > 0.015) {
             hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Desvío Crítico de Benford</div><div class="vencimiento-item-titulo">MAD de ${mad.toFixed(4)} supera el umbral de 0.015. Posible fraccionamiento o manipulación manual.</div></div></div>`);
         }
+        if (cantFinde > 0) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ec4899;"><div><div class="vencimiento-item-dia" style="color: #ec4899;">Registros en Fines de Semana: ${cantFinde} (${pctFinde.toFixed(1)}%)</div><div class="vencimiento-item-titulo">Movimientos fechados en sábados o domingos. Verificar autorización y respaldo.</div></div></div>`);
+        }
         if (pctRedondos > 10) {
-            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #f59e0b;"><div><div class="vencimiento-item-dia" style="color: #f59e0b;">Exceso de Importes Redondos (${pctRedondos.toFixed(1)}%)</div><div class="vencimiento-item-titulo">Se detectaron ${redondos.length} registros múltiplos exactos de $1.000.</div></div></div>`);
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #f59e0b;"><div><div class="vencimiento-item-dia" style="color: #f59e0b;">Exceso de Importes Redondos (${pctRedondos.toFixed(1)}%)</div><div class="vencimiento-item-titulo">Se detectaron ${cantRedondos} registros múltiplos exactos de $1.000.</div></div></div>`);
         }
         duplicados.slice(0, 4).forEach(([monto, veces]) => {
             hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Posible Duplicación: ${fmtMoneda(parseFloat(monto))}</div><div class="vencimiento-item-titulo">El mismo importe exacto se repite ${veces} veces en la muestra.</div></div></div>`);
         });
-        if (outliers.length > 0) {
-            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #8b5cf6;"><div><div class="vencimiento-item-dia" style="color: #8b5cf6;">Valores Extremos (Outliers): ${outliers.length}</div><div class="vencimiento-item-titulo">Importes que superan 3 desvíos estándar (máx: ${fmtMoneda(Math.max(...outliers))}).</div></div></div>`);
+        if (cantOutliers > 0) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #8b5cf6;"><div><div class="vencimiento-item-dia" style="color: #8b5cf6;">Valores Extremos (Outliers): ${cantOutliers}</div><div class="vencimiento-item-titulo">Importes que superan 3 desvíos estándar respecto a la media.</div></div></div>`);
         }
         if (hallazgos.length === 0) {
             hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #10b981;"><div><div class="vencimiento-item-dia" style="color: #10b981;">Sin Anomalías Significativas</div><div class="vencimiento-item-titulo">La muestra respeta la Ley de Benford y no presenta concentraciones inusuales.</div></div></div>`);
         }
         document.getElementById('forense-lista-hallazgos').innerHTML = hallazgos.join('');
 
+        // 6. Gráfico Chart.js
         const ctx = document.getElementById('graficoBenford');
         if (ctx && typeof Chart !== 'undefined') {
             if (graficoBenfordInst) graficoBenfordInst.destroy();
@@ -1547,32 +1689,47 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 data: {
                     labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
                     datasets: [
-                        {
-                            label: 'Observado (%)',
-                            data: observadoPct,
-                            backgroundColor: 'rgba(8, 145, 178, 0.75)',
-                            borderRadius: 6
-                        },
-                        {
-                            label: 'Ley de Benford (%)',
-                            data: benfordEsperado.slice(1),
-                            type: 'line',
-                            borderColor: '#ef4444',
-                            backgroundColor: '#ef4444',
-                            borderWidth: 2.5,
-                            tension: 0.3,
-                            pointRadius: 4
-                        }
+                        { label: 'Observado (%)', data: observadoPct, backgroundColor: 'rgba(8, 145, 178, 0.75)', borderRadius: 6 },
+                        { label: 'Ley de Benford (%)', data: benfordEsperado.slice(1), type: 'line', borderColor: '#ef4444', backgroundColor: '#ef4444', borderWidth: 2.5, tension: 0.3, pointRadius: 4 }
                     ]
                 },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    scales: { y: { beginAtZero: true, title: { display: true, text: 'Frecuencia (%)' } } }
-                }
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: 'Frecuencia (%)' } } } }
             });
         }
     }
+
+    window.exportarPapelDeTrabajo = function() {
+        if (!ultimoInformeForense || typeof XLSX === 'undefined') return;
+        const inf = ultimoInformeForense;
+
+        const wb = XLSX.utils.book_new();
+        const resumenRows = [
+            ["PAPEL DE TRABAJO — AUDITORÍA FORENSE (LEY DE BENFORD)"],
+            ["Elaborado por:", "Luis Gabriel Rizzo — Contador Público"],
+            ["Fecha de Análisis:", inf.fechaAnalisis],
+            ["Fuente Analizada:", inf.fuente],
+            [],
+            ["INDICADOR", "RESULTADO", "OBSERVACIÓN"],
+            ["Índice de Riesgo", `${inf.score} / 100`, inf.scoreLabel],
+            ["Registros Analizados", inf.registros, "Población total procesada"],
+            ["Suma Total ($)", inf.sumaTotal, ""],
+            ["Conformidad Benford (MAD)", Number(inf.mad.toFixed(4)), inf.madLabel],
+            ["Importes Redondos (múltiplos $1.000)", inf.cantRedondos, ""],
+            ["Registros en Fines de Semana", inf.cantFinde, ""],
+            ["Valores Extremos (Outliers >3σ)", inf.cantOutliers, ""],
+            ["Grupos de Importes Duplicados", inf.cantDuplicados, "Repetidos 3 o más veces"]
+        ];
+
+        const wsResumen = XLSX.utils.aoa_to_sheet(resumenRows);
+        XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen_Auditoria");
+
+        const wsSospechosos = inf.sospechosos.length > 0
+            ? XLSX.utils.json_to_sheet(inf.sospechosos)
+            : XLSX.utils.aoa_to_sheet([["Sin partidas con alertas detectadas en la muestra."]]);
+        XLSX.utils.book_append_sheet(wb, wsSospechosos, "Partidas_Sospechosas");
+
+        XLSX.writeFile(wb, `Papel_Trabajo_Forense_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    };
 </script>
 </body>
 </html>
