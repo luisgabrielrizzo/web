@@ -9,554 +9,878 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luis Gabriel Rizzo | Contador Público</title>
-    <meta name="description" content="CV profesional de Luis Gabriel Rizzo, Contador Público y Auditor Externo radicado en Salta." />
+    <title>Luis Gabriel Rizzo | Hub Contable & Perfil Profesional</title>
+    <meta name="description" content="Hub contable interactivo y CV profesional de Luis Gabriel Rizzo, Contador Público y Auditor Externo en Salta." />
     <link rel="icon" type="image/jpeg" href="/fotoperfil.jpg" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
     <style>
-        :root { 
-            --azul-corporativo: #0F172A; 
-            --azul-claro: #0891B2;       
-            --celeste-acento: #06B6D4;   
-            --dorado: #f59e0b;           
-            --verde-exito: #10b981;      
-            --gris-fondo: #F8FAFC;       
-            --texto-principal: #334155;  
+        :root {
+            --azul-corporativo: #0F172A;
+            --azul-claro: #0891B2;
+            --celeste-acento: #06B6D4;
+            --violeta: #8b5cf6;
+            --dorado: #f59e0b;
+            --verde-exito: #10b981;
+            --gris-fondo: #F1F5F9;
+            --superficie: #FFFFFF;
+            --borde: #E2E8F0;
+            --texto-principal: #334155;
+            --texto-suave: #64748B;
             --fuente-titulos: 'Inter', sans-serif;
             --fuente-textos: 'Roboto', sans-serif;
         }
-        
-        /* MICRO-DETALLES VISUALES FINTECH */
-        ::-webkit-scrollbar { width: 12px; }
-        ::-webkit-scrollbar-track { background: var(--gris-fondo); }
-        ::-webkit-scrollbar-thumb { background: var(--azul-claro); border-radius: 10px; border: 3px solid var(--gris-fondo); }
-        ::-webkit-scrollbar-thumb:hover { background: var(--celeste-acento); }
-        ::selection { background: var(--celeste-acento); color: #ffffff; }
-        ::-moz-selection { background: var(--celeste-acento); color: #ffffff; }
 
+        * { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { font-family: var(--fuente-textos); line-height: 1.6; margin: 0; padding: 0; color: var(--texto-principal); background-color: var(--gris-fondo); overflow-x: hidden; transition: background-color 0.3s; }
-        h1, h2, h3, h4 { font-family: var(--fuente-titulos); }
-        
-        /* CABECERA SEGURA Y NODOS */
-        header { 
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(8, 145, 178, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
-            color: #fff; padding: 140px 20px 100px; text-align: center; position: relative; overflow: hidden; transition: all 0.3s;
+        body {
+            font-family: var(--fuente-textos);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: var(--texto-principal);
+            background-color: var(--gris-fondo);
+            overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
         }
-        
+        h1, h2, h3, h4 { font-family: var(--fuente-titulos); margin-top: 0; }
+
+        ::-webkit-scrollbar { width: 10px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--gris-fondo); }
+        ::-webkit-scrollbar-thumb { background: var(--azul-claro); border-radius: 10px; }
+
+        /* ================= LAYOUT TIPO APP / DASHBOARD ================= */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: var(--azul-corporativo);
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 14px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            flex-shrink: 0;
+            z-index: 100;
+            box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 10px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 18px;
+        }
+
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--celeste-acento);
+            cursor: pointer;
+        }
+
+        .brand strong { display: block; font-size: 1rem; color: #ffffff; line-height: 1.2; }
+        .brand small { display: block; font-size: 0.76rem; color: #94a3b8; }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #cbd5e1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            text-align: left;
+            font-size: 0.94rem;
+            font-family: var(--fuente-titulos);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn i { width: 18px; text-align: center; font-size: 1rem; }
+        .nav-btn:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--azul-claro), var(--celeste-acento));
+            color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+        }
+
+        .sidebar-footer {
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mode-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mode-btn {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #e2e8f0;
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .mode-btn:hover { background: rgba(255, 255, 255, 0.16); }
+
+        /* MAIN WRAPPER & TICKER */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .ticker-bar {
+            background: var(--superficie);
+            border-bottom: 1px solid var(--borde);
+            padding: 10px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .ticker-items {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            overflow-x: auto;
+            white-space: nowrap;
+            font-size: 0.86rem;
+        }
+
+        .ticker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--gris-fondo);
+            border: 1px solid var(--borde);
+            border-radius: 20px;
+        }
+        .ticker-pill strong { color: var(--azul-claro); }
+
+        .ticker-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+        .status-live { color: var(--verde-exito); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+
+        /* ÁREA DE CONTENIDO */
+        .content-area {
+            padding: 28px;
+            max-width: 1220px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInTab 0.25s ease;
+        }
+        .tab-content.active { display: block; }
+        @keyframes fadeInTab {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .page-header h2 {
+            color: var(--azul-corporativo);
+            font-size: 1.75rem;
+            margin: 0;
+            border: none;
+            padding: 0;
+        }
+        .page-header h2 i { color: var(--azul-claro); margin-right: 8px; }
+        .page-subtitle { color: var(--texto-suave); margin: 4px 0 0; font-size: 0.95rem; }
+
+        /* KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .kpi-card {
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-top: 3px solid var(--azul-claro);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+        .kpi-card small { display: block; color: var(--texto-suave); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.4px; }
+        .kpi-card .valor { font-size: 1.55rem; font-weight: 800; color: var(--azul-corporativo); margin: 6px 0; font-family: var(--fuente-titulos); }
+        .kpi-card .sub { font-size: 0.82rem; color: var(--verde-exito); font-weight: 500; }
+
+        /* DASHBOARD GRID */
+        .dashboard-two-col {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 24px;
+        }
+
+        .panel-box {
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .panel-box h3 {
+            color: var(--azul-corporativo);
+            font-size: 1.15rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .action-card {
+            background: var(--gris-fondo);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .action-card:hover {
+            border-color: var(--celeste-acento);
+            background: var(--superficie);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(6, 182, 212, 0.12);
+        }
+        .action-card i { font-size: 1.4rem; color: var(--azul-claro); margin-bottom: 10px; display: block; }
+        .action-card h4 { margin: 0 0 6px; color: var(--azul-corporativo); font-size: 1rem; }
+        .action-card p { margin: 0; font-size: 0.84rem; color: var(--texto-suave); }
+
+        /* VENCIMIENTOS */
+        .vencimiento-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: var(--gris-fondo);
+            border-left: 4px solid var(--azul-claro);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            transition: transform 0.2s;
+        }
+        .vencimiento-item:hover { transform: translateX(4px); }
+        .vencimiento-item-dia { font-weight: 700; color: var(--azul-corporativo); font-size: 0.95rem; }
+        .vencimiento-item-titulo { color: var(--texto-suave); font-size: 0.84rem; }
+
+        /* CALCULADORAS Y ESCÁNER */
+        .calculadora-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            background: var(--superficie);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--borde);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+            margin-bottom: 24px;
+        }
+        .calc-controles { display: flex; flex-direction: column; gap: 14px; }
+        .input-grupo { display: flex; flex-direction: column; }
+        .input-grupo label { font-weight: 600; color: var(--azul-corporativo); font-size: 0.88rem; margin-bottom: 5px; }
+        .input-grupo input, .input-grupo select {
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            outline: none;
+            font-family: inherit;
+            background: var(--superficie);
+            color: var(--texto-principal);
+        }
+        .input-grupo input:focus, .input-grupo select:focus {
+            border-color: var(--celeste-acento);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+        }
+        .btn-calc {
+            background: linear-gradient(135deg, var(--dorado), #d97706);
+            color: white;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15); }
+
+        .calc-resultados {
+            background: var(--gris-fondo);
+            border-radius: 10px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 5px solid var(--verde-exito);
+        }
+        .resultado-card h4 { margin: 0; color: var(--texto-suave); font-size: 1rem; font-weight: 600; }
+        .monto { font-size: 2.2rem; font-weight: 800; color: var(--azul-corporativo); margin: 8px 0 18px; }
+        .resultado-desglose { display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #cbd5e1; padding-top: 16px; }
+        .resultado-desglose div { display: flex; justify-content: space-between; font-size: 1rem; }
+
+        /* PERFIL / CV (CONSERVANDO TU ESTILO ORIGINAL) */
+        .cv-hero {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(8, 145, 178, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+            color: #fff;
+            padding: 50px 24px;
+            border-radius: 14px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
         #particles-js { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 0; }
         .header-content { position: relative; z-index: 1; }
-        
-        .foto-perfil { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid var(--celeste-acento); box-shadow: 0 10px 30px rgba(0,0,0,0.4); margin-bottom: 25px; transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.3s; }
-        .foto-perfil:hover { transform: scale(1.08) translateY(-5px); box-shadow: 0 15px 40px rgba(6, 182, 212, 0.4); }
-        header h1 { margin: 0; font-size: 3.2em; letter-spacing: 1px; font-weight: 800; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        
-        .typing-container { margin-top: 15px; font-size: 1.5em; color: #bae6fd; font-weight: 300; min-height: 35px; }
-        .cursor { display: inline-block; width: 3px; height: 1.2em; background-color: var(--dorado); vertical-align: middle; animation: blink 0.8s infinite; margin-left: 5px; }
+        .foto-perfil { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; border: 4px solid var(--celeste-acento); box-shadow: 0 10px 25px rgba(0,0,0,0.35); margin-bottom: 16px; cursor: pointer; }
+        .cv-hero h1 { margin: 0; font-size: 2.4rem; font-weight: 800; }
+        .typing-container { margin-top: 8px; font-size: 1.25rem; color: #bae6fd; min-height: 30px; }
+        .cursor { display: inline-block; width: 3px; height: 1.1em; background-color: var(--dorado); vertical-align: middle; animation: blink 0.8s infinite; margin-left: 4px; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-        
-        /* MENU GLASSMORPHISM */
-        nav { 
-            background: rgba(15, 23, 42, 0.75) !important; 
-            backdrop-filter: blur(15px) saturate(180%) !important; 
-            -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-            padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transition: all 0.3s;
-        }
-        nav a { color: white; margin: 0 20px; text-decoration: none; font-weight: 500; font-size: 1.1em; transition: all 0.3s; padding: 5px 10px; border-radius: 5px; }
-        nav a:hover { color: var(--dorado); background: rgba(255,255,255,0.1); transform: translateY(-2px); }
-        
-        .container { max-width: 1000px; margin: 60px auto; padding: 40px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(14, 165, 233, 0.08); border-top: 5px solid transparent; transition: all 0.3s; }
-        .container:hover { border-top-color: var(--celeste-acento); }
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-        h2 { color: var(--azul-corporativo); border-bottom: 2px solid var(--celeste-acento); padding-bottom: 15px; font-size: 2em; margin-bottom: 30px; display: inline-block; transition: color 0.3s; }
-        h2 i { color: var(--dorado); margin-right: 10px; }
 
-        .perfil-flex { display: flex; gap: 40px; align-items: center; }
+        .cv-section {
+            background: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
+        .cv-section h2 { color: var(--azul-corporativo); border-bottom: 2px solid var(--celeste-acento); padding-bottom: 10px; font-size: 1.5rem; margin-bottom: 22px; display: inline-block; }
+        .cv-section h2 i { color: var(--dorado); margin-right: 8px; }
+
+        .perfil-flex { display: flex; gap: 30px; align-items: center; }
         .perfil-texto { flex: 1; }
-        .perfil-imagen-container { flex: 1; overflow: hidden; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
-        .perfil-imagen-container img { width: 100%; height: auto; display: block; transition: transform 0.5s ease, filter 0.3s; }
-        .perfil-imagen-container:hover img { transform: scale(1.05); }
-        
-        .btn-secundario { display: inline-flex; align-items: center; padding: 10px 20px; background-color: #0077b5; color: white; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 15px; transition: all 0.3s; }
-        .btn-secundario:hover { background-color: #005a8a; transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0, 119, 181, 0.3); }
-        a[href="#contacto"]:hover, .btn-calc:hover, .btn-perfil:hover { box-shadow: 0 0 20px rgba(6, 182, 212, 0.6) !important; }
-        
-        .grid-perfil { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .card-perfil { background: #fff; padding: 30px; border-radius: 10px; border: 1px solid #e0f2fe; border-left: 4px solid var(--azul-claro); position: relative; z-index: 1; transform-style: preserve-3d; transition: all 0.4s ease; }
-        .card-perfil:hover { box-shadow: 0 25px 45px rgba(37, 99, 235, 0.15); border-left-color: var(--dorado); z-index: 2; }
-        .card-perfil h3 { color: var(--azul-claro); margin-top: 0; font-size: 1.3em; transform: translateZ(30px); transition: color 0.3s; }
-        .card-perfil p { transform: translateZ(20px); }
-        .badge-sistema { display: inline-block; background: #f0f9ff; color: var(--azul-corporativo); padding: 8px 15px; border-radius: 6px; font-size: 0.9em; font-weight: 600; margin-top: 8px; margin-right: 5px; border: 1px solid #bae6fd; transition: all 0.3s; cursor: default; transform: translateZ(40px); }
-        .badge-sistema:hover { background: var(--azul-corporativo); color: white; transform: translateZ(50px) translateY(-3px); box-shadow: 0 5px 10px rgba(30, 58, 138, 0.2); }
-        .badge-actual { display: inline-block; background: var(--verde-exito); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2); animation: pulse 2s infinite; transform: translateZ(35px); }
-        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); } 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); } }
-        
-        .grid-blog { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 30px; }
-        .blog-card { background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid #e0f2fe; display: flex; flex-direction: column; transform-style: preserve-3d; transition: all 0.4s ease; }
-        .blog-card:hover { box-shadow: 0 30px 60px rgba(37, 99, 235, 0.2); }
-        .blog-img { width: 100%; height: 220px; object-fit: cover; transform: translateZ(10px); transition: filter 0.3s; }
-        .blog-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; background: white; position: relative; z-index: 2; transform: translateZ(30px); transition: background-color 0.3s; }
-        .blog-fecha { color: var(--celeste-acento); font-size: 0.85em; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
-        .blog-content h3 { color: var(--azul-corporativo); margin: 10px 0; font-size: 1.4em; transition: color 0.3s; }
-        .blog-card:hover .blog-content h3 { color: var(--azul-claro); }
-        .btn-leer { display: inline-flex; align-items: center; color: var(--azul-claro); font-weight: bold; text-decoration: none; margin-top: auto; padding-top: 15px; font-size: 1.05em; transition: color 0.3s; transform: translateZ(40px); }
-        .btn-leer:hover { color: var(--dorado); }
-        
-        .contacto-seccion { text-align: center; padding: 30px 0 10px; }
-        .botonera-contacto { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-top: 35px; }
-        .btn-perfil { display: inline-flex; align-items: center; justify-content: center; padding: 15px 35px; text-decoration: none; font-weight: bold; font-size: 1.05em; border-radius: 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); transition: all 0.3s ease; color: white; position: relative; overflow: hidden; }
-        .btn-perfil::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s ease; }
-        .btn-perfil:hover::after { left: 100%; }
-        .btn-perfil i { margin-right: 10px; font-size: 1.2em; }
-        .btn-perfil:hover { transform: translateY(-5px); box-shadow: 0 15px 25px rgba(0,0,0,0.2); }
+        .perfil-imagen-container { flex: 1; overflow: hidden; border-radius: 12px; }
+        .perfil-imagen-container img { width: 100%; height: auto; display: block; }
+
+        .grid-perfil { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card-perfil { background: var(--gris-fondo); padding: 22px; border-radius: 10px; border: 1px solid var(--borde); border-left: 4px solid var(--azul-claro); }
+        .card-perfil h3 { color: var(--azul-claro); margin-bottom: 8px; font-size: 1.15rem; }
+        .badge-actual { display: inline-block; background: var(--verde-exito); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; margin-bottom: 10px; }
+        .badge-sistema { display: inline-block; background: #f0f9ff; color: var(--azul-corporativo); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin: 4px 4px 4px 0; border: 1px solid #bae6fd; }
+
+        .botonera-contacto { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+        .btn-perfil { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; text-decoration: none; font-weight: 700; border-radius: 50px; color: white; transition: transform 0.2s; }
+        .btn-perfil:hover { transform: translateY(-3px); }
         .btn-linkedin { background: linear-gradient(135deg, #0077b5, #005a8a); }
         .btn-cv { background: linear-gradient(135deg, #f43f5e, #be123c); }
 
-        footer { text-align: center; padding: 30px 20px; background-color: #1e293b; color: #94a3b8; font-size: 0.9em; border-top: 3px solid var(--dorado); margin-top: 80px; transition: all 0.3s; }
-        footer p { margin: 0; }
-        footer span { color: var(--dorado); font-weight: 600; }
+        /* BLOG */
+        .grid-blog { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+        .blog-card { background: var(--superficie); border-radius: 12px; overflow: hidden; border: 1px solid var(--borde); display: flex; flex-direction: column; }
+        .blog-img { width: 100%; height: 200px; object-fit: cover; }
+        .blog-content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-fecha { color: var(--celeste-acento); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+        .blog-content h3 { color: var(--azul-corporativo); margin: 8px 0; font-size: 1.25rem; }
+        .btn-leer { display: inline-flex; align-items: center; gap: 6px; color: var(--azul-claro); font-weight: 700; text-decoration: none; margin-top: auto; padding-top: 12px; }
 
-        .chat-container { position: fixed; bottom: 30px; right: 30px; z-index: 2000; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        .chat-btn-flotante { background: var(--azul-corporativo); color: white; border: none; width: 60px; height: 60px; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 10px 25px rgba(30, 58, 138, 0.4); transition: transform 0.3s; display: flex; align-items: center; justify-content: center; animation: floatChat 3s ease-in-out infinite; }
-        .chat-btn-flotante:hover { transform: scale(1.1); background: var(--azul-claro); }
-        @keyframes floatChat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        /* SKELETON */
+        .skeleton-card { background: #e2e8f0; border-radius: 10px; min-height: 100px; position: relative; overflow: hidden; }
+        .skeleton-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: shimmer 1.4s infinite; }
+        @keyframes shimmer { 100% { left: 100%; } }
 
-        .chat-window { position: absolute; bottom: 80px; right: 0; width: 350px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-origin: bottom right; border: 1px solid #e0f2fe; }
+        /* CHATBOT */
+        .chat-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; }
+        .chat-btn-flotante { background: var(--azul-corporativo); color: white; border: none; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; cursor: pointer; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+        .chat-btn-flotante:hover { transform: scale(1.08); background: var(--azul-claro); }
+        .chat-window { position: absolute; bottom: 72px; right: 0; width: 340px; background: var(--superficie); border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; display: flex; flex-direction: column; transition: all 0.25s ease; transform-origin: bottom right; border: 1px solid var(--borde); }
         .chat-window.oculto { transform: scale(0); opacity: 0; pointer-events: none; }
-        .chat-header { background: linear-gradient(135deg, var(--azul-corporativo), var(--azul-claro)); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center; }
-        .chat-header-info { display: flex; align-items: center; gap: 12px; }
-        .chat-avatar { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--dorado); object-fit: cover; }
-        .chat-header-info div { display: flex; flex-direction: column; line-height: 1.2; }
-        .chat-header-info strong { font-size: 1.1em; }
-        .chat-header-info span { font-size: 0.75em; color: #bae6fd; display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+        .chat-header { background: linear-gradient(135deg, var(--azul-corporativo), var(--azul-claro)); color: white; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header-info { display: flex; align-items: center; gap: 10px; }
+        .chat-avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--dorado); object-fit: cover; }
+        .chat-header-info span { font-size: 0.75rem; color: #bae6fd; display: flex; align-items: center; gap: 4px; }
         .punto-verde { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; }
-        #cerrar-chat { background: none; border: none; color: white; font-size: 1.2em; cursor: pointer; transition: transform 0.2s; }
-        #cerrar-chat:hover { transform: scale(1.2); }
-        
-        .chat-messages { height: 320px; padding: 15px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
-        .mensaje { max-width: 85%; padding: 12px 15px; border-radius: 15px; font-size: 0.95em; line-height: 1.4; animation: fadeInChat 0.3s ease forwards; position: relative; }
-        .mensaje.bot { background: white; color: var(--texto-principal); align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
-        .mensaje.usuario { background: var(--azul-corporativo); color: white; align-self: flex-end; border-bottom-right-radius: 4px; box-shadow: 0 2px 8px rgba(30,58,138,0.2); }
-        
-        .chat-input-area { padding: 15px; background: white; border-top: 1px solid #e2e8f0; }
-        .chat-opciones { display: flex; flex-direction: column; gap: 8px; }
-        .chat-opcion { background: #f0f9ff; color: var(--azul-corporativo); border: 1px solid #bae6fd; padding: 10px 15px; border-radius: 8px; font-size: 0.9em; cursor: pointer; transition: all 0.2s; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; }
-        .chat-opcion:hover { background: var(--azul-claro); color: white; border-color: var(--azul-claro); transform: translateX(5px); }
-        
-        .escribiendo { display: flex; gap: 5px; align-items: center; padding: 12px 15px; background: white; border-radius: 15px; border-bottom-left-radius: 4px; align-self: flex-start; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        #cerrar-chat { background: none; border: none; color: white; font-size: 1.1rem; cursor: pointer; }
+        .chat-messages { height: 290px; padding: 14px; overflow-y: auto; background: var(--gris-fondo); display: flex; flex-direction: column; gap: 10px; }
+        .mensaje { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.9rem; line-height: 1.4; }
+        .mensaje.bot { background: var(--superficie); color: var(--texto-principal); align-self: flex-start; border: 1px solid var(--borde); }
+        .mensaje.usuario { background: var(--azul-corporativo); color: white; align-self: flex-end; }
+        .chat-input-area { padding: 12px; background: var(--superficie); border-top: 1px solid var(--borde); }
+        .chat-opciones { display: flex; flex-direction: column; gap: 6px; }
+        .chat-opcion { background: #f0f9ff; color: var(--azul-corporativo); border: 1px solid #bae6fd; padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+        .chat-opcion:hover { background: var(--azul-claro); color: white; }
+        .escribiendo { display: flex; gap: 5px; padding: 10px 14px; background: var(--superficie); border-radius: 14px; align-self: flex-start; }
         .escribiendo span { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
-        .escribiendo span:nth-child(1) { animation-delay: -0.32s; }
-        .escribiendo span:nth-child(2) { animation-delay: -0.16s; }
         @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
-        @keyframes fadeInChat { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .cotizaciones-panel { background: white; padding: 25px; border-radius: 12px; border: 1px solid #e0f2fe; box-shadow: 0 10px 25px rgba(30,58,138,0.05); transition: all 0.3s; }
-        .cotizaciones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
-        .cotizacion-card { background: #f8fafc; border-left: 4px solid var(--dorado); padding: 20px; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; min-height: 110px; transform-style: preserve-3d; transition: all 0.4s ease; }
-        .cotizacion-card:hover { box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
-        .cotizacion-tipo { display: block; font-size: 1.1em; font-weight: 700; color: var(--azul-corporativo); letter-spacing: 0.5px; text-align: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 10px; transform: translateZ(25px); transition: color 0.3s; }
-        .cotizacion-valores-container { display: flex; justify-content: space-between; width: 100%; margin: 15px 0 10px; gap: 10px; transform: translateZ(40px); }
-        .cotizacion-fecha { display: block; font-size: 0.75em; color: #94a3b8; margin-top: 10px; text-align: center; transform: translateZ(20px);}
-        
-        /* EFECTO ESQUELETO (SKELETON LOADING) */
-        .skeleton-card { background: #e2e8f0; border-radius: 8px; min-height: 110px; position: relative; overflow: hidden; border-left: 4px solid #cbd5e1; }
-        .skeleton-card::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: skeleton-shimmer 1.5s infinite; }
-        @keyframes skeleton-shimmer { 100% { left: 100%; } }
-
-        .vencimiento-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #f8fafc; border-left: 4px solid var(--azul-claro); border-radius: 6px; margin-bottom: 10px; transition: transform 0.2s, box-shadow 0.2s, background-color 0.3s, border-color 0.3s; }
-        .vencimiento-item:hover { transform: translateX(5px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
-        .vencimiento-item-dia { font-weight: 700; color: var(--azul-corporativo); font-size: 1.05em; transition: color 0.3s; }
-        .vencimiento-item-titulo { color: #64748b; font-size: 0.9em; transition: color 0.3s; }
-
-        .calculadora-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: white; padding: 30px; border-radius: 12px; border: 1px solid #e0f2fe; box-shadow: 0 10px 25px rgba(30,58,138,0.05); transition: all 0.3s; }
-        .calc-controles { display: flex; flex-direction: column; gap: 15px; }
-        .input-grupo { display: flex; flex-direction: column; }
-        .input-grupo label { font-weight: 600; color: var(--azul-corporativo); font-size: 0.9em; margin-bottom: 5px; transition: color 0.3s; }
-        .input-grupo input, .input-grupo select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1em; outline: none; font-family: inherit; transition: all 0.3s; }
-        .input-grupo input:focus, .input-grupo select:focus { border-color: var(--celeste-acento); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
-        .btn-calc { background: linear-gradient(135deg, var(--dorado), #d97706); color: white; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 1.1em; cursor: pointer; transition: all 0.3s; margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; }
-        .calc-resultados { background: #f8fafc; border-radius: 12px; padding: 30px; display: flex; flex-direction: column; justify-content: center; border-left: 5px solid var(--verde-exito); transition: all 0.3s; }
-        .resultado-card h4 { margin: 0; color: #64748b; font-size: 1.1em; font-weight: 600; }
-        .monto { font-size: 2.5em; font-weight: 800; color: var(--azul-corporativo); margin: 10px 0 20px; transition: color 0.3s; }
-        .resultado-desglose { display: flex; flex-direction: column; gap: 10px; border-top: 2px dashed #cbd5e1; padding-top: 20px; transition: border-color 0.3s; }
-        .resultado-desglose div { display: flex; justify-content: space-between; font-size: 1.1em; }
-        
-        @media (max-width: 768px) { .calculadora-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 480px) { 
-            nav a { display: block; margin: 10px 0; } 
-            header { padding: 100px 20px 80px; } 
-            header h1 { font-size: 2.2em; } 
-            .perfil-flex { flex-direction: column; }
-            .chat-window { width: calc(100vw - 40px); right: -10px; bottom: 75px; } 
-            .chat-btn-flotante { width: 50px; height: 50px; font-size: 20px; right: 20px; bottom: 20px;}
-            .container { padding: 20px; margin: 30px 10px; } 
-            .cotizaciones-panel { padding: 15px; margin-bottom: 25px; } 
-            .calculadora-grid { padding: 15px; gap: 20px; } 
-            .calc-resultados { padding: 15px; } 
-            .monto { font-size: 2em; } 
-            .card-perfil, .blog-card, .cotizacion-card, .tilt-element { transform-style: flat; }
-        }
-        
         /* MODO OSCURO */
-        body.dark-mode { --gris-fondo: #0f172a; --texto-principal: #e2e8f0; --azul-corporativo: #38bdf8; }
-        body.dark-mode .container, body.dark-mode .card-perfil, body.dark-mode .blog-card,
-        body.dark-mode .blog-content, body.dark-mode .cotizaciones-panel, body.dark-mode .calculadora-grid,
-        body.dark-mode .chat-window, body.dark-mode .chat-input-area, body.dark-mode .chat-messages {
-            background-color: #1e293b; border-color: #334155; color: #e2e8f0;
+        body.dark-mode {
+            --gris-fondo: #0B1120;
+            --superficie: #1E293B;
+            --borde: #334155;
+            --texto-principal: #E2E8F0;
+            --texto-suave: #94A3B8;
+            --azul-corporativo: #38BDF8;
         }
-        body.dark-mode .cotizacion-card, body.dark-mode .calc-resultados, body.dark-mode .chat-opcion, body.dark-mode .mensaje.bot {
-            background-color: #0f172a; border-color: #334155; color: #e2e8f0;
-        }
-        body.dark-mode .input-grupo input, body.dark-mode .input-grupo select { background-color: #0f172a; color: white; border-color: #334155; }
-        body.dark-mode .cotizacion-valor, body.dark-mode .monto, body.dark-mode .input-grupo label { color: #38bdf8; }
-        body.dark-mode header a { color: #ffffff !important; }
-        body.dark-mode .vencimiento-item { background-color: #0f172a; border-color: #334155; }
-        body.dark-mode .vencimiento-item-dia { color: #38bdf8; }
-        body.dark-mode .vencimiento-item-titulo { color: #94a3b8; }
-        body.dark-mode .cotizacion-tipo { border-color: #334155; color: #38bdf8; }
-        body.dark-mode .skeleton-card { background: #1e293b; border-left-color: #334155; }
-        body.dark-mode .skeleton-card::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent); }
+        body.dark-mode .sidebar { background: #0F172A; border-right: 1px solid #1E293B; }
+        body.dark-mode .ticker-pill { background: #0F172A; }
+        body.dark-mode .badge-sistema { background: #0F172A; color: #38BDF8; border-color: #334155; }
+        body.dark-mode .chat-opcion { background: #0F172A; color: #38BDF8; border-color: #334155; }
 
         /* MODO AUDITOR */
-        body.auditor-mode { 
-            background-color: #000 !important; 
-            font-family: 'Courier New', monospace !important; 
-            color: #22c55e !important; 
+        body.auditor-mode { background-color: #000 !important; font-family: 'Courier New', monospace !important; color: #22c55e !important; }
+        body.auditor-mode div, body.auditor-mode aside, body.auditor-mode header, body.auditor-mode section, body.auditor-mode article {
+            border: 1px dashed rgba(34, 197, 94, 0.4) !important; background-color: transparent !important; box-shadow: none !important;
         }
-        body.auditor-mode div, body.auditor-mode header, body.auditor-mode footer, body.auditor-mode nav, body.auditor-mode section, body.auditor-mode article { 
-            border: 1px dashed rgba(34, 197, 94, 0.4) !important; 
-            background-color: transparent !important; 
-            box-shadow: none !important; 
-            backdrop-filter: none !important; 
+        body.auditor-mode h1, body.auditor-mode h2, body.auditor-mode h3, body.auditor-mode p, body.auditor-mode span, body.auditor-mode a, body.auditor-mode strong, body.auditor-mode small, body.auditor-mode button {
+            font-family: 'Courier New', monospace !important; color: #22c55e !important;
         }
-        body.auditor-mode img, body.auditor-mode svg { 
-            filter: grayscale(100%) contrast(200%) opacity(0.3) !important; 
-        }
-        body.auditor-mode h1, body.auditor-mode h2, body.auditor-mode h3, body.auditor-mode p, body.auditor-mode span, body.auditor-mode a, body.auditor-mode strong, body.auditor-mode i { 
-            font-family: 'Courier New', monospace !important; 
-            color: #22c55e !important; 
-            text-shadow: none !important; 
-        }
-        
-        #sello-auditoria { 
-            display: none; position: fixed; top: 50%; left: 50%; 
-            transform: translate(-50%, -50%) rotate(-15deg); 
-            font-size: 2.5em; color: #ef4444 !important; 
-            border: 6px double #ef4444 !important; padding: 25px; 
-            font-weight: 800; text-transform: uppercase; 
-            z-index: 9999; pointer-events: none; opacity: 0; 
-            text-align: center; line-height: 1.2; 
-            box-shadow: 0 0 30px rgba(239, 68, 68, 0.3) !important; 
-            background: rgba(0,0,0,0.9) !important; 
-        }
-        body.auditor-mode #sello-auditoria { 
-            display: block; 
-            animation: estamparSello 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; 
-            animation-delay: 0.4s; 
-        }
-        @keyframes estamparSello { 
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(4) rotate(-15deg); } 
-            100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(-15deg); } 
-        }
+        #sello-auditoria { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); font-size: 2.2rem; color: #ef4444 !important; border: 6px double #ef4444 !important; padding: 20px; font-weight: 800; text-transform: uppercase; z-index: 9999; pointer-events: none; text-align: center; background: rgba(0,0,0,0.9) !important; }
+        body.auditor-mode #sello-auditoria { display: block; }
 
-        /* EASTER EGG AFIP/ARCA CAIDA */
-        #arca-glitch {
-            display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background: #f8fafc; z-index: 99999; flex-direction: column; align-items: center; justify-content: center;
-            font-family: 'Segoe UI', Tahoma, sans-serif; color: #334155;
-        }
-        #arca-glitch.active { display: flex; animation: glitch-anim 0.25s 4; }
-        @keyframes glitch-anim {
-            0% { transform: translate(0) }
-            20% { transform: translate(-10px, 10px) }
-            40% { transform: translate(-10px, -10px) }
-            60% { transform: translate(10px, 10px) }
-            80% { transform: translate(10px, -10px) }
-            100% { transform: translate(0) }
-        }
-        .arca-spinner { 
-            width: 50px; height: 50px; border: 5px solid #cbd5e1; 
-            border-top-color: #0ea5e9; border-radius: 50%; 
-            animation: spin 1s linear infinite; margin-top: 20px; 
-        }
+        /* EASTER EGG ARCA */
+        #arca-glitch { display: none; position: fixed; inset: 0; background: #f8fafc; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; color: #334155; }
+        #arca-glitch.active { display: flex; }
+        .arca-spinner { width: 48px; height: 48px; border: 5px solid #cbd5e1; border-top-color: #0ea5e9; border-radius: 50%; animation: spin 1s linear infinite; margin-top: 20px; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .app-layout { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; padding: 14px; }
+            .brand { padding-bottom: 12px; margin-bottom: 12px; }
+            .nav-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
+            .nav-btn { white-space: nowrap; padding: 9px 12px; font-size: 0.86rem; }
+            .sidebar-footer { display: none; }
+            .dashboard-two-col, .calculadora-grid, .quick-actions { grid-template-columns: 1fr; }
+            .perfil-flex { flex-direction: column; }
+            .content-area { padding: 18px; }
+        }
     </style>
 </head>
 <body>
 
-<header>
-    <div id="particles-js"></div>
-    <div id="fecha-en-vivo" style="position: absolute; top: 20px; right: 20px; color: #bae6fd; font-size: 0.85rem; font-weight: 500; font-family: var(--fuente-textos); background: rgba(0,0,0,0.25); padding: 6px 14px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(5px); z-index: 2;">
-        Cargando fecha...
-    </div>
-    <div class="header-content">
-        <img src="/fotoperfil.jpg" alt="Luis Gabriel Rizzo" class="foto-perfil" />
-        <h1>Luis Gabriel Rizzo</h1>
-        <div class="typing-container"><span id="texto-animado"></span><span class="cursor"></span></div>
-        <div style="margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
-            <a href="#contacto" style="background-color: var(--celeste-acento); color: white; padding: 12px 25px; text-decoration: none; border-radius: 50px; font-weight: bold; font-family: var(--fuente-titulos); transition: transform 0.3s, background-color 0.3s;">
-                <i class="fa-regular fa-envelope"></i> Contactar ahora
-            </a>
-            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" style="background-color: rgba(255,255,255,0.1); border: 1px solid white; color: white; padding: 12px 25px; text-decoration: none; border-radius: 50px; font-weight: bold; font-family: var(--fuente-titulos); transition: transform 0.3s, background-color 0.3s;" onmouseover="this.style.backgroundColor='rgba(255,255,255,0.2)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.1)'">
-                <i class="fa-brands fa-linkedin-in"></i> LinkedIn
-            </a>
-        </div>
-    </div>
-</header>
-
-<nav style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; padding: 15px; gap: 15px;">
-    <a href="#inicio" style="padding: 0; margin: 0; display: flex; align-items: center; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
-        <svg width="60" height="40" viewBox="0 0 100 65" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.4));">
-            <text x="5" y="50" font-family="'Inter', sans-serif" font-weight="800" font-size="55" fill="#ffffff" style="letter-spacing: -2px;">L</text>
-            <text x="36" y="50" font-family="'Inter', sans-serif" font-weight="800" font-size="55" fill="var(--celeste-acento)">R</text>
-        </svg>
-    </a>
-    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px;">
-        <a href="#perfil" style="margin: 0;"><i class="fa-regular fa-user"></i> Sobre Mí</a>
-        <a href="#experiencia" style="margin: 0;"><i class="fa-solid fa-briefcase"></i> Experiencia</a>
-        <a href="#competencias" style="margin: 0;"><i class="fa-solid fa-graduation-cap"></i> Formación</a>
-        <a href="#herramientas" style="margin: 0;"><i class="fa-solid fa-chart-line"></i> Panel Financiero</a>
-        <a href="#blog" style="margin: 0;"><i class="fa-regular fa-newspaper"></i> Blog</a>
-        <a href="#contacto" style="margin: 0;"><i class="fa-regular fa-envelope"></i> Contacto</a>
-        
-        <button id="btn-dark-mode" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; cursor: pointer; padding: 8px 15px; border-radius: 50px; transition: all 0.3s;" title="Alternar Modo Oscuro"><i class="fa-solid fa-moon"></i></button>
-        <button id="btn-auditor-mode" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: white; cursor: pointer; padding: 8px 15px; border-radius: 50px; transition: all 0.3s;" title="Activar Modo Auditor (Rayos X)"><i class="fa-solid fa-magnifying-glass-chart"></i></button>
-    </div>
-</nav>
-
-<div class="container reveal" id="perfil">
-    <h2><i class="fa-regular fa-id-card"></i> Perfil Profesional</h2>
-    <div class="perfil-flex">
-        <div class="perfil-texto">
-            <p>Soy Contador Público graduado por la Universidad Nacional de Salta (Título en trámite). Cuento con una sólida trayectoria en auditoría externa en firmas y estudios contables de prestigio, especializándome en la ejecución de procedimientos de control para estados contables, verificación de saldos de balance, control de cuentas corrientes y conciliaciones complejas.</p>
-            <p>Me destaco por mi enfoque metódico para resolver inconsistencias de forma independiente y asegurar la confiabilidad financiera, con el objetivo de continuar mi crecimiento profesional dentro de equipos corporativos y estructuras organizacionales exigentes.</p>
-            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" class="btn-secundario"><i class="fa-brands fa-linkedin"></i> Conectar en LinkedIn</a>
-        </div>
-        <div class="perfil-imagen-container">
-            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Análisis y Auditoría Profesional" />
-        </div>
-    </div>
-</div>
-
-<div class="container reveal" id="experiencia">
-    <h2><i class="fa-solid fa-building-columns"></i> Trayectoria Laboral</h2>
-    <div class="grid-perfil">
-        <div class="card-perfil tilt-element">
-            <span class="badge-actual">Puesto Actual</span>
-            <h3>Auditor Externo</h3>
-            <p><strong>Estudio Simón O. Montes y Asociados (2026 - Presente)</strong></p>
-            <p>Planificación y ejecución de procedimientos de auditoría externa para estados contables de diversos clientes. Análisis integral de papeles de trabajo, verificación de saldos y control normativo fiscal.</p>
-        </div>
-        <div class="card-perfil tilt-element">
-            <h3>Auditor Externo</h3>
-            <p><strong>Consultora Pluss (2024 - 2026)</strong></p>
-            <p>Procedimientos de auditoría externa de balances comerciales. Elaboración de papeles de trabajo, revisión analítica de extractos financieros complejos y resolución autónoma de desvíos en la información contable.</p>
-        </div>
-        <div class="card-perfil tilt-element">
-            <h3>Becario de Formación</h3>
-            <p><strong>Facultad de Ciencias Económicas (UNSa) (2023 - 2024)</strong></p>
-            <p>Manejo de datos para informes de gestión, soporte en tareas administrativas, control de expedientes documentales y asistencia directa al cuerpo superior de la institución.</p>
-        </div>
-        <div class="card-perfil tilt-element">
-            <h3>Auxiliar Administrativo - Contable</h3>
-            <p><strong>Empresa Iriarte (2021 - 2022)</strong></p>
-            <p>Gestión operativa de cuentas por cobrar y pagar, procesamiento de registros de clientes, archivo documental técnico y conciliaciones bancarias periódicas de soporte impositivo.</p>
-        </div>
-    </div>
-</div>
-
-<div class="container reveal" id="competencias">
-    <h2><i class="fa-solid fa-laptop-file"></i> Educación y Aptitudes Técnicas</h2>
-    <div class="grid-perfil">
-        <div class="card-perfil tilt-element">
-            <h3>Formación Académica</h3>
-            <p>• <strong>Contador Público Nacional</strong> (UNSa — Egresado 2025)</p>
-            <p>• <strong>Lic. en Administración de Empresas</strong> (UNSa — 65% Aprobado / En curso)</p>
-            <p>• Cursos de Liquidación de Sueldos y Desempeño Jurídico-Contable (2024)</p>
-        </div>
-        <div class="card-perfil tilt-element">
-            <h3>Sistemas e Informática</h3>
-            <span class="badge-sistema"><i class="fa-solid fa-file-excel"></i> Excel & Office</span>
-            <span class="badge-sistema"><i class="fa-brands fa-google"></i> Google Workspace</span>
-            <span class="badge-sistema"><i class="fa-solid fa-robot"></i> Herramientas IA</span>
-            <span class="badge-sistema" style="background: var(--dorado); color: white; border: none;"><i class="fa-solid fa-server"></i> Tango Gestión</span>
-        </div>
-    </div>
-</div>
-
-<div class="container reveal" id="herramientas">
-    <h2><i class="fa-solid fa-chart-line"></i> Panel Financiero y Simulador</h2>
-    <p>Consulta las cotizaciones del mercado, próximos vencimientos impositivos y simula proyecciones de inversión y créditos.</p>
-    <div style="text-align: center; margin: 25px 0;">
-        <button id="btn-toggle-panel" onclick="togglePanelFinanciero()" class="btn-secundario" style="cursor: pointer; background-color: var(--azul-corporativo); border: none; font-family: var(--fuente-titulos); padding: 12px 25px; font-size: 1.1em; transition: all 0.3s;">
-            <i class="fa-solid fa-folder-open" style="margin-right: 8px;"></i> Abrir Panel Financiero
-        </button>
-    </div>
-    <div id="contenido-panel-financiero" style="display: none; opacity: 0; transition: opacity 0.5s ease;">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 40px;">
-            <div class="cotizaciones-panel" style="margin-bottom: 0;">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-money-bill-transfer"></i> Mercado Cambiario</h3>
-                <div class="cotizaciones-grid" id="panel-dolares">
-                    <!-- SE INYECTARÁ ESQUELETO DE CARGA POR JS -->
-                </div>
-            </div>
-            <div class="cotizaciones-panel" style="margin-bottom: 0; border-left: 4px solid var(--azul-claro);">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-calendar-check"></i> Próximos Vencimientos</h3>
-                <div id="lista-vencimientos">
-                    <div class="loader-cotizacion" style="text-align: center; padding: 20px;">Calculando fechas...</div>
-                </div>
+<div class="app-layout">
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="/fotoperfil.jpg" alt="Luis Rizzo" class="foto-perfil-trigger" />
+            <div>
+                <strong>Luis Gabriel Rizzo</strong>
+                <small>Contador Público • Hub</small>
             </div>
         </div>
 
-        <div class="calculadora-grid">
-            <div class="calc-controles">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-seedling"></i> Simulador de Inversiones</h3>
-                <div class="input-grupo"><label>Capital Inicial ($)</label><input type="number" id="capInicial" value="100000" min="0" /></div>
-                <div class="input-grupo"><label>Aporte Mensual ($)</label><input type="number" id="aporteMensual" value="10000" min="0" /></div>
-                <div class="input-grupo"><label>Tasa Anual (%)</label><input type="number" id="tasaAnual" value="8" min="0" step="0.1" /></div>
-                <div class="input-grupo"><label>Plazo (Meses)</label><input type="number" id="mesesPlazo" value="120" min="1" /></div>
-                <button onclick="calcularInversion()" class="btn-calc"><i class="fa-solid fa-calculator"></i> Proyectar Resultados</button>
-            </div>
-            <div class="calc-resultados">
-                <div class="resultado-card"><h4>Capital Final Estimado</h4><div class="monto destacado" id="resTotal">$0.00</div></div>
-                <div class="resultado-desglose">
-                    <div><span>Total Invertido:</span><strong id="resInvertido">$0.00</strong></div>
-                    <div><span>Intereses Generados:</span><strong id="resIntereses" style="color: var(--verde-exito);">$0.00</strong></div>
-                </div>
-                <div style="margin-top: 25px; position: relative; height: 200px; width: 100%; display: flex; justify-content: center;">
-                    <canvas id="graficoInversion"></canvas>
-                </div>
-            </div>
-        </div>
+        <nav class="nav-menu">
+            <button class="nav-btn active" onclick="cambiarTab('panel', this)">
+                <i class="fa-solid fa-gauge-high"></i> Panel Principal
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('escaner', this)">
+                <i class="fa-solid fa-camera-retro"></i> Escáner IA
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('calculadoras', this)">
+                <i class="fa-solid fa-calculator"></i> Calculadoras Fiscales
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('cv', this)">
+                <i class="fa-solid fa-user-tie"></i> Perfil / CV
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('blog', this)">
+                <i class="fa-regular fa-newspaper"></i> Blog
+            </button>
+        </nav>
 
-        <div class="calculadora-grid" style="margin-top: 30px;">
-            <div class="calc-controles">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-building-columns"></i> Simulador de Préstamos</h3>
-                <div class="input-grupo"><label>Monto del Préstamo ($)</label><input type="number" id="montoPrestamo" value="1000000" min="0" /></div>
-                <div class="input-grupo" style="margin-top: 15px;"><label>TNA (%)</label><input type="number" id="tasaPrestamo" value="55" min="0" step="0.1" /></div>
-                <div class="input-grupo" style="margin-top: 15px;"><label>Plazo (Meses)</label><input type="number" id="plazoPrestamo" value="24" min="1" /></div>
-                <button onclick="calcularPrestamo()" class="btn-calc" style="background: linear-gradient(135deg, #0ea5e9, #0284c7); margin-top: 15px;"><i class="fa-solid fa-file-signature"></i> Calcular Cuota</button>
+        <div class="sidebar-footer">
+            <div class="mode-controls">
+                <button id="btn-dark-mode" class="mode-btn" title="Alternar Modo Oscuro">
+                    <i class="fa-solid fa-moon"></i> Tema
+                </button>
+                <button id="btn-auditor-mode" class="mode-btn" title="Activar Modo Auditor">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> Auditor
+                </button>
             </div>
-            <div class="calc-resultados" style="border-left-color: #0ea5e9;">
-                <div class="resultado-card"><h4>Cuota Mensual Fija</h4><div class="monto destacado" id="resCuota" style="color: #0ea5e9;">$0.00</div></div>
-                <div class="resultado-desglose">
-                    <div><span>Total a Devolver:</span><strong id="resTotalPrestamo">$0.00</strong></div>
-                    <div><span>Intereses Pagados:</span><strong id="resInteresesPrestamo" style="color: #f43f5e;">$0.00</strong></div>
-                </div>
-            </div>
+            <small style="color: #64748b; text-align: center; font-size: 0.75rem;">&copy; 2026 Luis Gabriel Rizzo</small>
         </div>
-        
-        <div class="calculadora-grid" style="margin-top: 30px;">
-            <div class="calc-controles">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-map-location-dot"></i> Convenio Multilateral (Art. 2)</h3>
-                <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="5000000" min="0" /></div>
-                <div style="display: flex; gap: 15px; margin-top: 15px; flex-wrap: wrap;">
-                    <div class="input-grupo" style="flex: 1; min-width: 120px;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0.1500" step="0.0001" min="0" max="1" /></div>
-                    <div class="input-grupo" style="flex: 1; min-width: 120px;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="3.0" step="0.1" min="0" /></div>
-                </div>
-                <button onclick="calcularCM()" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669); margin-top: 15px;"><i class="fa-solid fa-calculator"></i> Calcular Impuesto</button>
-            </div>
-            <div class="calc-resultados" style="border-left-color: #10b981;">
-                <div class="resultado-card"><h4>Impuesto Determinado SIFERE</h4><div class="monto destacado" id="resCmImpuesto" style="color: #10b981;">$0.00</div></div>
-                <div class="resultado-desglose">
-                    <div><span>Base Atribuible a Jurisdicción:</span><strong id="resCmBase">$0.00</strong></div>
-                </div>
-            </div>
-        </div>
+    </aside>
 
-        <!-- CATEGORIZADOR MONOTRIBUTO -->
-        <div class="calculadora-grid" style="margin-top: 30px;">
-            <div class="calc-controles">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-store"></i> Categorizador Monotributo Express</h3>
-                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 15px;">Calcula tu categoría estimada en base a la facturación anual proyectada.</p>
-                <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="4000000" min="0" /></div>
-                <div class="input-grupo" style="margin-top: 15px;"><label>Actividad Principal</label>
-                    <select id="monoActividad">
-                        <option value="servicios">Prestación de Servicios</option>
-                        <option value="comercio">Venta de Cosas Muebles</option>
-                    </select>
-                </div>
-                <button onclick="calcularMonotributo()" class="btn-calc" style="background: linear-gradient(135deg, #f59e0b, #d97706); margin-top: 15px;"><i class="fa-solid fa-list-ol"></i> Determinar Categoría</button>
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-wrapper">
+        <!-- BARRA SUPERIOR EN VIVO -->
+        <header class="ticker-bar">
+            <div class="ticker-items" id="ticker-indicadores">
+                <span><i class="fa-solid fa-spinner fa-spin"></i> Conectando con /api/indicadores...</span>
             </div>
-            <div class="calc-resultados" style="border-left-color: #f59e0b;">
-                <div class="resultado-card"><h4>Categoría Sugerida</h4><div class="monto destacado" id="resMonoCat" style="color: #f59e0b; font-size: 4em;">A</div></div>
-                <div class="resultado-desglose">
-                    <div><span id="resMonoMsg" style="color: #64748b; font-size: 0.9em;">Límite anual dentro de los parámetros del régimen.</span></div>
-                </div>
+            <div class="ticker-meta">
+                <span class="status-live" id="ticker-hora"><i class="fa-solid fa-circle" style="font-size: 0.55em;"></i> En vivo</span>
+                <span id="fecha-en-vivo"></span>
             </div>
-        </div>
+        </header>
 
-        <!-- ESCÁNER DE FACTURAS CON IA -->
-        <div class="calculadora-grid" style="margin-top: 30px;">
-            <div class="calc-controles">
-                <h3 style="color: var(--azul-corporativo); margin-top: 0; margin-bottom: 15px; font-size: 1.2em;"><i class="fa-solid fa-camera-retro"></i> Escáner IA de Comprobantes</h3>
-                <p style="font-size: 0.9em; color: #64748b; margin-bottom: 15px;">Toma una foto de un ticket o factura. La IA (Tesseract OCR) leerá la imagen para extraer automáticamente el CUIT.</p>
-                <div class="input-grupo">
-                    <input type="file" id="inputFactura" accept="image/*" capture="environment" style="display: none;" onchange="escanearFactura(event)" />
-                    <button onclick="document.getElementById('inputFactura').click()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);"><i class="fa-solid fa-expand"></i> Abrir Cámara / Subir Foto</button>
-                </div>
-            </div>
-            <div class="calc-resultados" style="border-left-color: #8b5cf6; min-height: 200px; display: flex; flex-direction: column; justify-content: center;">
-                <div id="resultadoEscaner" style="text-align: center;">
-                    <i class="fa-solid fa-robot" style="font-size: 3em; color: #cbd5e1; margin-bottom: 15px;"></i>
-                    <p style="color: #64748b; margin: 0; font-weight: 500;">Esperando imagen para analizar...</p>
-                </div>
-            </div>
-        </div>
-
-    </div> 
-</div>
-
-<div class="container reveal" id="blog">
-    <h2><i class="fa-solid fa-pen-nib"></i> Blog y Actualidad Profesional</h2>
-    <div class="grid-blog">
-        {publicaciones.length > 0 ? (
-            publicaciones.map((post) => (
-                <article class="blog-card tilt-element">
-                    <img src={post.frontmatter.image} alt="Portada del artículo" class="blog-img" />
-                    <div class="blog-content">
-                        <div class="blog-fecha">{post.frontmatter.date}</div>
-                        <h3>{post.frontmatter.title}</h3>
-                        <p>{post.frontmatter.description || "Haz clic en el enlace inferior para leer el artículo completo."}</p>
-                        <a href={post.url} class="btn-leer">Leer artículo completo <i class="fa-solid fa-arrow-right"></i></a>
+        <main class="content-area">
+            <!-- ==================== PESTAÑA 1: PANEL PRINCIPAL ==================== -->
+            <section id="tab-panel" class="tab-content active">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-chart-line"></i> Tablero Financiero e Impositivo</h2>
+                        <p class="page-subtitle">Indicadores en tiempo real, vencimientos ARCA y accesos rápidos a herramientas contables.</p>
                     </div>
-                </article>
-            ))
-        ) : (
-            <p>Aún no hay artículos publicados en el blog.</p>
-        )}
+                </div>
+
+                <!-- TARJETAS DE INDICADORES -->
+                <div class="kpi-grid" id="kpi-grid">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+
+                <div class="dashboard-two-col">
+                    <!-- ACCESOS RÁPIDOS -->
+                    <div class="panel-box">
+                        <h3><i class="fa-solid fa-bolt" style="color: var(--dorado);"></i> Herramientas Interactivas</h3>
+                        <div class="quick-actions">
+                            <div class="action-card" onclick="cambiarTab('escaner')">
+                                <i class="fa-solid fa-receipt" style="color: var(--violeta);"></i>
+                                <h4>Escáner IA de Facturas</h4>
+                                <p>Extraé CUIT, IVA, validá Módulo 11 y generá asientos balanceados.</p>
+                            </div>
+                            <div class="action-card" onclick="cambiarTab('calculadoras')">
+                                <i class="fa-solid fa-store" style="color: var(--dorado);"></i>
+                                <h4>Monotributo & SIFERE</h4>
+                                <p>Categorizador express y cálculo de Convenio Multilateral.</p>
+                            </div>
+                            <div class="action-card" onclick="cambiarTab('calculadoras')">
+                                <i class="fa-solid fa-seedling" style="color: var(--verde-exito);"></i>
+                                <h4>Inversiones y Préstamos</h4>
+                                <p>Proyecciones de interés compuesto y cuotas sistema francés.</p>
+                            </div>
+                            <div class="action-card" onclick="cambiarTab('cv')">
+                                <i class="fa-solid fa-id-card" style="color: var(--azul-claro);"></i>
+                                <h4>Perfil Profesional</h4>
+                                <p>Trayectoria en auditoría externa, formación y contacto directo.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VENCIMIENTOS -->
+                    <div class="panel-box">
+                        <h3><i class="fa-solid fa-calendar-check" style="color: var(--azul-claro);"></i> Próximos Vencimientos</h3>
+                        <div id="lista-vencimientos" style="max-height: 330px; overflow-y: auto; padding-right: 4px;">
+                            Calculando fechas...
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA 2: ESCÁNER IA ==================== -->
+            <section id="tab-escaner" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-camera-retro" style="color: var(--violeta);"></i> Escáner IA de Comprobantes</h2>
+                        <p class="page-subtitle">Impulsado por Cloudflare Workers AI con validación de CUIT (Módulo 11) y control de Sumas Iguales.</p>
+                    </div>
+                </div>
+
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo); margin-bottom: 6px;">Subir Comprobante</h3>
+                        <p style="font-size: 0.92rem; color: var(--texto-suave); margin-top: 0;">
+                            Tomá una foto o subí una imagen de una factura o ticket argentino. El sistema extraerá los importes fiscales y propondrá el asiento contable balanceado.
+                        </p>
+                        <div class="input-grupo">
+                            <input type="file" id="inputFactura" accept="image/*" capture="environment" style="display: none;" onchange="escanearFactura(event)" />
+                            <button onclick="document.getElementById('inputFactura').click()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                                <i class="fa-solid fa-expand"></i> Abrir Cámara / Subir Foto
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calc-resultados" style="border-left-color: #8b5cf6; min-height: 240px;">
+                        <div id="resultadoEscaner" style="text-align: center;">
+                            <i class="fa-solid fa-robot" style="font-size: 3em; color: #cbd5e1; margin-bottom: 12px;"></i>
+                            <p style="color: var(--texto-suave); margin: 0; font-weight: 500;">Esperando imagen para analizar...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA 3: CALCULADORAS ==================== -->
+            <section id="tab-calculadoras" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-calculator"></i> Calculadoras Fiscales y Financieras</h2>
+                        <p class="page-subtitle">Herramientas prácticas para proyecciones financieras, Convenio Multilateral y Monotributo.</p>
+                    </div>
+                </div>
+
+                <!-- MONOTRIBUTO -->
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-store"></i> Categorizador Monotributo Express</h3>
+                        <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="4000000" min="0" /></div>
+                        <div class="input-grupo"><label>Actividad Principal</label>
+                            <select id="monoActividad">
+                                <option value="servicios">Prestación de Servicios</option>
+                                <option value="comercio">Venta de Cosas Muebles</option>
+                            </select>
+                        </div>
+                        <button onclick="calcularMonotributo()" class="btn-calc"><i class="fa-solid fa-list-ol"></i> Determinar Categoría</button>
+                    </div>
+                    <div class="calc-resultados" id="box-mono" style="border-left-color: #f59e0b;">
+                        <div class="resultado-card"><h4>Categoría Sugerida</h4><div class="monto" id="resMonoCat" style="color: #f59e0b; font-size: 3.5rem;">A</div></div>
+                        <div class="resultado-desglose">
+                            <div><span id="resMonoMsg" style="color: var(--texto-suave); font-size: 0.9rem;">Límite anual dentro de los parámetros del régimen.</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONVENIO MULTILATERAL -->
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-map-location-dot"></i> Convenio Multilateral (Art. 2)</h3>
+                        <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="5000000" min="0" /></div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <div class="input-grupo" style="flex: 1;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0.1500" step="0.0001" min="0" max="1" /></div>
+                            <div class="input-grupo" style="flex: 1;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="3.0" step="0.1" min="0" /></div>
+                        </div>
+                        <button onclick="calcularCM()" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="fa-solid fa-calculator"></i> Calcular Impuesto</button>
+                    </div>
+                    <div class="calc-resultados" id="box-cm" style="border-left-color: #10b981;">
+                        <div class="resultado-card"><h4>Impuesto Determinado SIFERE</h4><div class="monto" id="resCmImpuesto" style="color: #10b981;">$0,00</div></div>
+                        <div class="resultado-desglose">
+                            <div><span>Base Atribuible a Jurisdicción:</span><strong id="resCmBase">$0,00</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR DE INVERSIONES -->
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-seedling"></i> Simulador de Inversiones</h3>
+                        <div class="input-grupo"><label>Capital Inicial ($)</label><input type="number" id="capInicial" value="100000" min="0" /></div>
+                        <div class="input-grupo"><label>Aporte Mensual ($)</label><input type="number" id="aporteMensual" value="10000" min="0" /></div>
+                        <div class="input-grupo"><label>Tasa Anual (%)</label><input type="number" id="tasaAnual" value="8" min="0" step="0.1" /></div>
+                        <div class="input-grupo"><label>Plazo (Meses)</label><input type="number" id="mesesPlazo" value="120" min="1" /></div>
+                        <button onclick="calcularInversion()" class="btn-calc"><i class="fa-solid fa-calculator"></i> Proyectar Resultados</button>
+                    </div>
+                    <div class="calc-resultados" id="box-inversion">
+                        <div class="resultado-card"><h4>Capital Final Estimado</h4><div class="monto" id="resTotal">$0,00</div></div>
+                        <div class="resultado-desglose">
+                            <div><span>Total Invertido:</span><strong id="resInvertido">$0,00</strong></div>
+                            <div><span>Intereses Generados:</span><strong id="resIntereses" style="color: var(--verde-exito);">$0,00</strong></div>
+                        </div>
+                        <div style="margin-top: 20px; position: relative; height: 180px; width: 100%;">
+                            <canvas id="graficoInversion"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SIMULADOR DE PRÉSTAMOS -->
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-building-columns"></i> Simulador de Préstamos</h3>
+                        <div class="input-grupo"><label>Monto del Préstamo ($)</label><input type="number" id="montoPrestamo" value="1000000" min="0" /></div>
+                        <div class="input-grupo"><label>TNA (%)</label><input type="number" id="tasaPrestamo" value="55" min="0" step="0.1" /></div>
+                        <div class="input-grupo"><label>Plazo (Meses)</label><input type="number" id="plazoPrestamo" value="24" min="1" /></div>
+                        <button onclick="calcularPrestamo()" class="btn-calc" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i class="fa-solid fa-file-signature"></i> Calcular Cuota</button>
+                    </div>
+                    <div class="calc-resultados" id="box-prestamo" style="border-left-color: #0ea5e9;">
+                        <div class="resultado-card"><h4>Cuota Mensual Fija</h4><div class="monto" id="resCuota" style="color: #0ea5e9;">$0,00</div></div>
+                        <div class="resultado-desglose">
+                            <div><span>Total a Devolver:</span><strong id="resTotalPrestamo">$0,00</strong></div>
+                            <div><span>Intereses Pagados:</span><strong id="resInteresesPrestamo" style="color: #f43f5e;">$0,00</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA 4: PERFIL / CV ==================== -->
+            <section id="tab-cv" class="tab-content">
+                <div class="cv-hero">
+                    <div id="particles-js"></div>
+                    <div class="header-content">
+                        <img src="/fotoperfil.jpg" alt="Luis Gabriel Rizzo" class="foto-perfil foto-perfil-trigger" />
+                        <h1>Luis Gabriel Rizzo</h1>
+                        <div class="typing-container"><span id="texto-animado"></span><span class="cursor"></span></div>
+                        <div class="botonera-contacto">
+                            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" class="btn-perfil btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                            <a href="/cv.pdf" download="CV_Luis_Rizzo.pdf" class="btn-perfil btn-cv"><i class="fa-solid fa-file-pdf"></i> Descargar CV</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h2><i class="fa-regular fa-id-card"></i> Perfil Profesional</h2>
+                    <div class="perfil-flex">
+                        <div class="perfil-texto">
+                            <p>Soy Contador Público graduado por la Universidad Nacional de Salta (Título en trámite). Cuento con una sólida trayectoria en auditoría externa en firmas y estudios contables de prestigio, especializándome en la ejecución de procedimientos de control para estados contables, verificación de saldos de balance, control de cuentas corrientes y conciliaciones complejas.</p>
+                            <p>Me destaco por mi enfoque metódico para resolver inconsistencias de forma independiente y asegurar la confiabilidad financiera, con el objetivo de continuar mi crecimiento profesional dentro de equipos corporativos y estructuras organizacionales exigentes.</p>
+                        </div>
+                        <div class="perfil-imagen-container">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Análisis y Auditoría Profesional" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h2><i class="fa-solid fa-building-columns"></i> Trayectoria Laboral</h2>
+                    <div class="grid-perfil">
+                        <div class="card-perfil">
+                            <span class="badge-actual">Puesto Actual</span>
+                            <h3>Auditor Externo</h3>
+                            <p><strong>Estudio Simón O. Montes y Asociados (2026 - Presente)</strong></p>
+                            <p>Planificación y ejecución de procedimientos de auditoría externa para estados contables de diversos clientes. Análisis integral de papeles de trabajo, verificación de saldos y control normativo fiscal.</p>
+                        </div>
+                        <div class="card-perfil">
+                            <h3>Auditor Externo</h3>
+                            <p><strong>Consultora Pluss (2024 - 2026)</strong></p>
+                            <p>Procedimientos de auditoría externa de balances comerciales. Elaboración de papeles de trabajo, revisión analítica de extractos financieros complejos y resolución autónoma de desvíos.</p>
+                        </div>
+                        <div class="card-perfil">
+                            <h3>Becario de Formación</h3>
+                            <p><strong>Facultad de Ciencias Económicas (UNSa) (2023 - 2024)</strong></p>
+                            <p>Manejo de datos para informes de gestión, soporte en tareas administrativas, control de expedientes documentales y asistencia directa al cuerpo superior.</p>
+                        </div>
+                        <div class="card-perfil">
+                            <h3>Auxiliar Administrativo - Contable</h3>
+                            <p><strong>Empresa Iriarte (2021 - 2022)</strong></p>
+                            <p>Gestión operativa de cuentas por cobrar y pagar, procesamiento de registros de clientes, archivo documental técnico y conciliaciones bancarias periódicas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section">
+                    <h2><i class="fa-solid fa-laptop-file"></i> Educación y Aptitudes Técnicas</h2>
+                    <div class="grid-perfil">
+                        <div class="card-perfil">
+                            <h3>Formación Académica</h3>
+                            <p>• <strong>Contador Público Nacional</strong> (UNSa — Egresado 2025)</p>
+                            <p>• <strong>Lic. en Administración de Empresas</strong> (UNSa — 65% Aprobado / En curso)</p>
+                            <p>• Cursos de Liquidación de Sueldos y Desempeño Jurídico-Contable (2024)</p>
+                        </div>
+                        <div class="card-perfil">
+                            <h3>Sistemas e Informática</h3>
+                            <span class="badge-sistema"><i class="fa-solid fa-file-excel"></i> Excel & Office</span>
+                            <span class="badge-sistema"><i class="fa-brands fa-google"></i> Google Workspace</span>
+                            <span class="badge-sistema"><i class="fa-solid fa-robot"></i> Herramientas IA</span>
+                            <span class="badge-sistema" style="background: var(--dorado); color: white; border: none;"><i class="fa-solid fa-server"></i> Tango Gestión</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cv-section" style="text-align: center;">
+                    <h2><i class="fa-regular fa-handshake"></i> Contacto Directo</h2>
+                    <p style="color: var(--texto-suave); margin: 0;">Ciudad de Salta, Argentina.</p>
+                    <p style="font-size: 1.15rem; margin: 10px 0;"><strong><i class="fa-regular fa-envelope"></i> contacto@luisrizzo.com.ar</strong></p>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA 5: BLOG ==================== -->
+            <section id="tab-blog" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-pen-nib"></i> Blog y Actualidad Profesional</h2>
+                        <p class="page-subtitle">Artículos técnicos sobre auditoría, impuestos y gestión contable.</p>
+                    </div>
+                </div>
+                <div class="grid-blog">
+                    {publicaciones.length > 0 ? (
+                        publicaciones.map((post) => (
+                            <article class="blog-card">
+                                <img src={post.frontmatter.image} alt="Portada del artículo" class="blog-img" />
+                                <div class="blog-content">
+                                    <div class="blog-fecha">{post.frontmatter.date}</div>
+                                    <h3>{post.frontmatter.title}</h3>
+                                    <p>{post.frontmatter.description || "Haz clic para leer el artículo completo."}</p>
+                                    <a href={post.url} class="btn-leer">Leer artículo completo <i class="fa-solid fa-arrow-right"></i></a>
+                                </div>
+                            </article>
+                        ))
+                    ) : (
+                        <p>Aún no hay artículos publicados en el blog.</p>
+                    )}
+                </div>
+            </section>
+        </main>
     </div>
 </div>
 
-<div class="container reveal" id="contacto">
-    <h2><i class="fa-regular fa-handshake"></i> Redes y Contacto</h2>
-    <div class="contacto-seccion">
-        <p style="font-size: 1.1em; color: #64748b;">Ciudad de Salta.</p>
-        <p style="font-size: 1.2em;"><strong><i class="fa-regular fa-envelope"></i></strong> contacto@luisrizzo.com.ar</p>
-        <div class="botonera-contacto">
-            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" class="btn-perfil btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn Profesional</a>
-            <a href="/cv.pdf" download="CV_Luis_Rizzo.pdf" class="btn-perfil btn-cv"><i class="fa-solid fa-file-pdf"></i> Descargar Currículum</a>
-        </div>
-    </div>
-</div>
-
-<!-- SELLO DEL MODO AUDITOR -->
+<!-- SELLO MODO AUDITOR -->
 <div id="sello-auditoria">AUDITORÍA WEB:<br>ESTRUCTURA SIN DESVÍOS</div>
 
-<!-- EASTER EGG: ARCA CAÍDA -->
+<!-- EASTER EGG ARCA CAÍDA -->
 <div id="arca-glitch">
     <h1 style="color: #0ea5e9; font-size: 4em; margin: 0; letter-spacing: -2px; font-weight: 800;">ARCA</h1>
     <h2 style="color: #ef4444; margin-top: 10px; font-size: 1.8em;">Error 503 - Gateway Timeout</h2>
-    <p style="text-align: center; max-width: 500px; font-size: 1.1em; margin-top: 20px; line-height: 1.5;">El sistema experimenta inconsistencias en el nodo de validación CUIT. Aguarde mientras intentamos reconectar con los servidores centrales...</p>
+    <p style="text-align: center; max-width: 500px; font-size: 1.1em; margin-top: 20px;">El sistema experimenta inconsistencias en el nodo de validación CUIT. Aguarde mientras intentamos reconectar...</p>
     <div class="arca-spinner"></div>
-    <button onclick="document.getElementById('arca-glitch').classList.remove('active')" style="margin-top: 40px; padding: 12px 25px; border: 1px solid #cbd5e1; background: white; cursor: pointer; border-radius: 5px; font-weight: bold; color: #334155; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: all 0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">Forzar Salida (Cerrar)</button>
+    <button onclick="document.getElementById('arca-glitch').classList.remove('active')" style="margin-top: 32px; padding: 12px 24px; border: 1px solid #cbd5e1; background: white; cursor: pointer; border-radius: 6px; font-weight: bold;">Forzar Salida (Cerrar)</button>
 </div>
 
+<!-- CHATBOT FLOTANTE -->
 <div class="chat-container">
     <div id="chat-window" class="chat-window oculto">
         <div class="chat-header">
@@ -567,491 +891,146 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             <button id="cerrar-chat"><i class="fa-solid fa-times"></i></button>
         </div>
         <div id="chat-messages" class="chat-messages">
-            <div class="mensaje bot">¡Hola! Soy el asistente virtual de Luis Gabriel Rizzo. Conozco todo sobre su perfil profesional.<br><br>¿Qué información te gustaría consultar?</div>
+            <div class="mensaje bot">¡Hola! Soy el asistente virtual de Luis Gabriel Rizzo. ¿Qué información te gustaría consultar?</div>
         </div>
         <div class="chat-input-area">
             <div class="chat-opciones" id="caja-opciones">
                 <button class="chat-opcion" onclick="enviarMensaje('experiencia')">Resumen de Experiencia <i class="fa-solid fa-chevron-right"></i></button>
                 <button class="chat-opcion" onclick="enviarMensaje('educacion')">Estudios y Formación <i class="fa-solid fa-chevron-right"></i></button>
                 <button class="chat-opcion" onclick="enviarMensaje('sistemas')">Sistemas que maneja <i class="fa-solid fa-chevron-right"></i></button>
-                <button class="chat-opcion" onclick="enviarMensaje('contacto')" style="border-color: #22c55e; color: #166534; background: #f0fdf4;">Solicitar WhatsApp <i class="fa-brands fa-whatsapp" style="font-size: 1.2em;"></i></button>
+                <button class="chat-opcion" onclick="enviarMensaje('contacto')" style="border-color: #22c55e; color: #166534; background: #f0fdf4;">Solicitar WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
             </div>
         </div>
     </div>
     <button id="abrir-chat" class="chat-btn-flotante" title="Hablar con Asistente Virtual"><i class="fa-solid fa-comment-dots"></i></button>
 </div>
 
-<footer><p>&copy; <span>2026 Luis Gabriel Rizzo</span></p></footer>
-
-<!-- LIBRERÍAS DE ANIMACIÓN, GRÁFICOS E IA OCR -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script is:inline>
-    // 1. SEGURO ANTI-FALLOS DE CARGA
-    setTimeout(() => {
-        document.querySelectorAll(".reveal").forEach(el => el.classList.add("active"));
-    }, 1500);
+    // 1. NAVEGACIÓN POR PESTAÑAS
+    window.cambiarTab = function(tabId, btnClickeado) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
 
-    // 2. Animación al hacer scroll
-    function revelarAlScroll() {
-        const revelados = document.querySelectorAll(".reveal");
-        const ventana = window.innerHeight;
-        revelados.forEach(el => {
-            if (el.getBoundingClientRect().top < ventana - 50) {
-                el.classList.add("active");
-            }
-        });
-    }
-    window.addEventListener("scroll", revelarAlScroll); 
-    revelarAlScroll();
+        const target = document.getElementById('tab-' + tabId);
+        if (target) target.classList.add('active');
 
-    // 3. Partículas
-    try {
-        if (typeof particlesJS !== "undefined") {
-            particlesJS("particles-js", {
-                particles: { 
-                    number: { value: 40, density: { enable: true, value_area: 800 } }, 
-                    color: { value: "#06B6D4" }, 
-                    shape: { type: "circle" }, 
-                    opacity: { value: 0.5 }, 
-                    size: { value: 3, random: true }, 
-                    line_linked: { enable: true, distance: 150, color: "#06B6D4", opacity: 0.4, width: 1 }, 
-                    move: { enable: true, speed: 2 } 
-                },
-                interactivity: { 
-                    detect_on: "canvas", 
-                    events: { onhover: { enable: true, mode: "grab" }, onclick: { enable: true, mode: "push" }, resize: true }, 
-                    modes: { grab: { distance: 140, line_linked: { opacity: 1 } }, push: { particles_nb: 4 } } 
-                },
-                retina_detect: true
-            });
+        if (btnClickeado) {
+            btnClickeado.classList.add('active');
+        } else {
+            const matchBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
+            if (matchBtn) matchBtn.classList.add('active');
         }
-    } catch(error) {}
-
-    // 4. Efecto de Escritura
-    try {
-        const frases = ["Contador Público Nacional", "Auditoría Externa"];
-        let fActual = 0, cActual = 0, borrando = false;
-        const eTexto = document.getElementById("texto-animado");
-        
-        function escribir() {
-            if(!eTexto) return;
-            const f = frases[fActual];
-            if (borrando) { 
-                eTexto.textContent = f.substring(0, cActual - 1); 
-                cActual--; 
-            } else { 
-                eTexto.textContent = f.substring(0, cActual + 1); 
-                cActual++; 
-            }
-            let vel = borrando ? 50 : 100;
-            if (!borrando && cActual === f.length) { 
-                vel = 2000; 
-                borrando = true; 
-            } else if (borrando && cActual === 0) { 
-                borrando = false; 
-                fActual = (fActual + 1) % frases.length; 
-                vel = 500; 
-            }
-            setTimeout(escribir, vel);
-        }
-        setTimeout(escribir, 1000);
-    } catch(error) {}
-
-    // 5. Fecha Actual
-    try {
-        const d = new Date().toLocaleDateString('es-AR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        const fEl = document.getElementById('fecha-en-vivo');
-        if(fEl) fEl.innerText = d.charAt(0).toUpperCase() + d.slice(1);
-    } catch(error) {}
-
-    // 6. Modo Oscuro
-    try {
-        const btnD = document.getElementById('btn-dark-mode'), iconD = btnD?.querySelector('i');
-        if (localStorage.getItem('tema-oscuro') === 'activado') { 
-            document.body.classList.add('dark-mode'); 
-            if(iconD) iconD.classList.replace('fa-moon', 'fa-sun'); 
-        }
-        if(btnD) {
-            btnD.addEventListener('click', () => {
-                if (document.body.classList.contains('auditor-mode')) {
-                    document.body.classList.remove('auditor-mode');
-                }
-                document.body.classList.toggle('dark-mode');
-                if (document.body.classList.contains('dark-mode')) { 
-                    localStorage.setItem('tema-oscuro', 'activado'); 
-                    if(iconD) iconD.classList.replace('fa-moon', 'fa-sun'); 
-                } else { 
-                    localStorage.setItem('tema-oscuro', 'desactivado'); 
-                    if(iconD) iconD.classList.replace('fa-sun', 'fa-moon'); 
-                }
-            });
-        }
-    } catch(error) {}
-
-    // 7. Lógica del Chatbot
-    try {
-        const btnAb = document.getElementById('abrir-chat');
-        const btnCe = document.getElementById('cerrar-chat');
-        const winCh = document.getElementById('chat-window');
-        const msgCo = document.getElementById('chat-messages');
-        const boxOp = document.getElementById('caja-opciones');
-        
-        if(btnAb && btnCe) {
-            btnAb.addEventListener('click', () => { winCh.classList.remove('oculto'); btnAb.style.transform = 'scale(0)'; });
-            btnCe.addEventListener('click', () => { winCh.classList.add('oculto'); btnAb.style.transform = 'scale(1)'; });
-        }
-        
-        const resB = { 
-            experiencia: "Luis se desempeña actualmente como Auditor Externo en el Estudio Simón O. Montes (2026-Presente). Previamente trabajó en Consultora Pluss realizando revisión analítica de extractos financieros.", 
-            educacion: "Es Contador Público Nacional graduado de la UNSa (Título en trámite) y tiene un 65% de avance en la Licenciatura en Administración de Empresas.", 
-            sistemas: "Posee un dominio avanzado en Excel, Google Workspace, herramientas de Inteligencia Artificial aplicadas a la contabilidad y manejo experto del sistema Tango Gestión.", 
-            contacto: "El número directo de WhatsApp de Luis es: <strong>+54 9 387 652 4189</strong>.<br><br>También puedes escribirle a <strong>contacto@luisrizzo.com.ar</strong>" 
-        };
-        const tagB = { 
-            experiencia: "Resumen de Experiencia", 
-            educacion: "Estudios y Formación", 
-            sistemas: "Sistemas que maneja", 
-            contacto: "Solicitar WhatsApp" 
-        };
-        
-        window.enviarMensaje = function(t) {
-            if(!boxOp || !msgCo) return;
-            boxOp.style.display = 'none';
-            const mu = document.createElement('div'); mu.className = 'mensaje usuario'; mu.innerHTML = tagB[t];
-            msgCo.appendChild(mu); msgCo.scrollTop = msgCo.scrollHeight;
-            
-            const me = document.createElement('div'); me.className = 'escribiendo'; me.innerHTML = '<span></span><span></span><span></span>';
-            msgCo.appendChild(me); msgCo.scrollTop = msgCo.scrollHeight;
-            
-            setTimeout(() => {
-                msgCo.removeChild(me);
-                const mb = document.createElement('div'); mb.className = 'mensaje bot'; mb.innerHTML = resB[t];
-                msgCo.appendChild(mb); msgCo.scrollTop = msgCo.scrollHeight;
-                boxOp.style.display = 'flex';
-            }, 1500);
-        };
-    } catch(error) {}
-
-    // 8. Cuenta Progresiva de Números
-    function animarVal(id, valFin) {
-        try {
-            const obj = document.getElementById(id); if(!obj) return;
-            let start = null; const dur = 1200;
-            const format = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
-            
-            const step = (ts) => {
-                if (!start) start = ts;
-                const prog = Math.min((ts - start) / dur, 1);
-                const ease = 1 - Math.pow(1 - prog, 4);
-                obj.innerText = format.format(ease * valFin);
-                if (prog < 1) window.requestAnimationFrame(step); 
-                else obj.innerText = format.format(valFin);
-            };
-            window.requestAnimationFrame(step);
-        } catch(error){}
-    }
-
-    // 9. Calculadoras Financieras
-    let miGraficoInversion = null;
-
-    window.calcularInversion = function() {
-        try {
-            const p = parseFloat(document.getElementById('capInicial').value);
-            const pmt = parseFloat(document.getElementById('aporteMensual').value);
-            const r = parseFloat(document.getElementById('tasaAnual').value)/100;
-            const m = parseInt(document.getElementById('mesesPlazo').value); 
-            if (isNaN(p) || isNaN(pmt) || isNaN(r) || isNaN(m)) return;
-            
-            const tm = r / 12;
-            const tf = (p * Math.pow(1 + tm, m)) + (pmt * ((Math.pow(1 + tm, m) - 1) / tm));
-            const ti = p + (pmt * m), int = tf - ti;
-            
-            const bx = document.querySelectorAll('.calc-resultados')[0]; 
-            if(bx) { 
-                bx.style.opacity = '0.5'; 
-                setTimeout(() => { 
-                    animarVal('resTotal', tf); 
-                    animarVal('resInvertido', ti); 
-                    animarVal('resIntereses', int); 
-                    
-                    const ctx = document.getElementById('graficoInversion');
-                    if (ctx) {
-                        if (miGraficoInversion) miGraficoInversion.destroy();
-                        miGraficoInversion = new Chart(ctx, {
-                            type: 'doughnut',
-                            data: { labels: ['Capital Invertido', 'Intereses Ganados'], datasets: [{ data: [ti, int], backgroundColor: ['#0F172A', '#10b981'], borderWidth: 0, hoverOffset: 5 }] },
-                            options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'bottom', labels: { color: '#64748b', font: { family: 'Inter' } } } } }
-                        });
-                    }
-                    bx.style.opacity = '1'; bx.style.transition = 'opacity 0.4s'; 
-                }, 150); 
-            }
-        } catch(error){}
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    window.calcularPrestamo = function() {
-        try {
-            const c = parseFloat(document.getElementById('montoPrestamo').value);
-            const tna = parseFloat(document.getElementById('tasaPrestamo').value);
-            const m = parseInt(document.getElementById('plazoPrestamo').value);
-            if (isNaN(c) || isNaN(tna) || isNaN(m)) return;
-            
-            const tm = (tna/100)/12;
-            const cu = tm === 0 ? c/m : c*(tm*Math.pow(1+tm,m))/(Math.pow(1+tm,m)-1);
-            const td = cu*m, int = td-c;
-            
-            const bx = document.querySelectorAll('.calc-resultados')[1]; 
-            if(bx) { 
-                bx.style.opacity = '0.5'; 
-                setTimeout(() => { 
-                    animarVal('resCuota', cu); 
-                    animarVal('resTotalPrestamo', td); 
-                    animarVal('resInteresesPrestamo', int); 
-                    bx.style.opacity = '1'; bx.style.transition = 'opacity 0.4s'; 
-                }, 150); 
-            }
-        } catch(error){}
-    };
+    // 2. INDICADORES EN VIVO (/api/indicadores)
+    async function cargarIndicadores() {
+        const tickerEl = document.getElementById('ticker-indicadores');
+        const kpiEl = document.getElementById('kpi-grid');
+        const horaEl = document.getElementById('ticker-hora');
 
-    window.calcularCM = function() {
-        try {
-            const b = parseFloat(document.getElementById('cmBaseTotal').value);
-            const c = parseFloat(document.getElementById('cmCoeficiente').value);
-            const a = parseFloat(document.getElementById('cmAlicuota').value);
-            if (isNaN(b) || isNaN(c) || isNaN(a)) return;
-            
-            const ba = b*c, imp = ba*(a/100);
-            
-            const bx = document.querySelectorAll('.calc-resultados')[2]; 
-            if(bx) { 
-                bx.style.opacity = '0.5'; 
-                setTimeout(() => { 
-                    animarVal('resCmBase', ba); 
-                    animarVal('resCmImpuesto', imp); 
-                    bx.style.opacity = '1'; bx.style.transition = 'opacity 0.4s'; 
-                }, 150); 
-            }
-        } catch(error){}
-    };
+        const fmtARS = (n) => n != null
+            ? '$ ' + Number(n).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            : '-';
 
-    // 9.5 CATEGORIZADOR MONOTRIBUTO
-    window.calcularMonotributo = function() {
         try {
-            const i = parseFloat(document.getElementById('monoIngresos').value);
-            const act = document.getElementById('monoActividad').value;
-            if (isNaN(i)) return;
-            
-            let cat = '';
-            let msg = 'Límite anual dentro de los parámetros del régimen.';
-            let color = '#f59e0b';
-            
-            // Topes representativos (aproximados a escalas recientes)
-            if (i <= 6450000) cat = 'A';
-            else if (i <= 9450000) cat = 'B';
-            else if (i <= 13250000) cat = 'C';
-            else if (i <= 16450000) cat = 'D';
-            else if (i <= 19350000) cat = 'E';
-            else if (i <= 24250000) cat = 'F';
-            else if (i <= 29000000) cat = 'G';
-            else if (i <= 44000000) cat = 'H';
-            else if (act === 'comercio' && i <= 49250000) cat = 'I';
-            else if (act === 'comercio' && i <= 58000000) cat = 'J';
-            else if (act === 'comercio' && i <= 68000000) cat = 'K';
-            else {
-                cat = 'EXCLUIDO';
-                msg = '⚠️ Supera el tope máximo del Régimen Simplificado. Corresponde Responsable Inscripto.';
-                color = '#ef4444';
-            }
-
-            const bx = document.querySelectorAll('.calc-resultados')[3];
-            if(bx) { 
-                bx.style.opacity = '0.5'; 
-                setTimeout(() => { 
-                    const elCat = document.getElementById('resMonoCat');
-                    elCat.innerText = cat;
-                    elCat.style.color = color;
-                    if(cat === 'EXCLUIDO') elCat.style.fontSize = '1.8em'; else elCat.style.fontSize = '4em';
-                    
-                    document.getElementById('resMonoMsg').innerHTML = `<strong style="color:${color}">${msg}</strong>`;
-                    bx.style.borderLeftColor = color;
-                    bx.style.opacity = '1'; bx.style.transition = 'opacity 0.4s'; 
-                }, 150); 
-            }
-        } catch(error){}
-    };
-    
-    setTimeout(() => { calcularInversion(); calcularPrestamo(); calcularCM(); calcularMonotributo(); }, 800);
-
-    window.togglePanelFinanciero = function() {
-        try {
-            const p = document.getElementById('contenido-panel-financiero');
-            const b = document.getElementById('btn-toggle-panel');
-            if (p.style.display === 'none') { 
-                p.style.display = 'block'; 
-                setTimeout(() => p.style.opacity = '1', 10); 
-                b.innerHTML = '<i class="fa-solid fa-folder-closed" style="margin-right: 8px;"></i> Cerrar Panel Financiero'; 
-                b.style.backgroundColor = '#64748b'; 
-            } else { 
-                p.style.opacity = '0'; 
-                setTimeout(() => p.style.display = 'none', 500); 
-                b.innerHTML = '<i class="fa-solid fa-folder-open" style="margin-right: 8px;"></i> Abrir Panel Financiero'; 
-                b.style.backgroundColor = 'var(--azul-corporativo)'; 
-            }
-        } catch(error){}
-    };
-
-    // 10. Consulta Dólar API
-    async function getCotizaciones() {
-        const p = document.getElementById('panel-dolares'); if(!p) return;
-        p.innerHTML = '<div class="skeleton-card"></div>'.repeat(4);
-        try {
-            const res = await fetch('https://dolarapi.com/v1/dolares'); 
+            const res = await fetch('/api/indicadores');
+            if (!res.ok) throw new Error('Error API');
             const data = await res.json();
-            const flt = data.filter(d => ['oficial', 'blue', 'mep', 'ccl'].includes(d.casa));
-            
-            p.innerHTML = '';
-            flt.forEach(d => {
-                const f = new Date(d.fechaActualizacion).toLocaleTimeString('es-AR', { hour: '2-digit', minute:'2-digit' });
-                const crd = document.createElement('div'); 
-                crd.className = 'cotizacion-card tilt-element';
-                crd.innerHTML = `
-                    <span class="cotizacion-tipo">Dólar ${d.nombre}</span>
-                    <div class="cotizacion-valores-container">
-                        <div style="flex: 1; text-align: center; border-right: 1px solid #cbd5e1; padding-right: 5px;">
-                            <span style="display: block; font-size: 0.75em; color: #64748b; text-transform: uppercase;">Compra</span>
-                            <span class="cotizacion-valor" style="font-size: 1.3em;">$${d.compra}</span>
-                        </div>
-                        <div style="flex: 1; text-align: center; padding-left: 5px;">
-                            <span style="display: block; font-size: 0.75em; color: #64748b; text-transform: uppercase;">Venta</span>
-                            <span class="cotizacion-valor" style="font-size: 1.3em; color: var(--celeste-acento);">$${d.venta}</span>
-                        </div>
-                    </div>
-                    <span class="cotizacion-fecha">Act: ${f}</span>
-                `;
-                p.appendChild(crd);
-            });
-            
-            if (window.innerWidth > 768 && typeof VanillaTilt !== "undefined") { 
-                VanillaTilt.init(document.querySelectorAll(".cotizacion-card"), { max: 10, speed: 400, glare: true, "max-glare": 0.2 }); 
+
+            const { oficial, blue, mep, ccl } = data.dolares || {};
+            const uva = data.uva;
+
+            tickerEl.innerHTML = `
+                <span class="ticker-pill"><strong>Oficial:</strong> ${fmtARS(oficial?.venta)}</span>
+                <span class="ticker-pill"><strong>Blue:</strong> ${fmtARS(blue?.venta)}</span>
+                <span class="ticker-pill"><strong>MEP:</strong> ${fmtARS(mep?.venta)}</span>
+                <span class="ticker-pill"><strong>CCL:</strong> ${fmtARS(ccl?.venta)}</span>
+                <span class="ticker-pill"><strong>UVA:</strong> ${fmtARS(uva?.valor)}</span>
+            `;
+
+            if (data.actualizado) {
+                const hora = new Date(data.actualizado).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+                horaEl.innerHTML = `<i class="fa-solid fa-circle" style="font-size: 0.55em;"></i> Act. ${hora}`;
             }
-        } catch (e) { 
-            p.innerHTML = '<p style="color: red; font-weight: bold; text-align: center;">Servicio no disponible temporalmente.</p>'; 
+
+            kpiEl.innerHTML = `
+                <div class="kpi-card">
+                    <small>Dólar Oficial (Venta)</small>
+                    <div class="valor">${fmtARS(oficial?.venta)}</div>
+                    <div class="sub">Compra: ${fmtARS(oficial?.compra)}</div>
+                </div>
+                <div class="kpi-card" style="border-top-color: #3b82f6;">
+                    <small>Dólar Blue (Venta)</small>
+                    <div class="valor">${fmtARS(blue?.venta)}</div>
+                    <div class="sub">Compra: ${fmtARS(blue?.compra)}</div>
+                </div>
+                <div class="kpi-card" style="border-top-color: #8b5cf6;">
+                    <small>Dólar MEP (Bolsa)</small>
+                    <div class="valor">${fmtARS(mep?.venta)}</div>
+                    <div class="sub">Compra: ${fmtARS(mep?.compra)}</div>
+                </div>
+                <div class="kpi-card" style="border-top-color: #f59e0b;">
+                    <small>Dólar CCL</small>
+                    <div class="valor">${fmtARS(ccl?.venta)}</div>
+                    <div class="sub">Compra: ${fmtARS(ccl?.compra)}</div>
+                </div>
+                <div class="kpi-card" style="border-top-color: #10b981;">
+                    <small>Valor UVA (${uva?.fecha || 'Hoy'})</small>
+                    <div class="valor">${fmtARS(uva?.valor)}</div>
+                    <div class="sub">Índice BCRA</div>
+                </div>
+            `;
+        } catch (e) {
+            tickerEl.innerHTML = `<span style="color: #f59e0b;">Indicadores momentáneamente no disponibles</span>`;
+            kpiEl.innerHTML = `<div class="kpi-card"><small>Aviso</small><div class="sub" style="color: #f59e0b;">No se pudieron cargar las cotizaciones.</div></div>`;
         }
     }
-    setTimeout(getCotizaciones, 1000);
+    cargarIndicadores();
 
-    // 11. Vencimientos Automáticos (Actualizado con DDJJ y Anticipos Ganancias PJ)
+    // 3. FECHA EN VIVO
+    try {
+        const d = new Date().toLocaleDateString('es-AR', { weekday: 'short', day: 'numeric', month: 'short' });
+        const fEl = document.getElementById('fecha-en-vivo');
+        if (fEl) fEl.innerText = d.charAt(0).toUpperCase() + d.slice(1);
+    } catch (e) {}
+
+    // 4. VENCIMIENTOS AUTOMÁTICOS
     function cargarVencimientos() {
         try {
             const hoy = new Date(), m = hoy.getMonth(), a = hoy.getFullYear();
-            
-            // Base de vencimientos mensuales
             let vencs = [
-                { dia: 13, tit: "Anticipos Ganancias PJ (CUIT 0 al 3)" },
-                { dia: 14, tit: "Anticipos Ganancias PJ (CUIT 4 al 6)" },
-                { dia: 15, tit: "Ingresos Brutos (CM03) y Ganancias PJ (7-9)" }, 
-                { dia: 18, tit: "IVA y Cargas Sociales (0-3)" }, 
-                { dia: 20, tit: "IVA y Cargas Sociales (4-6)" }, 
+                { dia: 13, tit: "Anticipos Ganancias PJ (CUIT 0-3)" },
+                { dia: 14, tit: "Anticipos Ganancias PJ (CUIT 4-6)" },
+                { dia: 15, tit: "Ingresos Brutos (CM03) y Ganancias PJ (7-9)" },
+                { dia: 18, tit: "IVA y Cargas Sociales (0-3)" },
+                { dia: 20, tit: "IVA y Cargas Sociales (4-6)" },
                 { dia: 22, tit: "IVA y Cargas Sociales (7-9)" }
             ];
-
-            // Vencimiento de Declaración Jurada Anual (5to mes posterior al cierre)
-            // Asumimos el cierre estándar mayoritario (Diciembre -> Vence en Mayo)
-            // Si quieres mostrarlo siempre como recordatorio corporativo:
-            vencs.push(
-                { dia: 13, tit: "DDJJ Ganancias PJ (Cierres -5 meses) - CUIT 0-3" },
-                { dia: 14, tit: "DDJJ Ganancias PJ (Cierres -5 meses) - CUIT 4-6" },
-                { dia: 15, tit: "DDJJ Ganancias PJ (Cierres -5 meses) - CUIT 7-9" }
-            );
-            
+            vencs.sort((x, y) => x.dia - y.dia);
             let h = '';
-            
-            // Ordenamos el array para que aparezcan en orden cronológico en el panel
-            vencs.sort((a, b) => a.dia - b.dia);
-
             vencs.forEach(v => {
-                let mv = m, av = a; 
-                // Si la fecha ya pasó este mes, mostramos el vencimiento del mes que viene
-                if (hoy.getDate() > v.dia) { 
-                    mv++; 
-                    if (mv > 11) { mv = 0; av++; } 
-                }
+                let mv = m, av = a;
+                if (hoy.getDate() > v.dia) { mv++; if (mv > 11) { mv = 0; av++; } }
                 const fv = new Date(av, mv, v.dia);
-                
-                // Si el vencimiento cae fin de semana, la AFIP lo pasa al lunes
-                if (fv.getDay() === 6) fv.setDate(fv.getDate() + 2); // Sábado pasa a Lunes
-                if (fv.getDay() === 0) fv.setDate(fv.getDate() + 1); // Domingo pasa a Lunes
-
+                if (fv.getDay() === 6) fv.setDate(fv.getDate() + 2);
+                if (fv.getDay() === 0) fv.setDate(fv.getDate() + 1);
                 const diff = Math.ceil((fv - hoy) / (1000 * 60 * 60 * 24));
-                
-                let bg = `<span style="background: var(--celeste-acento); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">En ${diff} días</span>`;
-                if (diff === 0) bg = `<span style="background: #ef4444; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">¡VENCE HOY!</span>`;
-                else if (diff <= 5) bg = `<span style="background: #f59e0b; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">Faltan ${diff}d</span>`;
-                
-                h += `<div class="vencimiento-item"><div><div class="vencimiento-item-dia">${fv.getDate()} de ${fv.toLocaleDateString('es-AR', { month: 'short' }).toUpperCase()}</div><div class="vencimiento-item-titulo">${v.tit}</div></div><div>${bg}</div></div>`;
+                let bg = `<span style="background: var(--celeste-acento); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">En ${diff}d</span>`;
+                if (diff === 0) bg = `<span style="background: #ef4444; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">¡HOY!</span>`;
+                else if (diff <= 5) bg = `<span style="background: #f59e0b; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">En ${diff}d</span>`;
+                h += `<div class="vencimiento-item"><div><div class="vencimiento-item-dia">${fv.getDate()} ${fv.toLocaleDateString('es-AR', { month: 'short' }).toUpperCase()}</div><div class="vencimiento-item-titulo">${v.tit}</div></div><div>${bg}</div></div>`;
             });
-            const p = document.getElementById('lista-vencimientos'); 
-            if(p) p.innerHTML = h;
-        } catch(error){}
+            const p = document.getElementById('lista-vencimientos');
+            if (p) p.innerHTML = h;
+        } catch (e) {}
     }
-    setTimeout(cargarVencimientos, 1100);
+    cargarVencimientos();
 
-    // 12. Vanilla Tilt General
-    try {
-        if (window.innerWidth > 768 && typeof VanillaTilt !== "undefined") { 
-            VanillaTilt.init(document.querySelectorAll(".tilt-element"), { max: 10, speed: 400, glare: true, "max-glare": 0.2, scale: 1.02 }); 
-        }
-    } catch(e) {}
-
-    // 13. MENÚ INTELIGENTE
-    try {
-        let ultimoScroll = window.pageYOffset || document.documentElement.scrollTop;
-        const menuNavegacion = document.querySelector('nav');
-        if (menuNavegacion) {
-            menuNavegacion.style.transition = 'transform 0.4s cubic-bezier(0.3, 1, 0.3, 1)';
-            window.addEventListener('scroll', () => {
-                const scrollActual = window.pageYOffset || document.documentElement.scrollTop;
-                if (scrollActual > ultimoScroll && scrollActual > 150) {
-                    menuNavegacion.style.transform = 'translateY(-100%)';
-                } else {
-                    menuNavegacion.style.transform = 'translateY(0)';
-                }
-                ultimoScroll = scrollActual <= 0 ? 0 : scrollActual;
-            });
-        }
-    } catch(e) {}
-    
-    // 14. EASTER EGG FOTO DE PERFIL
-    try {
-        let contadorClics = 0;
-        const fotosPerfil = document.querySelectorAll('.foto-perfil');
-        fotosPerfil.forEach(foto => {
-            foto.addEventListener('click', () => {
-                contadorClics++;
-                if (contadorClics === 35) {
-                    contadorClics = 0;
-                    window.open('https://www.facebook.com/rizzoluisgabriel', '_blank');
-                }
-            });
-        });
-    } catch(e) {}
-
-    // 15. PROTECCIÓN BÁSICA
-    try {
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if (
-                e.keyCode === 123 || 
-                (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || 
-                (e.ctrlKey && e.keyCode === 85) 
-            ) { return false; }
-        };
-    } catch(e) {}
-
-    // 16. ESCÁNER DE FACTURAS CON IA MULTIMODAL (GEMINI + CLOUDFLARE)
+    // 5. ESCÁNER IA DE COMPROBANTES (WORKERS AI + BALANCEO)
     window.escanearFactura = async function(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -1059,14 +1038,13 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const resDiv = document.getElementById('resultadoEscaner');
         resDiv.innerHTML = `
             <div style="text-align: center; color: #8b5cf6;">
-                <i class="fa-solid fa-sparkles fa-spin" style="font-size: 2.5em; margin-bottom: 15px;"></i>
-                <p style="font-weight: 600; margin: 0;">Gemini IA analizando comprobante fiscal...</p>
-                <p style="font-size: 0.8em; color: #64748b;">Extrayendo CUIT, importes y armando asiento contable</p>
+                <i class="fa-solid fa-sparkles fa-spin" style="font-size: 2.5em; margin-bottom: 12px;"></i>
+                <p style="font-weight: 600; margin: 0;">Workers AI analizando comprobante...</p>
+                <p style="font-size: 0.82em; color: var(--texto-suave);">Validando CUIT y calculando asiento balanceado</p>
             </div>
         `;
 
         try {
-            // Convertimos la imagen a Base64 para enviarla a Cloudflare
             const base64 = await new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = () => resolve(reader.result.split(',')[1]);
@@ -1077,10 +1055,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             const res = await fetch('/api/escanear', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    imageBase64: base64,
-                    mimeType: file.type || 'image/jpeg'
-                })
+                body: JSON.stringify({ imageBase64: base64, mimeType: file.type || 'image/jpeg' })
             });
 
             const data = await res.json();
@@ -1088,25 +1063,31 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
             const fmt = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(n || 0);
 
-            let filasAsiento = '';
-            if (data.asientoSugerido && data.asientoSugerido.length > 0) {
-                filasAsiento = data.asientoSugerido.map(a => `
-                    <tr style="border-bottom: 1px solid #e2e8f0;">
-                        <td style="padding: 6px 4px; font-weight: 500;">${a.cuenta}</td>
-                        <td style="padding: 6px 4px; text-align: right; color: #059669;">${a.debe ? fmt(a.debe) : '-'}</td>
-                        <td style="padding: 6px 4px; text-align: right; color: #e11d48;">${a.haber ? fmt(a.haber) : '-'}</td>
-                    </tr>
-                `).join('');
-            }
+            const filasAsiento = (data.asientoSugerido || []).map(a => `
+                <tr style="border-bottom: 1px solid var(--borde);">
+                    <td style="padding: 6px 4px; font-weight: 500;">${a.cuenta}</td>
+                    <td style="padding: 6px 4px; text-align: right; color: #10b981;">${a.debe ? fmt(a.debe) : '-'}</td>
+                    <td style="padding: 6px 4px; text-align: right; color: #f43f5e;">${a.haber ? fmt(a.haber) : '-'}</td>
+                </tr>
+            `).join('');
+
+            const badgeCuit = data.cuitValido
+                ? `<span style="background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 2px 6px; border-radius: 4px; font-size: 0.75em; margin-left: 4px;">✓ Válido</span>`
+                : `<span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; padding: 2px 6px; border-radius: 4px; font-size: 0.75em; margin-left: 4px;">⚠ Revisar</span>`;
+
+            const bal = data.balanceo || { totalDebe: 0, totalHaber: 0, diferencia: 0, balanceado: false };
+            const badgeBalanceo = bal.balanceado
+                ? `<span style="color: #10b981; font-size: 0.85em; font-weight: 600;"><i class="fa-solid fa-scale-balanced"></i> Balanceado</span>`
+                : `<span style="color: #ef4444; font-size: 0.85em; font-weight: 600;"><i class="fa-solid fa-triangle-exclamation"></i> Dif: ${fmt(bal.diferencia)}</span>`;
 
             resDiv.innerHTML = `
                 <div style="text-align: left; font-size: 0.9em;">
-                    <h4 style="color: #8b5cf6; margin-top: 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">
+                    <h4 style="color: #8b5cf6; margin-top: 0; border-bottom: 1px solid var(--borde); padding-bottom: 8px;">
                         <i class="fa-solid fa-check-double"></i> ${data.tipoComprobante || 'Comprobante'} ${data.numeroComprobante || ''}
                     </h4>
                     <p style="margin: 6px 0;"><strong>Emisor:</strong> ${data.razonSocial || 'No detectado'}</p>
-                    <p style="margin: 6px 0;"><strong>CUIT:</strong> ${data.cuit || 'No detectado'} | <strong>Fecha:</strong> ${data.fecha || '-'}</p>
-                    
+                    <p style="margin: 6px 0;"><strong>CUIT:</strong> ${data.cuit || 'No detectado'} ${badgeCuit} | <strong>Fecha:</strong> ${data.fecha || '-'}</p>
+
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(139, 92, 246, 0.08); padding: 10px; border-radius: 8px; margin: 12px 0;">
                         <div>Neto: <strong>${fmt(data.netoGravado)}</strong></div>
                         <div>IVA: <strong>${fmt(data.iva)}</strong></div>
@@ -1115,16 +1096,26 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                     </div>
 
                     ${filasAsiento ? `
-                        <p style="margin: 10px 0 5px; font-weight: bold; color: var(--azul-corporativo);">Asiento Contable Sugerido:</p>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 0.85em;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0 6px;">
+                            <span style="font-weight: bold; color: var(--azul-corporativo);">Asiento Contable Sugerido:</span>
+                            ${badgeBalanceo}
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 0.86em;">
                             <thead>
-                                <tr style="border-bottom: 2px solid #cbd5e1; text-align: left;">
+                                <tr style="border-bottom: 2px solid var(--borde); text-align: left;">
                                     <th style="padding: 4px;">Cuenta</th>
                                     <th style="padding: 4px; text-align: right;">Debe</th>
                                     <th style="padding: 4px; text-align: right;">Haber</th>
                                 </tr>
                             </thead>
                             <tbody>${filasAsiento}</tbody>
+                            <tfoot>
+                                <tr style="border-top: 2px solid var(--borde); font-weight: bold;">
+                                    <td style="padding: 6px 4px;">Sumas Iguales</td>
+                                    <td style="padding: 6px 4px; text-align: right; color: #10b981;">${fmt(bal.totalDebe)}</td>
+                                    <td style="padding: 6px 4px; text-align: right; color: #f43f5e;">${fmt(bal.totalHaber)}</td>
+                                </tr>
+                            </tfoot>
                         </table>
                     ` : ''}
                 </div>
@@ -1134,50 +1125,188 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div style="text-align: center; color: #ef4444;">
                     <i class="fa-solid fa-triangle-exclamation" style="font-size: 2em; margin-bottom: 10px;"></i>
                     <p style="margin: 0; font-weight: bold;">No se pudo analizar el comprobante</p>
-                    <p style="font-size: 0.8em; margin-top: 5px;">${error.message}</p>
+                    <p style="font-size: 0.82em; margin-top: 5px;">${error.message}</p>
                 </div>
             `;
         }
     };
 
-    // 17. ACTIVADOR DEL MODO AUDITOR
-    try {
-        const btnAuditor = document.getElementById('btn-auditor-mode');
-        if (btnAuditor) {
-            btnAuditor.addEventListener('click', () => {
-                if (document.body.classList.contains('dark-mode')) {
-                    document.body.classList.remove('dark-mode');
-                    const iconD = document.getElementById('btn-dark-mode')?.querySelector('i');
-                    if (iconD) iconD.classList.replace('fa-sun', 'fa-moon');
-                    localStorage.setItem('tema-oscuro', 'desactivado');
-                }
-                document.body.classList.toggle('auditor-mode');
+    // 6. CALCULADORAS FINANCIERAS E IMPOSITIVAS
+    const fmtMoneda = (val) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(val || 0);
+    let miGraficoInversion = null;
+
+    window.calcularInversion = function() {
+        const p = parseFloat(document.getElementById('capInicial').value);
+        const pmt = parseFloat(document.getElementById('aporteMensual').value);
+        const r = parseFloat(document.getElementById('tasaAnual').value) / 100;
+        const m = parseInt(document.getElementById('mesesPlazo').value);
+        if (isNaN(p) || isNaN(pmt) || isNaN(r) || isNaN(m)) return;
+
+        const tm = r / 12;
+        const tf = tm === 0 ? p + pmt * m : (p * Math.pow(1 + tm, m)) + (pmt * ((Math.pow(1 + tm, m) - 1) / tm));
+        const ti = p + (pmt * m), int = tf - ti;
+
+        document.getElementById('resTotal').innerText = fmtMoneda(tf);
+        document.getElementById('resInvertido').innerText = fmtMoneda(ti);
+        document.getElementById('resIntereses').innerText = fmtMoneda(int);
+
+        const ctx = document.getElementById('graficoInversion');
+        if (ctx && typeof Chart !== 'undefined') {
+            if (miGraficoInversion) miGraficoInversion.destroy();
+            miGraficoInversion = new Chart(ctx, {
+                type: 'doughnut',
+                data: { labels: ['Capital Invertido', 'Intereses'], datasets: [{ data: [ti, int], backgroundColor: ['#0F172A', '#10b981'], borderWidth: 0 }] },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'bottom' } } }
             });
         }
-    } catch(e) {}
+    };
 
-    // 18. EASTER EGG (ARCA CAÍDA)
-    try {
-        let bufferTeclas = '';
-        document.addEventListener('keydown', (e) => {
-            // Escuchamos lo que teclea el usuario
-            if (e.key.length === 1) {
-                bufferTeclas += e.key.toLowerCase();
-                // Solo guardamos las últimas 4 letras en memoria
-                if (bufferTeclas.length > 4) bufferTeclas = bufferTeclas.slice(-4);
-                
-                // Si escribió "afip" o "arca" detonamos el glitch
-                if (bufferTeclas === 'afip' || bufferTeclas === 'arca') {
-                    const glitchPantalla = document.getElementById('arca-glitch');
-                    if (glitchPantalla) {
-                        glitchPantalla.classList.add('active');
-                        bufferTeclas = ''; // Limpiamos la memoria para que lo pueda volver a hacer
-                    }
-                }
-            }
+    window.calcularPrestamo = function() {
+        const c = parseFloat(document.getElementById('montoPrestamo').value);
+        const tna = parseFloat(document.getElementById('tasaPrestamo').value);
+        const m = parseInt(document.getElementById('plazoPrestamo').value);
+        if (isNaN(c) || isNaN(tna) || isNaN(m)) return;
+
+        const tm = (tna / 100) / 12;
+        const cu = tm === 0 ? c / m : c * (tm * Math.pow(1 + tm, m)) / (Math.pow(1 + tm, m) - 1);
+        const td = cu * m, int = td - c;
+
+        document.getElementById('resCuota').innerText = fmtMoneda(cu);
+        document.getElementById('resTotalPrestamo').innerText = fmtMoneda(td);
+        document.getElementById('resInteresesPrestamo').innerText = fmtMoneda(int);
+    };
+
+    window.calcularCM = function() {
+        const b = parseFloat(document.getElementById('cmBaseTotal').value);
+        const c = parseFloat(document.getElementById('cmCoeficiente').value);
+        const a = parseFloat(document.getElementById('cmAlicuota').value);
+        if (isNaN(b) || isNaN(c) || isNaN(a)) return;
+
+        const ba = b * c, imp = ba * (a / 100);
+        document.getElementById('resCmBase').innerText = fmtMoneda(ba);
+        document.getElementById('resCmImpuesto').innerText = fmtMoneda(imp);
+    };
+
+    window.calcularMonotributo = function() {
+        const i = parseFloat(document.getElementById('monoIngresos').value);
+        const act = document.getElementById('monoActividad').value;
+        if (isNaN(i)) return;
+
+        let cat = '', msg = 'Límite anual dentro de los parámetros del régimen.', color = '#f59e0b';
+        if (i <= 6450000) cat = 'A';
+        else if (i <= 9450000) cat = 'B';
+        else if (i <= 13250000) cat = 'C';
+        else if (i <= 16450000) cat = 'D';
+        else if (i <= 19350000) cat = 'E';
+        else if (i <= 24250000) cat = 'F';
+        else if (i <= 29000000) cat = 'G';
+        else if (i <= 44000000) cat = 'H';
+        else if (act === 'comercio' && i <= 49250000) cat = 'I';
+        else if (act === 'comercio' && i <= 58000000) cat = 'J';
+        else if (act === 'comercio' && i <= 68000000) cat = 'K';
+        else { cat = 'EXCLUIDO'; msg = '⚠️ Supera el tope máximo. Corresponde Responsable Inscripto.'; color = '#ef4444'; }
+
+        const elCat = document.getElementById('resMonoCat');
+        elCat.innerText = cat;
+        elCat.style.color = color;
+        elCat.style.fontSize = cat === 'EXCLUIDO' ? '1.8rem' : '3.5rem';
+        document.getElementById('resMonoMsg').innerHTML = `<strong style="color:${color}">${msg}</strong>`;
+        document.getElementById('box-mono').style.borderLeftColor = color;
+    };
+
+    setTimeout(() => { calcularInversion(); calcularPrestamo(); calcularCM(); calcularMonotributo(); }, 500);
+
+    // 7. MODO OSCURO Y MODO AUDITOR
+    const btnD = document.getElementById('btn-dark-mode');
+    if (localStorage.getItem('tema-oscuro') === 'activado') document.body.classList.add('dark-mode');
+    if (btnD) {
+        btnD.addEventListener('click', () => {
+            document.body.classList.remove('auditor-mode');
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('tema-oscuro', document.body.classList.contains('dark-mode') ? 'activado' : 'desactivado');
         });
+    }
+
+    const btnAuditor = document.getElementById('btn-auditor-mode');
+    if (btnAuditor) {
+        btnAuditor.addEventListener('click', () => {
+            document.body.classList.remove('dark-mode');
+            document.body.classList.toggle('auditor-mode');
+        });
+    }
+
+    // 8. EFECTO ESCRITURA Y PARTÍCULAS (PESTAÑA CV)
+    try {
+        const frases = ["Contador Público Nacional", "Auditoría Externa"];
+        let fActual = 0, cActual = 0, borrando = false;
+        const eTexto = document.getElementById("texto-animado");
+        function escribir() {
+            if (!eTexto) return;
+            const f = frases[fActual];
+            eTexto.textContent = f.substring(0, borrando ? --cActual : ++cActual);
+            let vel = borrando ? 50 : 100;
+            if (!borrando && cActual === f.length) { vel = 2000; borrando = true; }
+            else if (borrando && cActual === 0) { borrando = false; fActual = (fActual + 1) % frases.length; vel = 500; }
+            setTimeout(escribir, vel);
+        }
+        setTimeout(escribir, 800);
+        if (typeof particlesJS !== "undefined") {
+            particlesJS("particles-js", {
+                particles: { number: { value: 30 }, color: { value: "#06B6D4" }, size: { value: 3 }, line_linked: { enable: true, color: "#06B6D4", opacity: 0.4 }, move: { enable: true, speed: 1.5 } }
+            });
+        }
     } catch (e) {}
 
+    // 9. CHATBOT
+    const btnAb = document.getElementById('abrir-chat'), btnCe = document.getElementById('cerrar-chat');
+    const winCh = document.getElementById('chat-window'), msgCo = document.getElementById('chat-messages'), boxOp = document.getElementById('caja-opciones');
+    if (btnAb && btnCe) {
+        btnAb.addEventListener('click', () => { winCh.classList.remove('oculto'); btnAb.style.transform = 'scale(0)'; });
+        btnCe.addEventListener('click', () => { winCh.classList.add('oculto'); btnAb.style.transform = 'scale(1)'; });
+    }
+    const resB = {
+        experiencia: "Luis se desempeña actualmente como Auditor Externo en el Estudio Simón O. Montes (2026-Presente). Previamente trabajó en Consultora Pluss.",
+        educacion: "Es Contador Público Nacional graduado de la UNSa (Título en trámite) y tiene un 65% de avance en Lic. en Administración de Empresas.",
+        sistemas: "Dominio avanzado en Excel, Google Workspace, herramientas IA y Tango Gestión.",
+        contacto: "WhatsApp: <strong>+54 9 387 652 4189</strong><br>Email: <strong>contacto@luisrizzo.com.ar</strong>"
+    };
+    const tagB = { experiencia: "Resumen de Experiencia", educacion: "Estudios y Formación", sistemas: "Sistemas que maneja", contacto: "Solicitar WhatsApp" };
+    window.enviarMensaje = function(t) {
+        boxOp.style.display = 'none';
+        msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje usuario">${tagB[t]}</div>`);
+        msgCo.insertAdjacentHTML('beforeend', `<div class="escribiendo" id="typing-ind"><span></span><span></span><span></span></div>`);
+        msgCo.scrollTop = msgCo.scrollHeight;
+        setTimeout(() => {
+            document.getElementById('typing-ind')?.remove();
+            msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje bot">${resB[t]}</div>`);
+            msgCo.scrollTop = msgCo.scrollHeight;
+            boxOp.style.display = 'flex';
+        }, 900);
+    };
+
+    // 10. EASTER EGGS Y PROTECCIÓN
+    let contadorClics = 0;
+    document.querySelectorAll('.foto-perfil-trigger').forEach(foto => {
+        foto.addEventListener('click', () => {
+            if (++contadorClics === 35) { contadorClics = 0; window.open('https://www.facebook.com/rizzoluisgabriel', '_blank'); }
+        });
+    });
+
+    let bufferTeclas = '';
+    document.addEventListener('keydown', (e) => {
+        if (e.key.length === 1) {
+            bufferTeclas = (bufferTeclas + e.key.toLowerCase()).slice(-4);
+            if (bufferTeclas === 'afip' || bufferTeclas === 'arca') {
+                document.getElementById('arca-glitch')?.classList.add('active');
+                bufferTeclas = '';
+            }
+        }
+    });
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.onkeydown = (e) => {
+        if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
+    };
 </script>
 </body>
 </html>
