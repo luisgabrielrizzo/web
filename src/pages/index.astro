@@ -542,6 +542,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             <button class="nav-btn" onclick="cambiarTab('escaner', this)">
                 <i class="fa-solid fa-camera-retro"></i> Escáner IA
             </button>
+            <button class="nav-btn" onclick="cambiarTab('forense', this)">
+                <i class="fa-solid fa-magnifying-glass-dollar"></i> Auditoría Forense
+            </button>
             <button class="nav-btn" onclick="cambiarTab('calculadoras', this)">
                 <i class="fa-solid fa-calculator"></i> Calculadoras Fiscales
             </button>
@@ -608,15 +611,15 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <h4>Escáner IA de Facturas</h4>
                                 <p>Extraé CUIT, IVA, validá Módulo 11 y generá asientos balanceados.</p>
                             </div>
+                            <div class="action-card" onclick="cambiarTab('forense')">
+                                <i class="fa-solid fa-magnifying-glass-dollar" style="color: #ef4444;"></i>
+                                <h4>Auditoría Forense</h4>
+                                <p>Ley de Benford y detector de anomalías sobre archivos Excel o CSV.</p>
+                            </div>
                             <div class="action-card" onclick="cambiarTab('calculadoras')">
                                 <i class="fa-solid fa-store" style="color: var(--dorado);"></i>
                                 <h4>Monotributo & SIFERE</h4>
                                 <p>Categorizador express y cálculo de Convenio Multilateral.</p>
-                            </div>
-                            <div class="action-card" onclick="cambiarTab('calculadoras')">
-                                <i class="fa-solid fa-seedling" style="color: var(--verde-exito);"></i>
-                                <h4>Inversiones y Préstamos</h4>
-                                <p>Proyecciones de interés compuesto y cuotas sistema francés.</p>
                             </div>
                             <div class="action-card" onclick="cambiarTab('cv')">
                                 <i class="fa-solid fa-id-card" style="color: var(--azul-claro);"></i>
@@ -662,6 +665,77 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <div id="resultadoEscaner" style="text-align: center;">
                             <i class="fa-solid fa-robot" style="font-size: 3em; color: #cbd5e1; margin-bottom: 12px;"></i>
                             <p style="color: var(--texto-suave); margin: 0; font-weight: 500;">Esperando imagen para analizar...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA: AUDITORÍA FORENSE ==================== -->
+            <section id="tab-forense" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-magnifying-glass-dollar" style="color: #ef4444;"></i> Auditoría Forense (Ley de Benford)</h2>
+                        <p class="page-subtitle">Análisis de anomalías en mayores, compras o ventas. Procesamiento 100% local en tu navegador.</p>
+                    </div>
+                </div>
+
+                <!-- CONTROLES DE CARGA Y DEMOS -->
+                <div class="panel-box" style="margin-bottom: 24px;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+                            <input type="file" id="inputForense" accept=".xlsx,.xls,.csv" style="display: none;" onchange="procesarArchivoForense(event)" />
+                            <button onclick="document.getElementById('inputForense').click()" class="btn-calc" style="background: linear-gradient(135deg, #0891B2, #0F172A); margin: 0;">
+                                <i class="fa-solid fa-file-excel"></i> Subir Excel / CSV
+                            </button>
+                            <button onclick="cargarDemoForense('limpio')" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669); margin: 0; font-size: 0.9rem;">
+                                <i class="fa-solid fa-check"></i> Demo: Datos Normales
+                            </button>
+                            <button onclick="cargarDemoForense('fraude')" class="btn-calc" style="background: linear-gradient(135deg, #ef4444, #b91c1c); margin: 0; font-size: 0.9rem;">
+                                <i class="fa-solid fa-skull-crossbones"></i> Demo: Datos Manipulados
+                            </button>
+                        </div>
+                        <small id="forense-archivo-info" style="color: var(--texto-suave);">Ningún archivo cargado aún</small>
+                    </div>
+                </div>
+
+                <!-- RESULTADOS (OCULTO HASTA ANALIZAR) -->
+                <div id="forense-resultados" style="display: none;">
+                    <!-- KPIs DE RIESGO -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card" id="kpi-riesgo-card">
+                            <small>Índice de Riesgo</small>
+                            <div class="valor" id="forense-riesgo-score">0 / 100</div>
+                            <div class="sub" id="forense-riesgo-label">-</div>
+                        </div>
+                        <div class="kpi-card">
+                            <small>Registros Analizados</small>
+                            <div class="valor" id="forense-total-reg">0</div>
+                            <div class="sub" id="forense-suma-total">$ 0,00</div>
+                        </div>
+                        <div class="kpi-card">
+                            <small>Conformidad Benford (MAD)</small>
+                            <div class="valor" id="forense-mad">0.000</div>
+                            <div class="sub" id="forense-mad-label">-</div>
+                        </div>
+                        <div class="kpi-card">
+                            <small>Alertas Detectadas</small>
+                            <div class="valor" id="forense-alertas-num">0</div>
+                            <div class="sub" id="forense-alertas-sub">Redondos / Duplicados / Outliers</div>
+                        </div>
+                    </div>
+
+                    <!-- GRÁFICO BENFORD + HALLAZGOS -->
+                    <div class="dashboard-two-col">
+                        <div class="panel-box">
+                            <h3><i class="fa-solid fa-chart-column" style="color: var(--azul-claro);"></i> Distribución Primer Dígito vs. Ley de Benford</h3>
+                            <div style="position: relative; height: 310px; width: 100%;">
+                                <canvas id="graficoBenford"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="panel-box">
+                            <h3><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Hallazgos de Auditoría</h3>
+                            <div id="forense-lista-hallazgos" style="max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
                         </div>
                     </div>
                 </div>
@@ -907,6 +981,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script is:inline>
     // 1. NAVEGACIÓN POR PESTAÑAS
@@ -926,7 +1001,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-// 2. INDICADORES EN VIVO (/api/indicadores con respaldo directo)
+    // 2. INDICADORES EN VIVO (/api/indicadores con respaldo directo)
     async function cargarIndicadores() {
         const tickerEl = document.getElementById('ticker-indicadores');
         const kpiEl = document.getElementById('kpi-grid');
@@ -943,7 +1018,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 if (!res.ok) throw new Error('API local no disponible');
                 data = await res.json();
             } catch (errApi) {
-                // Plan B: consulta directa a DolarAPI si /api/indicadores falla o estás en local
                 const resDirecto = await fetch('https://dolarapi.com/v1/dolares');
                 if (!resDirecto.ok) throw new Error('Error en respaldo DolarAPI');
                 const dolares = await resDirecto.json();
@@ -1327,6 +1401,178 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     document.onkeydown = (e) => {
         if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
     };
+
+    // 11. MOTOR DE AUDITORÍA FORENSE (LEY DE BENFORD + ANOMALÍAS)
+    let graficoBenfordInst = null;
+
+    window.cargarDemoForense = function(tipo) {
+        const importes = [];
+        if (tipo === 'limpio') {
+            for (let i = 0; i < 350; i++) {
+                const val = Math.pow(10, 2 + Math.random() * 3.5);
+                importes.push(Math.round(val * 100) / 100);
+            }
+            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Compras Normales (350 reg.)";
+        } else {
+            for (let i = 0; i < 180; i++) {
+                const val = Math.pow(10, 2.5 + Math.random() * 2.5);
+                importes.push(Math.round(val * 100) / 100);
+            }
+            for (let i = 0; i < 90; i++) importes.push(95000 + Math.floor(Math.random() * 4900));
+            for (let i = 0; i < 60; i++) importes.push((Math.floor(Math.random() * 8) + 2) * 10000);
+            for (let i = 0; i < 20; i++) importes.push(48750.50);
+            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Posible Fraude / Manipulación (350 reg.)";
+        }
+        ejecutarAuditoriaForense(importes);
+    };
+
+    window.procesarArchivoForense = function(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        document.getElementById('forense-archivo-info').innerText = `Archivo: ${file.name}`;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const hoja = workbook.Sheets[workbook.SheetNames[0]];
+                const filas = XLSX.utils.sheet_to_json(hoja, { header: 1 });
+
+                const importes = [];
+                filas.forEach(fila => {
+                    fila.forEach(celda => {
+                        let num = typeof celda === 'number' ? celda : parseFloat(String(celda || '').replace(/[^0-9.-]/g, ''));
+                        if (!isNaN(num) && num >= 10) importes.push(Math.abs(num));
+                    });
+                });
+
+                if (importes.length < 15) {
+                    alert("Se necesitan al menos 15 importes numéricos en el archivo para aplicar la Ley de Benford.");
+                    return;
+                }
+                ejecutarAuditoriaForense(importes);
+            } catch (err) {
+                alert("No se pudo leer el archivo: " + err.message);
+            }
+        };
+        reader.readAsArrayBuffer(file);
+    };
+
+    function ejecutarAuditoriaForense(importes) {
+        document.getElementById('forense-resultados').style.display = 'block';
+        const n = importes.length;
+        const sumaTotal = importes.reduce((a, b) => a + b, 0);
+
+        const conteo = Array(10).fill(0);
+        importes.forEach(v => {
+            const primerDigito = parseInt(String(v).replace(/[^1-9]/g, '')[0], 10);
+            if (primerDigito >= 1 && primerDigito <= 9) conteo[primerDigito]++;
+        });
+
+        const benfordEsperado = [0, 30.1, 17.6, 12.5, 9.7, 7.9, 6.7, 5.8, 5.1, 4.6];
+        const observadoPct = [];
+        let sumaDesvios = 0;
+
+        for (let d = 1; d <= 9; d++) {
+            const pct = (conteo[d] / n) * 100;
+            observadoPct.push(Math.round(pct * 10) / 10);
+            sumaDesvios += Math.abs((pct / 100) - (benfordEsperado[d] / 100));
+        }
+        const mad = sumaDesvios / 9;
+
+        let madLabel = "Conformidad Alta", madColor = "#10b981", riesgoBenford = 10;
+        if (mad > 0.015) { madLabel = "No Conforme (Alerta)"; madColor = "#ef4444"; riesgoBenford = 50; }
+        else if (mad > 0.012) { madLabel = "Conformidad Marginal"; madColor = "#f59e0b"; riesgoBenford = 30; }
+        else if (mad > 0.006) { madLabel = "Conformidad Aceptable"; madColor = "#0891B2"; riesgoBenford = 15; }
+
+        const redondos = importes.filter(v => v >= 1000 && v % 1000 === 0);
+        const pctRedondos = (redondos.length / n) * 100;
+
+        const freq = {};
+        importes.forEach(v => { const k = v.toFixed(2); freq[k] = (freq[k] || 0) + 1; });
+        const duplicados = Object.entries(freq).filter(([_, c]) => c >= 3).sort((a, b) => b[1] - a[1]);
+
+        const media = sumaTotal / n;
+        const desvStd = Math.sqrt(importes.reduce((a, b) => a + Math.pow(b - media, 2), 0) / n);
+        const outliers = importes.filter(v => desvStd > 0 && Math.abs((v - media) / desvStd) > 3);
+
+        const riesgoRedondos = pctRedondos > 15 ? 25 : pctRedondos > 8 ? 10 : 0;
+        const riesgoDup = duplicados.length > 0 ? Math.min(25, duplicados.length * 8) : 0;
+        const score = Math.min(100, riesgoBenford + riesgoRedondos + riesgoDup);
+
+        let scoreLabel = "Riesgo Bajo", scoreColor = "#10b981";
+        if (score >= 60) { scoreLabel = "Riesgo Alto — Requiere Revisión"; scoreColor = "#ef4444"; }
+        else if (score >= 30) { scoreLabel = "Riesgo Moderado"; scoreColor = "#f59e0b"; }
+
+        document.getElementById('forense-riesgo-score').innerText = `${score} / 100`;
+        document.getElementById('forense-riesgo-score').style.color = scoreColor;
+        document.getElementById('forense-riesgo-label').innerText = scoreLabel;
+        document.getElementById('forense-riesgo-label').style.color = scoreColor;
+        document.getElementById('kpi-riesgo-card').style.borderTopColor = scoreColor;
+
+        document.getElementById('forense-total-reg').innerText = n.toLocaleString('es-AR');
+        document.getElementById('forense-suma-total').innerText = fmtMoneda(sumaTotal);
+
+        document.getElementById('forense-mad').innerText = mad.toFixed(4);
+        document.getElementById('forense-mad-label').innerText = madLabel;
+        document.getElementById('forense-mad-label').style.color = madColor;
+
+        const totalAlertas = (pctRedondos > 10 ? 1 : 0) + duplicados.length + (outliers.length > 0 ? 1 : 0) + (mad > 0.015 ? 1 : 0);
+        document.getElementById('forense-alertas-num').innerText = totalAlertas;
+
+        const hallazgos = [];
+        if (mad > 0.015) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Desvío Crítico de Benford</div><div class="vencimiento-item-titulo">MAD de ${mad.toFixed(4)} supera el umbral de 0.015. Posible fraccionamiento o manipulación manual.</div></div></div>`);
+        }
+        if (pctRedondos > 10) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #f59e0b;"><div><div class="vencimiento-item-dia" style="color: #f59e0b;">Exceso de Importes Redondos (${pctRedondos.toFixed(1)}%)</div><div class="vencimiento-item-titulo">Se detectaron ${redondos.length} registros múltiplos exactos de $1.000.</div></div></div>`);
+        }
+        duplicados.slice(0, 4).forEach(([monto, veces]) => {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Posible Duplicación: ${fmtMoneda(parseFloat(monto))}</div><div class="vencimiento-item-titulo">El mismo importe exacto se repite ${veces} veces en la muestra.</div></div></div>`);
+        });
+        if (outliers.length > 0) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #8b5cf6;"><div><div class="vencimiento-item-dia" style="color: #8b5cf6;">Valores Extremos (Outliers): ${outliers.length}</div><div class="vencimiento-item-titulo">Importes que superan 3 desvíos estándar (máx: ${fmtMoneda(Math.max(...outliers))}).</div></div></div>`);
+        }
+        if (hallazgos.length === 0) {
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #10b981;"><div><div class="vencimiento-item-dia" style="color: #10b981;">Sin Anomalías Significativas</div><div class="vencimiento-item-titulo">La muestra respeta la Ley de Benford y no presenta concentraciones inusuales.</div></div></div>`);
+        }
+        document.getElementById('forense-lista-hallazgos').innerHTML = hallazgos.join('');
+
+        const ctx = document.getElementById('graficoBenford');
+        if (ctx && typeof Chart !== 'undefined') {
+            if (graficoBenfordInst) graficoBenfordInst.destroy();
+            graficoBenfordInst = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['1', '2', '3', '4', '5', '6', '7', '8', '9'],
+                    datasets: [
+                        {
+                            label: 'Observado (%)',
+                            data: observadoPct,
+                            backgroundColor: 'rgba(8, 145, 178, 0.75)',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Ley de Benford (%)',
+                            data: benfordEsperado.slice(1),
+                            type: 'line',
+                            borderColor: '#ef4444',
+                            backgroundColor: '#ef4444',
+                            borderWidth: 2.5,
+                            tension: 0.3,
+                            pointRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'Frecuencia (%)' } } }
+                }
+            });
+        }
+    }
 </script>
 </body>
 </html>
