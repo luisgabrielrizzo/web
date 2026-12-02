@@ -926,7 +926,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // 2. INDICADORES EN VIVO (/api/indicadores)
+// 2. INDICADORES EN VIVO (/api/indicadores con respaldo directo)
     async function cargarIndicadores() {
         const tickerEl = document.getElementById('ticker-indicadores');
         const kpiEl = document.getElementById('kpi-grid');
@@ -937,9 +937,28 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             : '-';
 
         try {
-            const res = await fetch('/api/indicadores');
-            if (!res.ok) throw new Error('Error API');
-            const data = await res.json();
+            let data;
+            try {
+                const res = await fetch('/api/indicadores');
+                if (!res.ok) throw new Error('API local no disponible');
+                data = await res.json();
+            } catch (errApi) {
+                // Plan B: consulta directa a DolarAPI si /api/indicadores falla o estás en local
+                const resDirecto = await fetch('https://dolarapi.com/v1/dolares');
+                if (!resDirecto.ok) throw new Error('Error en respaldo DolarAPI');
+                const dolares = await resDirecto.json();
+                const buscar = (casa) => dolares.find(d => d.casa === casa) || null;
+                data = {
+                    actualizado: new Date().toISOString(),
+                    dolares: {
+                        oficial: buscar('oficial'),
+                        blue: buscar('blue'),
+                        mep: buscar('bolsa'),
+                        ccl: buscar('contadoconliqui')
+                    },
+                    uva: null
+                };
+            }
 
             const { oficial, blue, mep, ccl } = data.dolares || {};
             const uva = data.uva;
@@ -949,7 +968,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <span class="ticker-pill"><strong>Blue:</strong> ${fmtARS(blue?.venta)}</span>
                 <span class="ticker-pill"><strong>MEP:</strong> ${fmtARS(mep?.venta)}</span>
                 <span class="ticker-pill"><strong>CCL:</strong> ${fmtARS(ccl?.venta)}</span>
-                <span class="ticker-pill"><strong>UVA:</strong> ${fmtARS(uva?.valor)}</span>
+                ${uva ? `<span class="ticker-pill"><strong>UVA:</strong> ${fmtARS(uva.valor)}</span>` : ''}
             `;
 
             if (data.actualizado) {
@@ -978,11 +997,12 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                     <div class="valor">${fmtARS(ccl?.venta)}</div>
                     <div class="sub">Compra: ${fmtARS(ccl?.compra)}</div>
                 </div>
+                ${uva ? `
                 <div class="kpi-card" style="border-top-color: #10b981;">
-                    <small>Valor UVA (${uva?.fecha || 'Hoy'})</small>
-                    <div class="valor">${fmtARS(uva?.valor)}</div>
+                    <small>Valor UVA (${uva.fecha || 'Hoy'})</small>
+                    <div class="valor">${fmtARS(uva.valor)}</div>
                     <div class="sub">Índice BCRA</div>
-                </div>
+                </div>` : ''}
             `;
         } catch (e) {
             tickerEl.innerHTML = `<span style="color: #f59e0b;">Indicadores momentáneamente no disponibles</span>`;
