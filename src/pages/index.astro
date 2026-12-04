@@ -99,16 +99,17 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             flex-direction: column;
             gap: 6px;
             flex: 1;
+            overflow-y: auto;
         }
 
         .nav-btn {
             background: transparent;
             border: none;
             color: #cbd5e1;
-            padding: 12px 14px;
+            padding: 11px 14px;
             border-radius: 10px;
             text-align: left;
-            font-size: 0.94rem;
+            font-size: 0.92rem;
             font-family: var(--fuente-titulos);
             font-weight: 500;
             cursor: pointer;
@@ -392,7 +393,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .resultado-desglose { display: flex; flex-direction: column; gap: 8px; border-top: 2px dashed #cbd5e1; padding-top: 16px; }
         .resultado-desglose div { display: flex; justify-content: space-between; font-size: 1rem; }
 
-        /* PERFIL / CV (CONSERVANDO TU ESTILO ORIGINAL) */
+        /* PERFIL / CV */
         .cv-hero {
             background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(8, 145, 178, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
             color: #fff;
@@ -543,7 +544,13 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <i class="fa-solid fa-camera-retro"></i> Escáner IA
             </button>
             <button class="nav-btn" onclick="cambiarTab('forense', this)">
-                <i class="fa-solid fa-magnifying-glass-dollar"></i> Auditoría Forense
+                <i class="fa-solid fa-magnifying-glass-chart"></i> Revisión Analítica
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('conciliador', this)">
+                <i class="fa-solid fa-building-columns"></i> Conciliador Bancario
+            </button>
+            <button class="nav-btn" onclick="cambiarTab('inflacion', this)">
+                <i class="fa-solid fa-arrow-trend-up"></i> Ajuste RT 6 / NUA
             </button>
             <button class="nav-btn" onclick="cambiarTab('calculadoras', this)">
                 <i class="fa-solid fa-calculator"></i> Calculadoras Fiscales
@@ -612,19 +619,19 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <p>Extraé CUIT, IVA, validá Módulo 11 y generá asientos balanceados.</p>
                             </div>
                             <div class="action-card" onclick="cambiarTab('forense')">
-                                <i class="fa-solid fa-magnifying-glass-dollar" style="color: #ef4444;"></i>
-                                <h4>Auditoría Forense</h4>
-                                <p>Ley de Benford y detector de anomalías sobre archivos Excel o CSV.</p>
+                                <i class="fa-solid fa-magnifying-glass-chart" style="color: #ef4444;"></i>
+                                <h4>Revisión Analítica</h4>
+                                <p>Control de mayores, duplicados, outliers y papel de trabajo en Excel.</p>
                             </div>
-                            <div class="action-card" onclick="cambiarTab('calculadoras')">
-                                <i class="fa-solid fa-store" style="color: var(--dorado);"></i>
-                                <h4>Monotributo & SIFERE</h4>
-                                <p>Categorizador express y cálculo de Convenio Multilateral.</p>
+                            <div class="action-card" onclick="cambiarTab('conciliador')">
+                                <i class="fa-solid fa-building-columns" style="color: var(--azul-claro);"></i>
+                                <h4>Conciliador Bancario</h4>
+                                <p>Cruzá Extracto vs. Mayor Contable y exportá partidas pendientes.</p>
                             </div>
-                            <div class="action-card" onclick="cambiarTab('cv')">
-                                <i class="fa-solid fa-id-card" style="color: var(--azul-claro);"></i>
-                                <h4>Perfil Profesional</h4>
-                                <p>Trayectoria en auditoría externa, formación y contacto directo.</p>
+                            <div class="action-card" onclick="cambiarTab('inflacion')">
+                                <i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i>
+                                <h4>Ajuste RT 6 / NUA</h4>
+                                <p>Coeficiente FACPCE, valor reexpresado y cálculo rápido de RECPAM.</p>
                             </div>
                         </div>
                     </div>
@@ -670,12 +677,12 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA: AUDITORÍA FORENSE ==================== -->
+            <!-- ==================== PESTAÑA: REVISIÓN ANALÍTICA ==================== -->
             <section id="tab-forense" class="tab-content">
                 <div class="page-header">
                     <div>
-                        <h2><i class="fa-solid fa-magnifying-glass-dollar" style="color: #ef4444;"></i> Auditoría Forense (Ley de Benford)</h2>
-                        <p class="page-subtitle">Análisis de anomalías en mayores, compras o ventas. Procesamiento 100% local en tu navegador.</p>
+                        <h2><i class="fa-solid fa-magnifying-glass-chart" style="color: #ef4444;"></i> Revisión Analítica y Control de Mayores</h2>
+                        <p class="page-subtitle">Detección de duplicados, partidas inusuales, cargas en fin de semana y desvío de Benford. 100% local.</p>
                     </div>
                 </div>
 
@@ -688,16 +695,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <i class="fa-solid fa-file-excel"></i> Subir Excel / CSV
                             </button>
                             <button onclick="cargarDemoForense('limpio')" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669); margin: 0; font-size: 0.9rem;">
-                                <i class="fa-solid fa-check"></i> Demo: Datos Normales
+                                <i class="fa-solid fa-check"></i> Demo: Mayor Normal
                             </button>
                             <button onclick="cargarDemoForense('fraude')" class="btn-calc" style="background: linear-gradient(135deg, #ef4444, #b91c1c); margin: 0; font-size: 0.9rem;">
-                                <i class="fa-solid fa-skull-crossbones"></i> Demo: Datos Manipulados
+                                <i class="fa-solid fa-triangle-exclamation"></i> Demo: Mayor con Desvíos
                             </button>
                         </div>
                         <small id="forense-archivo-info" style="color: var(--texto-suave);">Ningún archivo cargado aún</small>
                     </div>
 
-                    <!-- SELECTOR DE COLUMNAS (SE MUESTRA AL SUBIR EXCEL/CSV REAL) -->
+                    <!-- SELECTOR DE COLUMNAS -->
                     <div id="forense-selector-cols" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde);">
                         <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
                             <div class="input-grupo" style="flex: 1; min-width: 200px;">
@@ -709,22 +716,20 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <select id="sel-col-fecha"></select>
                             </div>
                             <button onclick="analizarColumnasSeleccionadas()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); margin: 0; height: 44px;">
-                                <i class="fa-solid fa-play"></i> Ejecutar Auditoría
+                                <i class="fa-solid fa-play"></i> Ejecutar Revisión
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- RESULTADOS (OCULTO HASTA ANALIZAR) -->
+                <!-- RESULTADOS -->
                 <div id="forense-resultados" style="display: none;">
-                    <!-- BARRA DE EXPORTACIÓN -->
                     <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
                         <button onclick="exportarPapelDeTrabajo()" class="btn-calc" style="background: linear-gradient(135deg, #0F172A, #1E293B); margin: 0; font-size: 0.9rem; padding: 10px 18px;">
                             <i class="fa-solid fa-file-arrow-down" style="color: #10b981;"></i> Exportar Papel de Trabajo (.xlsx)
                         </button>
                     </div>
 
-                    <!-- KPIs DE RIESGO -->
                     <div class="kpi-grid">
                         <div class="kpi-card" id="kpi-riesgo-card">
                             <small>Índice de Riesgo</small>
@@ -748,7 +753,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
                     </div>
 
-                    <!-- GRÁFICO BENFORD + HALLAZGOS -->
                     <div class="dashboard-two-col">
                         <div class="panel-box">
                             <h3><i class="fa-solid fa-chart-column" style="color: var(--azul-claro);"></i> Distribución Primer Dígito vs. Ley de Benford</h3>
@@ -758,19 +762,171 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
 
                         <div class="panel-box">
-                            <h3><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Hallazgos de Auditoría</h3>
+                            <h3><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> Hallazgos de Revisión</h3>
                             <div id="forense-lista-hallazgos" style="max-height: 310px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;"></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA 3: CALCULADORAS ==================== -->
+            <!-- ==================== PESTAÑA: CONCILIADOR BANCARIO ==================== -->
+            <section id="tab-conciliador" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-building-columns" style="color: var(--azul-claro);"></i> Conciliador Bancario Express</h2>
+                        <p class="page-subtitle">Cruzá el Extracto Bancario contra tu Mayor Contable en segundos. Procesamiento 100% local.</p>
+                    </div>
+                </div>
+
+                <div class="panel-box" style="margin-bottom: 24px;">
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                        <div class="input-grupo">
+                            <label>1. Extracto Bancario (.xlsx / .csv)</label>
+                            <input type="file" id="fileBanco" accept=".xlsx,.xls,.csv" />
+                        </div>
+                        <div class="input-grupo">
+                            <label>2. Mayor Contable (.xlsx / .csv)</label>
+                            <input type="file" id="fileMayor" accept=".xlsx,.xls,.csv" />
+                        </div>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <button onclick="ejecutarConciliacionArchivos()" class="btn-calc" style="background: linear-gradient(135deg, #0891B2, #0F172A); margin: 0;">
+                            <i class="fa-solid fa-code-compare"></i> Conciliar Archivos
+                        </button>
+                        <button onclick="cargarDemoConciliacion()" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669); margin: 0; font-size: 0.9rem;">
+                            <i class="fa-solid fa-play"></i> Probar con Demo
+                        </button>
+                        <button id="btn-export-concil" onclick="exportarConciliacion()" class="btn-calc" style="display: none; background: #0F172A; margin: 0; font-size: 0.9rem;">
+                            <i class="fa-solid fa-file-excel" style="color: #10b981;"></i> Exportar Conciliación (.xlsx)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="concil-resultados" style="display: none;">
+                    <div class="kpi-grid">
+                        <div class="kpi-card" style="border-top-color: #10b981;">
+                            <small>Partidas Conciliadas</small>
+                            <div class="valor" id="concil-ok">0</div>
+                            <div class="sub">Cruce exacto 1 a 1</div>
+                        </div>
+                        <div class="kpi-card" style="border-top-color: #f59e0b;">
+                            <small>Solo en Banco</small>
+                            <div class="valor" id="concil-solo-banco">0</div>
+                            <div class="sub" id="concil-suma-banco">$ 0,00</div>
+                        </div>
+                        <div class="kpi-card" style="border-top-color: #ef4444;">
+                            <small>Solo en Contabilidad</small>
+                            <div class="valor" id="concil-solo-mayor">0</div>
+                            <div class="sub" id="concil-suma-mayor">$ 0,00</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-two-col">
+                        <div class="panel-box">
+                            <h3><i class="fa-solid fa-landmark" style="color: #f59e0b;"></i> Pendientes en Contabilidad (Solo en Banco)</h3>
+                            <div id="tabla-solo-banco" style="max-height: 300px; overflow-y: auto; font-size: 0.88rem;"></div>
+                        </div>
+                        <div class="panel-box">
+                            <h3><i class="fa-solid fa-book" style="color: #ef4444;"></i> Pendientes en Banco (Solo en Mayor)</h3>
+                            <div id="tabla-solo-mayor" style="max-height: 300px; overflow-y: auto; font-size: 0.88rem;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA: AJUSTE POR INFLACIÓN (RT 6 / NUA) ==================== -->
+            <section id="tab-inflacion" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i> Ajuste por Inflación (RT 6 / NUA)</h2>
+                        <p class="page-subtitle">Cálculo rápido de coeficiente de reexpresión, valor ajustado y RECPAM.</p>
+                    </div>
+                </div>
+
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);">Datos de la Partida</h3>
+                        <div class="input-grupo">
+                            <label>Importe Histórico ($)</label>
+                            <input type="number" id="rt6Importe" value="1000000" oninput="calcularRT6()" />
+                        </div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Índice FACPCE Origen</label>
+                                <input type="number" id="rt6IndOrigen" value="6725.56" step="0.01" oninput="calcularRT6()" />
+                            </div>
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Índice FACPCE Cierre</label>
+                                <input type="number" id="rt6IndCierre" value="9415.78" step="0.01" oninput="calcularRT6()" />
+                            </div>
+                        </div>
+                        <small style="color: var(--texto-suave);">Ingresá los índices de la serie empalmada FACPCE del mes de origen y del mes de cierre.</small>
+                    </div>
+
+                    <div class="calc-resultados" style="border-left-color: #10b981;">
+                        <div class="resultado-card">
+                            <h4>Valor Reexpresado al Cierre</h4>
+                            <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
+                        </div>
+                        <div class="resultado-desglose">
+                            <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">1.0000</strong></div>
+                            <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
+                            <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PESTAÑA: CALCULADORAS ==================== -->
             <section id="tab-calculadoras" class="tab-content">
                 <div class="page-header">
                     <div>
                         <h2><i class="fa-solid fa-calculator"></i> Calculadoras Fiscales y Financieras</h2>
-                        <p class="page-subtitle">Herramientas prácticas para proyecciones financieras, Convenio Multilateral y Monotributo.</p>
+                        <p class="page-subtitle">Desglose de comprobantes, Convenio Multilateral, Monotributo y proyecciones financieras.</p>
+                    </div>
+                </div>
+
+                <!-- DESGLOSE RÁPIDO IVA / PERCEPCIONES -->
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-percent"></i> Desglose Rápido de Facturas (IVA / IIBB)</h3>
+                        <div class="input-grupo">
+                            <label>Modo de Cálculo</label>
+                            <select id="ivaModo" onchange="calcularDesgloseIVA()">
+                                <option value="desdeTotal">Tengo el TOTAL final (desglosar Neto e IVA)</option>
+                                <option value="desdeNeto">Tengo el NETO gravado (sumar IVA y Percepciones)</option>
+                            </select>
+                        </div>
+                        <div class="input-grupo">
+                            <label>Importe ($)</label>
+                            <input type="number" id="ivaImporte" value="121000" oninput="calcularDesgloseIVA()" />
+                        </div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Alícuota IVA (%)</label>
+                                <select id="ivaAlicuota" onchange="calcularDesgloseIVA()">
+                                    <option value="21" selected>21%</option>
+                                    <option value="10.5">10,5%</option>
+                                    <option value="27">27%</option>
+                                    <option value="0">0% (Exento)</option>
+                                </select>
+                            </div>
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Percep. IIBB / Otros (%)</label>
+                                <input type="number" id="ivaPercep" value="0" step="0.1" min="0" oninput="calcularDesgloseIVA()" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calc-resultados" style="border-left-color: var(--azul-claro);">
+                        <div class="resultado-card">
+                            <h4>Total Comprobante</h4>
+                            <div class="monto" id="resIvaTotal" style="color: var(--azul-claro);">$ 0,00</div>
+                        </div>
+                        <div class="resultado-desglose">
+                            <div><span>Neto Gravado:</span><strong id="resIvaNeto">$ 0,00</strong></div>
+                            <div><span>IVA Discriminado:</span><strong id="resIvaMonto">$ 0,00</strong></div>
+                            <div><span>Percepciones / Otros:</span><strong id="resIvaPercep">$ 0,00</strong></div>
+                        </div>
                     </div>
                 </div>
 
@@ -855,7 +1011,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA 4: PERFIL / CV ==================== -->
+            <!-- ==================== PESTAÑA: PERFIL / CV ==================== -->
             <section id="tab-cv" class="tab-content">
                 <div class="cv-hero">
                     <div id="particles-js"></div>
@@ -936,7 +1092,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA 5: BLOG ==================== -->
+            <!-- ==================== PESTAÑA: BLOG ==================== -->
             <section id="tab-blog" class="tab-content">
                 <div class="page-header">
                     <div>
@@ -1332,8 +1488,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('box-mono').style.borderLeftColor = color;
     };
 
-    setTimeout(() => { calcularInversion(); calcularPrestamo(); calcularCM(); calcularMonotributo(); }, 500);
-
     // 7. MODO OSCURO Y MODO AUDITOR
     const btnD = document.getElementById('btn-dark-mode');
     if (localStorage.getItem('tema-oscuro') === 'activado') document.body.classList.add('dark-mode');
@@ -1426,7 +1580,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
     };
 
-// 11. MOTOR DE AUDITORÍA FORENSE PRO (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
+    // 11. MOTOR DE REVISIÓN ANALÍTICA (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
     let graficoBenfordInst = null;
     let forenseFilasRaw = [];
     let forenseEncabezados = [];
@@ -1438,7 +1592,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             return new Date(Math.round((valor - 25569) * 86400 * 1000));
         }
         const str = String(valor).trim();
-        // Formato DD/MM/YYYY o DD-MM-YYYY
         const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
         if (m) {
             const anio = m[3].length === 2 ? 2000 + parseInt(m[3], 10) : parseInt(m[3], 10);
@@ -1461,7 +1614,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 if (d.getDay() === 6) d.setDate(d.getDate() + 2);
                 registros.push({ fila: i + 2, importe: val, fecha: d, raw: { Nro: i + 1, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
             }
-            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Compras Normales (350 reg.)";
+            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Mayor Normal (350 reg.)";
         } else {
             for (let i = 0; i < 180; i++) {
                 const val = Math.round(Math.pow(10, 2.5 + Math.random() * 2.5) * 100) / 100;
@@ -1470,7 +1623,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             }
             for (let i = 0; i < 90; i++) {
                 const val = 95000 + Math.floor(Math.random() * 4900);
-                const d = new Date(2026, 9, 18); // Domingo
+                const d = new Date(2026, 9, 18);
                 registros.push({ fila: 182 + i, importe: val, fecha: d, raw: { Nro: 181 + i, Fecha: d.toLocaleDateString('es-AR'), Importe: val } });
             }
             for (let i = 0; i < 60; i++) {
@@ -1482,7 +1635,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 const d = new Date(2026, 9, 20);
                 registros.push({ fila: 332 + i, importe: 48750.50, fecha: d, raw: { Nro: 331 + i, Fecha: d.toLocaleDateString('es-AR'), Importe: 48750.50 } });
             }
-            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Posible Fraude / Manipulación (350 reg.)";
+            document.getElementById('forense-archivo-info').innerText = "Dataset Demo: Mayor con Desvíos (350 reg.)";
         }
         ejecutarAuditoriaForense(registros, document.getElementById('forense-archivo-info').innerText);
     };
@@ -1565,7 +1718,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const importes = registros.map(r => r.importe);
         const sumaTotal = importes.reduce((a, b) => a + b, 0);
 
-        // 1. Ley de Benford
         const conteo = Array(10).fill(0);
         importes.forEach(v => {
             const primerDigito = parseInt(String(v).replace(/[^1-9]/g, '')[0], 10);
@@ -1588,7 +1740,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         else if (mad > 0.012) { madLabel = "Conformidad Marginal"; madColor = "#f59e0b"; riesgoBenford = 25; }
         else if (mad > 0.006) { madLabel = "Conformidad Aceptable"; madColor = "#0891B2"; riesgoBenford = 15; }
 
-        // 2. Anomalías (Redondos, Duplicados, Outliers, Fines de semana)
         const freq = {};
         registros.forEach(r => { const k = r.importe.toFixed(2); freq[k] = (freq[k] || 0) + 1; });
         const duplicados = Object.entries(freq).filter(([_, c]) => c >= 3).sort((a, b) => b[1] - a[1]);
@@ -1614,7 +1765,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const pctRedondos = (cantRedondos / n) * 100;
         const pctFinde = (cantFinde / n) * 100;
 
-        // 3. Scoring de Riesgo (0 a 100)
         const riesgoRedondos = pctRedondos > 15 ? 20 : pctRedondos > 8 ? 10 : 0;
         const riesgoDup = duplicados.length > 0 ? Math.min(20, duplicados.length * 7) : 0;
         const riesgoFinde = pctFinde > 5 ? 15 : cantFinde > 0 ? 5 : 0;
@@ -1624,7 +1774,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (score >= 60) { scoreLabel = "Riesgo Alto — Requiere Revisión"; scoreColor = "#ef4444"; }
         else if (score >= 30) { scoreLabel = "Riesgo Moderado"; scoreColor = "#f59e0b"; }
 
-        // Guardamos el resumen para el botón de Exportar Papel de Trabajo
         ultimoInformeForense = {
             fuente: nombreFuente,
             fechaAnalisis: new Date().toLocaleString('es-AR'),
@@ -1641,7 +1790,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             sospechosos
         };
 
-        // 4. Actualizar KPIs
         document.getElementById('forense-riesgo-score').innerText = `${score} / 100`;
         document.getElementById('forense-riesgo-score').style.color = scoreColor;
         document.getElementById('forense-riesgo-label').innerText = scoreLabel;
@@ -1658,10 +1806,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const totalAlertas = (pctRedondos > 10 ? 1 : 0) + duplicados.length + (cantOutliers > 0 ? 1 : 0) + (mad > 0.015 ? 1 : 0) + (cantFinde > 0 ? 1 : 0);
         document.getElementById('forense-alertas-num').innerText = totalAlertas;
 
-        // 5. Renderizar Hallazgos
         const hallazgos = [];
         if (mad > 0.015) {
-            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Desvío Crítico de Benford</div><div class="vencimiento-item-titulo">MAD de ${mad.toFixed(4)} supera el umbral de 0.015. Posible fraccionamiento o manipulación manual.</div></div></div>`);
+            hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ef4444;"><div><div class="vencimiento-item-dia" style="color: #ef4444;">Desvío Crítico de Benford</div><div class="vencimiento-item-titulo">MAD de ${mad.toFixed(4)} supera el umbral de 0.015. Posible fraccionamiento o carga manual atípica.</div></div></div>`);
         }
         if (cantFinde > 0) {
             hallazgos.push(`<div class="vencimiento-item" style="border-left-color: #ec4899;"><div><div class="vencimiento-item-dia" style="color: #ec4899;">Registros en Fines de Semana: ${cantFinde} (${pctFinde.toFixed(1)}%)</div><div class="vencimiento-item-titulo">Movimientos fechados en sábados o domingos. Verificar autorización y respaldo.</div></div></div>`);
@@ -1680,7 +1827,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
         document.getElementById('forense-lista-hallazgos').innerHTML = hallazgos.join('');
 
-        // 6. Gráfico Chart.js
         const ctx = document.getElementById('graficoBenford');
         if (ctx && typeof Chart !== 'undefined') {
             if (graficoBenfordInst) graficoBenfordInst.destroy();
@@ -1704,7 +1850,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
         const wb = XLSX.utils.book_new();
         const resumenRows = [
-            ["PAPEL DE TRABAJO — AUDITORÍA FORENSE (LEY DE BENFORD)"],
+            ["PAPEL DE TRABAJO — REVISIÓN ANALÍTICA Y CONTROL DE MAYORES"],
             ["Elaborado por:", "Luis Gabriel Rizzo — Contador Público"],
             ["Fecha de Análisis:", inf.fechaAnalisis],
             ["Fuente Analizada:", inf.fuente],
@@ -1721,15 +1867,160 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         ];
 
         const wsResumen = XLSX.utils.aoa_to_sheet(resumenRows);
-        XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen_Auditoria");
+        XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen_Revision");
 
         const wsSospechosos = inf.sospechosos.length > 0
             ? XLSX.utils.json_to_sheet(inf.sospechosos)
             : XLSX.utils.aoa_to_sheet([["Sin partidas con alertas detectadas en la muestra."]]);
-        XLSX.utils.book_append_sheet(wb, wsSospechosos, "Partidas_Sospechosas");
+        XLSX.utils.book_append_sheet(wb, wsSospechosos, "Partidas_a_Revisar");
 
-        XLSX.writeFile(wb, `Papel_Trabajo_Forense_${new Date().toISOString().slice(0, 10)}.xlsx`);
+        XLSX.writeFile(wb, `Papel_Trabajo_Revision_Analitica_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
+
+    // 12. DESGLOSE RÁPIDO IVA / PERCEPCIONES
+    window.calcularDesgloseIVA = function() {
+        const modo = document.getElementById('ivaModo')?.value;
+        const imp = parseFloat(document.getElementById('ivaImporte')?.value) || 0;
+        const alicIva = (parseFloat(document.getElementById('ivaAlicuota')?.value) || 0) / 100;
+        const alicPercep = (parseFloat(document.getElementById('ivaPercep')?.value) || 0) / 100;
+
+        let neto = 0, iva = 0, percep = 0, total = 0;
+        if (modo === 'desdeTotal') {
+            neto = imp / (1 + alicIva + alicPercep);
+            iva = neto * alicIva;
+            percep = neto * alicPercep;
+            total = imp;
+        } else {
+            neto = imp;
+            iva = neto * alicIva;
+            percep = neto * alicPercep;
+            total = neto + iva + percep;
+        }
+
+        document.getElementById('resIvaTotal').innerText = fmtMoneda(total);
+        document.getElementById('resIvaNeto').innerText = fmtMoneda(neto);
+        document.getElementById('resIvaMonto').innerText = fmtMoneda(iva);
+        document.getElementById('resIvaPercep').innerText = fmtMoneda(percep);
+    };
+
+    // 13. AJUSTE POR INFLACIÓN (RT 6 / NUA)
+    window.calcularRT6 = function() {
+        const imp = parseFloat(document.getElementById('rt6Importe')?.value) || 0;
+        const indO = parseFloat(document.getElementById('rt6IndOrigen')?.value) || 1;
+        const indC = parseFloat(document.getElementById('rt6IndCierre')?.value) || 1;
+
+        const coef = indO > 0 ? indC / indO : 1;
+        const ajustado = imp * coef;
+        const recpam = ajustado - imp;
+        const pct = (coef - 1) * 100;
+
+        document.getElementById('resRt6Ajustado').innerText = fmtMoneda(ajustado);
+        document.getElementById('resRt6Coef').innerText = coef.toFixed(4);
+        document.getElementById('resRt6Pct').innerText = pct.toFixed(2) + '%';
+        document.getElementById('resRt6Recpam').innerText = fmtMoneda(recpam);
+    };
+
+    // 14. CONCILIADOR BANCARIO EXPRESS
+    let ultimaConciliacion = null;
+
+    function leerMovimientosExcel(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                    const filas = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+                    const movs = [];
+                    filas.slice(1).forEach((fila, idx) => {
+                        let monto = null;
+                        for (let c = fila.length - 1; c >= 0; c--) {
+                            const v = fila[c];
+                            const num = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, ''));
+                            if (!isNaN(num) && Math.abs(num) > 0) { monto = Math.round(num * 100) / 100; break; }
+                        }
+                        if (monto !== null) {
+                            movs.push({ fila: idx + 2, detalle: String(fila[1] || fila[0] || `Mov #${idx + 1}`).slice(0, 45), importe: monto });
+                        }
+                    });
+                    resolve(movs);
+                } catch (err) { reject(err); }
+            };
+            reader.readAsArrayBuffer(file);
+        });
+    }
+
+    window.ejecutarConciliacionArchivos = async function() {
+        const fBanco = document.getElementById('fileBanco').files[0];
+        const fMayor = document.getElementById('fileMayor').files[0];
+        if (!fBanco || !fMayor) { alert("Subí ambos archivos (Extracto Bancario y Mayor Contable) para conciliar."); return; }
+        const [banco, mayor] = await Promise.all([leerMovimientosExcel(fBanco), leerMovimientosExcel(fMayor)]);
+        cruzarConciliacion(banco, mayor);
+    };
+
+    window.cargarDemoConciliacion = function() {
+        const banco = [
+            { fila: 2, detalle: "Transf. Cliente Sur SRL", importe: 450000 },
+            { fila: 3, detalle: "Pago Proveedor Norte SA", importe: -185000 },
+            { fila: 4, detalle: "Impuesto Ley 25.413 (Deb/Cred)", importe: -12450.80 },
+            { fila: 5, detalle: "Comisión Mantenimiento Cuenta", importe: -18900 },
+            { fila: 6, detalle: "Acreditación Tarjetas", importe: 320500 }
+        ];
+        const mayor = [
+            { fila: 2, detalle: "Cobranza Fact A-000124", importe: 450000 },
+            { fila: 3, detalle: "OP 458 - Norte SA", importe: -185000 },
+            { fila: 4, detalle: "Cobranza Posnet", importe: 320500 },
+            { fila: 5, detalle: "Cheque N° 88412 (En tránsito)", importe: -95000 },
+            { fila: 6, detalle: "Depósito 48hs pendiente", importe: 140000 }
+        ];
+        cruzarConciliacion(banco, mayor);
+    };
+
+    function cruzarConciliacion(banco, mayor) {
+        const mayorDisp = mayor.map((m, i) => ({ ...m, usado: false, id: i }));
+        const conciliados = [], soloBanco = [];
+
+        banco.forEach(b => {
+            const match = mayorDisp.find(m => !m.usado && Math.abs(Math.abs(m.importe) - Math.abs(b.importe)) < 0.05);
+            if (match) { match.usado = true; conciliados.push({ banco: b, mayor: match }); }
+            else soloBanco.push(b);
+        });
+        const soloMayor = mayorDisp.filter(m => !m.usado);
+
+        ultimaConciliacion = { conciliados, soloBanco, soloMayor };
+        document.getElementById('concil-resultados').style.display = 'block';
+        document.getElementById('btn-export-concil').style.display = 'inline-flex';
+
+        document.getElementById('concil-ok').innerText = conciliados.length;
+        document.getElementById('concil-solo-banco').innerText = soloBanco.length;
+        document.getElementById('concil-suma-banco').innerText = fmtMoneda(soloBanco.reduce((a, b) => a + b.importe, 0));
+        document.getElementById('concil-solo-mayor').innerText = soloMayor.length;
+        document.getElementById('concil-suma-mayor').innerText = fmtMoneda(soloMayor.reduce((a, b) => a + b.importe, 0));
+
+        const renderLista = (arr, color) => arr.length
+            ? arr.map(x => `<div class="vencimiento-item" style="border-left-color:${color};"><div><div class="vencimiento-item-dia">${x.detalle}</div><div class="vencimiento-item-titulo">Fila ${x.fila}</div></div><strong>${fmtMoneda(x.importe)}</strong></div>`).join('')
+            : '<p style="color:#10b981;">Sin partidas pendientes.</p>';
+
+        document.getElementById('tabla-solo-banco').innerHTML = renderLista(soloBanco, '#f59e0b');
+        document.getElementById('tabla-solo-mayor').innerHTML = renderLista(soloMayor, '#ef4444');
+    }
+
+    window.exportarConciliacion = function() {
+        if (!ultimaConciliacion || typeof XLSX === 'undefined') return;
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloBanco), "Solo_en_Banco");
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloMayor), "Solo_en_Contabilidad");
+        XLSX.writeFile(wb, `Conciliacion_Bancaria_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    };
+
+    // Inicializar calculadoras al cargar
+    setTimeout(() => {
+        calcularInversion();
+        calcularPrestamo();
+        calcularCM();
+        calcularMonotributo();
+        calcularDesgloseIVA();
+        calcularRT6();
+    }, 500);
 </script>
 </body>
 </html>
