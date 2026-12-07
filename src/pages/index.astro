@@ -69,17 +69,60 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             top: 0;
             height: 100vh;
             flex-shrink: 0;
-            z-index: 100;
+            z-index: 150;
             box-shadow: 4px 0 20px rgba(15, 23, 42, 0.12);
+            transition: transform 0.28s ease;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(2px);
+            z-index: 140;
+        }
+        .sidebar-overlay.active { display: block; }
+
+        .btn-mobile-menu {
+            display: none;
+            background: var(--azul-corporativo);
+            color: #ffffff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 10px;
             padding: 6px 10px 20px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
             margin-bottom: 18px;
+        }
+        .brand-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-close-sidebar {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #f8fafc;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
         }
 
         .brand img {
@@ -183,7 +226,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .ticker-items {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 14px;
             overflow-x: auto;
             white-space: nowrap;
             font-size: 0.86rem;
@@ -509,31 +552,64 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .arca-spinner { width: 48px; height: 48px; border: 5px solid #cbd5e1; border-top-color: #0ea5e9; border-radius: 50%; animation: spin 1s linear infinite; margin-top: 20px; }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        /* RESPONSIVE */
+        /* RESPONSIVE DRAWER MÓVIL */
         @media (max-width: 900px) {
-            .app-layout { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; padding: 14px; }
-            .brand { padding-bottom: 12px; margin-bottom: 12px; }
-            .nav-menu { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
-            .nav-btn { white-space: nowrap; padding: 9px 12px; font-size: 0.86rem; }
-            .sidebar-footer { display: none; }
-            .dashboard-two-col, .calculadora-grid, .quick-actions { grid-template-columns: 1fr; }
-            .perfil-flex { flex-direction: column; }
-            .content-area { padding: 18px; }
+            .sidebar {
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 270px;
+                height: 100vh;
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .btn-mobile-menu {
+                display: inline-flex;
+            }
+            .btn-close-sidebar {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .ticker-bar {
+                padding: 10px 14px;
+            }
+            .ticker-meta {
+                display: none;
+            }
+            .dashboard-two-col, .calculadora-grid, .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            .perfil-flex {
+                flex-direction: column;
+            }
+            .content-area {
+                padding: 18px;
+            }
         }
     </style>
 </head>
 <body>
 
+<div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar(false)"></div>
+
 <div class="app-layout">
     <!-- MENÚ LATERAL -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
         <div class="brand">
-            <img src="/fotoperfil.jpg" alt="Luis Rizzo" class="foto-perfil-trigger" />
-            <div>
-                <strong>Luis Gabriel Rizzo</strong>
-                <small>Contador Público • Hub</small>
+            <div class="brand-info">
+                <img src="/fotoperfil.jpg" alt="Luis Rizzo" class="foto-perfil-trigger" />
+                <div>
+                    <strong>Luis Gabriel Rizzo</strong>
+                    <small>Contador Público • Hub</small>
+                </div>
             </div>
+            <button class="btn-close-sidebar" onclick="toggleSidebar(false)" aria-label="Cerrar menú">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
         </div>
 
         <nav class="nav-menu">
@@ -580,6 +656,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     <div class="main-wrapper">
         <!-- BARRA SUPERIOR EN VIVO -->
         <header class="ticker-bar">
+            <button class="btn-mobile-menu" onclick="toggleSidebar(true)" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i> Menú
+            </button>
             <div class="ticker-items" id="ticker-indicadores">
                 <span><i class="fa-solid fa-spinner fa-spin"></i> Conectando con /api/indicadores...</span>
             </div>
@@ -686,7 +765,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                     </div>
                 </div>
 
-                <!-- CONTROLES DE CARGA Y DEMOS -->
                 <div class="panel-box" style="margin-bottom: 20px;">
                     <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
                         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
@@ -704,7 +782,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <small id="forense-archivo-info" style="color: var(--texto-suave);">Ningún archivo cargado aún</small>
                     </div>
 
-                    <!-- SELECTOR DE COLUMNAS -->
                     <div id="forense-selector-cols" style="display: none; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--borde);">
                         <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;">
                             <div class="input-grupo" style="flex: 1; min-width: 200px;">
@@ -722,7 +799,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                     </div>
                 </div>
 
-                <!-- RESULTADOS -->
                 <div id="forense-resultados" style="display: none;">
                     <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
                         <button onclick="exportarPapelDeTrabajo()" class="btn-calc" style="background: linear-gradient(135deg, #0F172A, #1E293B); margin: 0; font-size: 0.9rem; padding: 10px 18px;">
@@ -848,16 +924,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <h3 style="color: var(--azul-corporativo);">Datos de la Partida</h3>
                         <div class="input-grupo">
                             <label>Importe Histórico ($)</label>
-                            <input type="number" id="rt6Importe" value="1000000" oninput="calcularRT6()" />
+                            <input type="number" id="rt6Importe" value="0" placeholder="0.00" oninput="calcularRT6()" />
                         </div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                             <div class="input-grupo" style="flex: 1;">
                                 <label>Índice FACPCE Origen</label>
-                                <input type="number" id="rt6IndOrigen" value="6725.56" step="0.01" oninput="calcularRT6()" />
+                                <input type="number" id="rt6IndOrigen" value="0" step="0.01" placeholder="0.00" oninput="calcularRT6()" />
                             </div>
                             <div class="input-grupo" style="flex: 1;">
                                 <label>Índice FACPCE Cierre</label>
-                                <input type="number" id="rt6IndCierre" value="9415.78" step="0.01" oninput="calcularRT6()" />
+                                <input type="number" id="rt6IndCierre" value="0" step="0.01" placeholder="0.00" oninput="calcularRT6()" />
                             </div>
                         </div>
                         <small style="color: var(--texto-suave);">Ingresá los índices de la serie empalmada FACPCE del mes de origen y del mes de cierre.</small>
@@ -869,7 +945,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                             <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
                         </div>
                         <div class="resultado-desglose">
-                            <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">1.0000</strong></div>
+                            <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">0.0000</strong></div>
                             <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
                             <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
                         </div>
@@ -877,12 +953,12 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA: CALCULADORAS ==================== -->
+            <!-- ==================== PESTAÑA: CALCULADORAS FISCALES ==================== -->
             <section id="tab-calculadoras" class="tab-content">
                 <div class="page-header">
                     <div>
-                        <h2><i class="fa-solid fa-calculator"></i> Calculadoras Fiscales y Financieras</h2>
-                        <p class="page-subtitle">Desglose de comprobantes, Convenio Multilateral, Monotributo y proyecciones financieras.</p>
+                        <h2><i class="fa-solid fa-calculator"></i> Calculadoras Fiscales y Validadores</h2>
+                        <p class="page-subtitle">Desglose de comprobantes, Monotributo, Convenio Multilateral y validación de CUIT / CBU.</p>
                     </div>
                 </div>
 
@@ -899,7 +975,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
                         <div class="input-grupo">
                             <label>Importe ($)</label>
-                            <input type="number" id="ivaImporte" value="121000" oninput="calcularDesgloseIVA()" />
+                            <input type="number" id="ivaImporte" value="0" placeholder="0.00" oninput="calcularDesgloseIVA()" />
                         </div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                             <div class="input-grupo" style="flex: 1;">
@@ -934,19 +1010,18 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div class="calculadora-grid">
                     <div class="calc-controles">
                         <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-store"></i> Categorizador Monotributo Express</h3>
-                        <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="4000000" min="0" /></div>
+                        <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="0" min="0" oninput="calcularMonotributo()" /></div>
                         <div class="input-grupo"><label>Actividad Principal</label>
-                            <select id="monoActividad">
+                            <select id="monoActividad" onchange="calcularMonotributo()">
                                 <option value="servicios">Prestación de Servicios</option>
                                 <option value="comercio">Venta de Cosas Muebles</option>
                             </select>
                         </div>
-                        <button onclick="calcularMonotributo()" class="btn-calc"><i class="fa-solid fa-list-ol"></i> Determinar Categoría</button>
                     </div>
                     <div class="calc-resultados" id="box-mono" style="border-left-color: #f59e0b;">
-                        <div class="resultado-card"><h4>Categoría Sugerida</h4><div class="monto" id="resMonoCat" style="color: #f59e0b; font-size: 3.5rem;">A</div></div>
+                        <div class="resultado-card"><h4>Categoría Sugerida</h4><div class="monto" id="resMonoCat" style="color: #f59e0b; font-size: 3.5rem;">-</div></div>
                         <div class="resultado-desglose">
-                            <div><span id="resMonoMsg" style="color: var(--texto-suave); font-size: 0.9rem;">Límite anual dentro de los parámetros del régimen.</span></div>
+                            <div><span id="resMonoMsg" style="color: var(--texto-suave); font-size: 0.9rem;">Ingresá la facturación anual para determinar la categoría.</span></div>
                         </div>
                     </div>
                 </div>
@@ -955,57 +1030,41 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div class="calculadora-grid">
                     <div class="calc-controles">
                         <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-map-location-dot"></i> Convenio Multilateral (Art. 2)</h3>
-                        <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="5000000" min="0" /></div>
+                        <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="0" min="0" oninput="calcularCM()" /></div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                            <div class="input-grupo" style="flex: 1;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0.1500" step="0.0001" min="0" max="1" /></div>
-                            <div class="input-grupo" style="flex: 1;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="3.0" step="0.1" min="0" /></div>
+                            <div class="input-grupo" style="flex: 1;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0" step="0.0001" min="0" max="1" oninput="calcularCM()" /></div>
+                            <div class="input-grupo" style="flex: 1;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="0" step="0.1" min="0" oninput="calcularCM()" /></div>
                         </div>
-                        <button onclick="calcularCM()" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669);"><i class="fa-solid fa-calculator"></i> Calcular Impuesto</button>
                     </div>
                     <div class="calc-resultados" id="box-cm" style="border-left-color: #10b981;">
-                        <div class="resultado-card"><h4>Impuesto Determinado SIFERE</h4><div class="monto" id="resCmImpuesto" style="color: #10b981;">$0,00</div></div>
+                        <div class="resultado-card"><h4>Impuesto Determinado SIFERE</h4><div class="monto" id="resCmImpuesto" style="color: #10b981;">$ 0,00</div></div>
                         <div class="resultado-desglose">
-                            <div><span>Base Atribuible a Jurisdicción:</span><strong id="resCmBase">$0,00</strong></div>
+                            <div><span>Base Atribuible a Jurisdicción:</span><strong id="resCmBase">$ 0,00</strong></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- SIMULADOR DE INVERSIONES -->
+                <!-- VALIDADOR DE CUIT / CBU -->
                 <div class="calculadora-grid">
                     <div class="calc-controles">
-                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-seedling"></i> Simulador de Inversiones</h3>
-                        <div class="input-grupo"><label>Capital Inicial ($)</label><input type="number" id="capInicial" value="100000" min="0" /></div>
-                        <div class="input-grupo"><label>Aporte Mensual ($)</label><input type="number" id="aporteMensual" value="10000" min="0" /></div>
-                        <div class="input-grupo"><label>Tasa Anual (%)</label><input type="number" id="tasaAnual" value="8" min="0" step="0.1" /></div>
-                        <div class="input-grupo"><label>Plazo (Meses)</label><input type="number" id="mesesPlazo" value="120" min="1" /></div>
-                        <button onclick="calcularInversion()" class="btn-calc"><i class="fa-solid fa-calculator"></i> Proyectar Resultados</button>
-                    </div>
-                    <div class="calc-resultados" id="box-inversion">
-                        <div class="resultado-card"><h4>Capital Final Estimado</h4><div class="monto" id="resTotal">$0,00</div></div>
-                        <div class="resultado-desglose">
-                            <div><span>Total Invertido:</span><strong id="resInvertido">$0,00</strong></div>
-                            <div><span>Intereses Generados:</span><strong id="resIntereses" style="color: var(--verde-exito);">$0,00</strong></div>
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-shield-check"></i> Validador de CUIT y CBU</h3>
+                        <div class="input-grupo">
+                            <label>CUIT / CUIL (11 dígitos, con o sin guiones)</label>
+                            <input type="text" id="inputCuitVal" maxlength="13" placeholder="Ej: 20123456789" oninput="validarCuitCbu()" />
                         </div>
-                        <div style="margin-top: 20px; position: relative; height: 180px; width: 100%;">
-                            <canvas id="graficoInversion"></canvas>
+                        <div class="input-grupo">
+                            <label>CBU Bancario (22 dígitos)</label>
+                            <input type="text" id="inputCbuVal" maxlength="22" placeholder="Ingresá los 22 dígitos del CBU" oninput="validarCuitCbu()" />
                         </div>
                     </div>
-                </div>
-
-                <!-- SIMULADOR DE PRÉSTAMOS -->
-                <div class="calculadora-grid">
-                    <div class="calc-controles">
-                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-building-columns"></i> Simulador de Préstamos</h3>
-                        <div class="input-grupo"><label>Monto del Préstamo ($)</label><input type="number" id="montoPrestamo" value="1000000" min="0" /></div>
-                        <div class="input-grupo"><label>TNA (%)</label><input type="number" id="tasaPrestamo" value="55" min="0" step="0.1" /></div>
-                        <div class="input-grupo"><label>Plazo (Meses)</label><input type="number" id="plazoPrestamo" value="24" min="1" /></div>
-                        <button onclick="calcularPrestamo()" class="btn-calc" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);"><i class="fa-solid fa-file-signature"></i> Calcular Cuota</button>
-                    </div>
-                    <div class="calc-resultados" id="box-prestamo" style="border-left-color: #0ea5e9;">
-                        <div class="resultado-card"><h4>Cuota Mensual Fija</h4><div class="monto" id="resCuota" style="color: #0ea5e9;">$0,00</div></div>
+                    <div class="calc-resultados" style="border-left-color: var(--violeta);">
+                        <div class="resultado-card">
+                            <h4>Resultado de Verificación</h4>
+                            <div id="resCuitEstado" style="font-weight: 700; font-size: 1.05rem; margin: 10px 0; color: var(--texto-suave);">CUIT: Sin ingresar</div>
+                            <div id="resCbuEstado" style="font-weight: 700; font-size: 1.05rem; margin: 10px 0; color: var(--texto-suave);">CBU: Sin ingresar</div>
+                        </div>
                         <div class="resultado-desglose">
-                            <div><span>Total a Devolver:</span><strong id="resTotalPrestamo">$0,00</strong></div>
-                            <div><span>Intereses Pagados:</span><strong id="resInteresesPrestamo" style="color: #f43f5e;">$0,00</strong></div>
+                            <div><span>Entidad Bancaria:</span><strong id="resCbuBanco">-</strong></div>
                         </div>
                     </div>
                 </div>
@@ -1164,7 +1223,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script is:inline>
-    // 1. NAVEGACIÓN POR PESTAÑAS
+    // 1. NAVEGACIÓN POR PESTAÑAS Y DRAWER MÓVIL
+    window.toggleSidebar = function(abrir) {
+        const sb = document.getElementById('sidebar');
+        const ov = document.getElementById('sidebar-overlay');
+        if (!sb || !ov) return;
+        const estado = typeof abrir === 'boolean' ? abrir : !sb.classList.contains('open');
+        sb.classList.toggle('open', estado);
+        ov.classList.toggle('active', estado);
+    };
+
     window.cambiarTab = function(tabId, btnClickeado) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
@@ -1178,6 +1246,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             const matchBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
             if (matchBtn) matchBtn.classList.add('active');
         }
+        toggleSidebar(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1304,7 +1373,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     }
     cargarVencimientos();
 
-    // 5. ESCÁNER IA DE COMPROBANTES (WORKERS AI + BALANCEO)
+    // 5. ESCÁNER IA DE COMPROBANTES
     window.escanearFactura = async function(event) {
         const file = event.target.files[0];
         if (!file) return;
@@ -1405,56 +1474,38 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
     };
 
-    // 6. CALCULADORAS FINANCIERAS E IMPOSITIVAS
+    // 6. CALCULADORAS FISCALES Y VALIDADOR CUIT / CBU
     const fmtMoneda = (val) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(val || 0);
-    let miGraficoInversion = null;
 
-    window.calcularInversion = function() {
-        const p = parseFloat(document.getElementById('capInicial').value);
-        const pmt = parseFloat(document.getElementById('aporteMensual').value);
-        const r = parseFloat(document.getElementById('tasaAnual').value) / 100;
-        const m = parseInt(document.getElementById('mesesPlazo').value);
-        if (isNaN(p) || isNaN(pmt) || isNaN(r) || isNaN(m)) return;
+    window.calcularDesgloseIVA = function() {
+        const modo = document.getElementById('ivaModo')?.value;
+        const imp = parseFloat(document.getElementById('ivaImporte')?.value) || 0;
+        const alicIva = (parseFloat(document.getElementById('ivaAlicuota')?.value) || 0) / 100;
+        const alicPercep = (parseFloat(document.getElementById('ivaPercep')?.value) || 0) / 100;
 
-        const tm = r / 12;
-        const tf = tm === 0 ? p + pmt * m : (p * Math.pow(1 + tm, m)) + (pmt * ((Math.pow(1 + tm, m) - 1) / tm));
-        const ti = p + (pmt * m), int = tf - ti;
-
-        document.getElementById('resTotal').innerText = fmtMoneda(tf);
-        document.getElementById('resInvertido').innerText = fmtMoneda(ti);
-        document.getElementById('resIntereses').innerText = fmtMoneda(int);
-
-        const ctx = document.getElementById('graficoInversion');
-        if (ctx && typeof Chart !== 'undefined') {
-            if (miGraficoInversion) miGraficoInversion.destroy();
-            miGraficoInversion = new Chart(ctx, {
-                type: 'doughnut',
-                data: { labels: ['Capital Invertido', 'Intereses'], datasets: [{ data: [ti, int], backgroundColor: ['#0F172A', '#10b981'], borderWidth: 0 }] },
-                options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'bottom' } } }
-            });
+        let neto = 0, iva = 0, percep = 0, total = 0;
+        if (modo === 'desdeTotal') {
+            neto = imp / (1 + alicIva + alicPercep);
+            iva = neto * alicIva;
+            percep = neto * alicPercep;
+            total = imp;
+        } else {
+            neto = imp;
+            iva = neto * alicIva;
+            percep = neto * alicPercep;
+            total = neto + iva + percep;
         }
-    };
 
-    window.calcularPrestamo = function() {
-        const c = parseFloat(document.getElementById('montoPrestamo').value);
-        const tna = parseFloat(document.getElementById('tasaPrestamo').value);
-        const m = parseInt(document.getElementById('plazoPrestamo').value);
-        if (isNaN(c) || isNaN(tna) || isNaN(m)) return;
-
-        const tm = (tna / 100) / 12;
-        const cu = tm === 0 ? c / m : c * (tm * Math.pow(1 + tm, m)) / (Math.pow(1 + tm, m) - 1);
-        const td = cu * m, int = td - c;
-
-        document.getElementById('resCuota').innerText = fmtMoneda(cu);
-        document.getElementById('resTotalPrestamo').innerText = fmtMoneda(td);
-        document.getElementById('resInteresesPrestamo').innerText = fmtMoneda(int);
+        document.getElementById('resIvaTotal').innerText = fmtMoneda(total);
+        document.getElementById('resIvaNeto').innerText = fmtMoneda(neto);
+        document.getElementById('resIvaMonto').innerText = fmtMoneda(iva);
+        document.getElementById('resIvaPercep').innerText = fmtMoneda(percep);
     };
 
     window.calcularCM = function() {
-        const b = parseFloat(document.getElementById('cmBaseTotal').value);
-        const c = parseFloat(document.getElementById('cmCoeficiente').value);
-        const a = parseFloat(document.getElementById('cmAlicuota').value);
-        if (isNaN(b) || isNaN(c) || isNaN(a)) return;
+        const b = parseFloat(document.getElementById('cmBaseTotal')?.value) || 0;
+        const c = parseFloat(document.getElementById('cmCoeficiente')?.value) || 0;
+        const a = parseFloat(document.getElementById('cmAlicuota')?.value) || 0;
 
         const ba = b * c, imp = ba * (a / 100);
         document.getElementById('resCmBase').innerText = fmtMoneda(ba);
@@ -1462,9 +1513,17 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     };
 
     window.calcularMonotributo = function() {
-        const i = parseFloat(document.getElementById('monoIngresos').value);
-        const act = document.getElementById('monoActividad').value;
-        if (isNaN(i)) return;
+        const i = parseFloat(document.getElementById('monoIngresos')?.value) || 0;
+        const act = document.getElementById('monoActividad')?.value;
+
+        if (i <= 0) {
+            document.getElementById('resMonoCat').innerText = '-';
+            document.getElementById('resMonoCat').style.color = '#f59e0b';
+            document.getElementById('resMonoCat').style.fontSize = '3.5rem';
+            document.getElementById('resMonoMsg').innerText = 'Ingresá la facturación anual para determinar la categoría.';
+            document.getElementById('box-mono').style.borderLeftColor = '#f59e0b';
+            return;
+        }
 
         let cat = '', msg = 'Límite anual dentro de los parámetros del régimen.', color = '#f59e0b';
         if (i <= 6450000) cat = 'A';
@@ -1488,7 +1547,94 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('box-mono').style.borderLeftColor = color;
     };
 
-    // 7. MODO OSCURO Y MODO AUDITOR
+    window.validarCuitCbu = function() {
+        const cuitRaw = (document.getElementById('inputCuitVal')?.value || '').replace(/\D/g, '');
+        const cbuRaw = (document.getElementById('inputCbuVal')?.value || '').replace(/\D/g, '');
+        const elCuit = document.getElementById('resCuitEstado');
+        const elCbu = document.getElementById('resCbuEstado');
+        const elBanco = document.getElementById('resCbuBanco');
+
+        // Validación CUIT (Módulo 11)
+        if (!cuitRaw) {
+            elCuit.innerHTML = 'CUIT: Sin ingresar';
+            elCuit.style.color = 'var(--texto-suave)';
+        } else if (cuitRaw.length !== 11) {
+            elCuit.innerHTML = `CUIT: Incompleto (${cuitRaw.length}/11 dígitos)`;
+            elCuit.style.color = '#f59e0b';
+        } else {
+            const mult = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2];
+            let suma = 0;
+            for (let i = 0; i < 10; i++) suma += parseInt(cuitRaw[i], 10) * mult[i];
+            let dv = 11 - (suma % 11);
+            if (dv === 11) dv = 0;
+            if (dv === 10) dv = 9;
+            const ok = dv === parseInt(cuitRaw[10], 10);
+            const fmt = `${cuitRaw.slice(0,2)}-${cuitRaw.slice(2,10)}-${cuitRaw.slice(10)}`;
+            elCuit.innerHTML = ok ? `✓ CUIT ${fmt} VÁLIDO` : `✗ CUIT ${fmt} INVÁLIDO (DV esperado: ${dv})`;
+            elCuit.style.color = ok ? '#10b981' : '#ef4444';
+        }
+
+        // Validación CBU (22 dígitos + 2 dígitos verificadores)
+        const bancos = {
+            '007': 'Banco Galicia', '011': 'Banco Nación', '014': 'Banco Provincia',
+            '015': 'ICBC', '017': 'BBVA', '027': 'Banco Supervielle',
+            '029': 'Banco Ciudad', '034': 'Banco Patagonia', '072': 'Banco Santander',
+            '150': 'HSBC', '191': 'Banco Credicoop', '259': 'Banco Itaú',
+            '285': 'Banco Macro', '311': 'Nuevo Banco del Chaco', '386': 'Nuevo Banco de Entre Ríos'
+        };
+
+        if (!cbuRaw) {
+            elCbu.innerHTML = 'CBU: Sin ingresar';
+            elCbu.style.color = 'var(--texto-suave)';
+            elBanco.innerText = '-';
+        } else if (cbuRaw.length !== 22) {
+            elCbu.innerHTML = `CBU: Incompleto (${cbuRaw.length}/22 dígitos)`;
+            elCbu.style.color = '#f59e0b';
+            elBanco.innerText = '-';
+        } else {
+            const p1 = [7, 1, 3, 9, 7, 1, 3];
+            let s1 = 0;
+            for (let i = 0; i < 7; i++) s1 += parseInt(cbuRaw[i], 10) * p1[i];
+            const dv1 = (10 - (s1 % 10)) % 10;
+
+            const p2 = [3, 9, 7, 1, 3, 9, 7, 1, 3, 9, 7, 1, 3];
+            let s2 = 0;
+            for (let i = 0; i < 13; i++) s2 += parseInt(cbuRaw[8 + i], 10) * p2[i];
+            const dv2 = (10 - (s2 % 10)) % 10;
+
+            const okCbu = dv1 === parseInt(cbuRaw[7], 10) && dv2 === parseInt(cbuRaw[21], 10);
+            elCbu.innerHTML = okCbu ? '✓ CBU VÁLIDO (22 dígitos)' : '✗ CBU INVÁLIDO (Error en dígito verificador)';
+            elCbu.style.color = okCbu ? '#10b981' : '#ef4444';
+            elBanco.innerText = bancos[cbuRaw.slice(0, 3)] || `Entidad Cód. ${cbuRaw.slice(0, 3)}`;
+        }
+    };
+
+    // 7. AJUSTE POR INFLACIÓN (RT 6 / NUA)
+    window.calcularRT6 = function() {
+        const imp = parseFloat(document.getElementById('rt6Importe')?.value) || 0;
+        const indO = parseFloat(document.getElementById('rt6IndOrigen')?.value) || 0;
+        const indC = parseFloat(document.getElementById('rt6IndCierre')?.value) || 0;
+
+        if (imp <= 0 || indO <= 0 || indC <= 0) {
+            document.getElementById('resRt6Ajustado').innerText = '$ 0,00';
+            document.getElementById('resRt6Coef').innerText = '0.0000';
+            document.getElementById('resRt6Pct').innerText = '0,00%';
+            document.getElementById('resRt6Recpam').innerText = '$ 0,00';
+            return;
+        }
+
+        const coef = indC / indO;
+        const ajustado = imp * coef;
+        const recpam = ajustado - imp;
+        const pct = (coef - 1) * 100;
+
+        document.getElementById('resRt6Ajustado').innerText = fmtMoneda(ajustado);
+        document.getElementById('resRt6Coef').innerText = coef.toFixed(4);
+        document.getElementById('resRt6Pct').innerText = pct.toFixed(2) + '%';
+        document.getElementById('resRt6Recpam').innerText = fmtMoneda(recpam);
+    };
+
+    // 8. MODO OSCURO Y MODO AUDITOR
     const btnD = document.getElementById('btn-dark-mode');
     if (localStorage.getItem('tema-oscuro') === 'activado') document.body.classList.add('dark-mode');
     if (btnD) {
@@ -1507,7 +1653,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         });
     }
 
-    // 8. EFECTO ESCRITURA Y PARTÍCULAS (PESTAÑA CV)
+    // 9. EFECTO ESCRITURA Y PARTÍCULAS (PESTAÑA CV)
     try {
         const frases = ["Contador Público Nacional", "Auditoría Externa"];
         let fActual = 0, cActual = 0, borrando = false;
@@ -1529,7 +1675,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
     } catch (e) {}
 
-    // 9. CHATBOT
+    // 10. CHATBOT
     const btnAb = document.getElementById('abrir-chat'), btnCe = document.getElementById('cerrar-chat');
     const winCh = document.getElementById('chat-window'), msgCo = document.getElementById('chat-messages'), boxOp = document.getElementById('caja-opciones');
     if (btnAb && btnCe) {
@@ -1556,7 +1702,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }, 900);
     };
 
-    // 10. EASTER EGGS Y PROTECCIÓN
+    // 11. EASTER EGGS Y PROTECCIÓN
     let contadorClics = 0;
     document.querySelectorAll('.foto-perfil-trigger').forEach(foto => {
         foto.addEventListener('click', () => {
@@ -1580,7 +1726,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
     };
 
-    // 11. MOTOR DE REVISIÓN ANALÍTICA (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
+    // 12. MOTOR DE REVISIÓN ANALÍTICA (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
     let graficoBenfordInst = null;
     let forenseFilasRaw = [];
     let forenseEncabezados = [];
@@ -1877,50 +2023,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         XLSX.writeFile(wb, `Papel_Trabajo_Revision_Analitica_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
 
-    // 12. DESGLOSE RÁPIDO IVA / PERCEPCIONES
-    window.calcularDesgloseIVA = function() {
-        const modo = document.getElementById('ivaModo')?.value;
-        const imp = parseFloat(document.getElementById('ivaImporte')?.value) || 0;
-        const alicIva = (parseFloat(document.getElementById('ivaAlicuota')?.value) || 0) / 100;
-        const alicPercep = (parseFloat(document.getElementById('ivaPercep')?.value) || 0) / 100;
-
-        let neto = 0, iva = 0, percep = 0, total = 0;
-        if (modo === 'desdeTotal') {
-            neto = imp / (1 + alicIva + alicPercep);
-            iva = neto * alicIva;
-            percep = neto * alicPercep;
-            total = imp;
-        } else {
-            neto = imp;
-            iva = neto * alicIva;
-            percep = neto * alicPercep;
-            total = neto + iva + percep;
-        }
-
-        document.getElementById('resIvaTotal').innerText = fmtMoneda(total);
-        document.getElementById('resIvaNeto').innerText = fmtMoneda(neto);
-        document.getElementById('resIvaMonto').innerText = fmtMoneda(iva);
-        document.getElementById('resIvaPercep').innerText = fmtMoneda(percep);
-    };
-
-    // 13. AJUSTE POR INFLACIÓN (RT 6 / NUA)
-    window.calcularRT6 = function() {
-        const imp = parseFloat(document.getElementById('rt6Importe')?.value) || 0;
-        const indO = parseFloat(document.getElementById('rt6IndOrigen')?.value) || 1;
-        const indC = parseFloat(document.getElementById('rt6IndCierre')?.value) || 1;
-
-        const coef = indO > 0 ? indC / indO : 1;
-        const ajustado = imp * coef;
-        const recpam = ajustado - imp;
-        const pct = (coef - 1) * 100;
-
-        document.getElementById('resRt6Ajustado').innerText = fmtMoneda(ajustado);
-        document.getElementById('resRt6Coef').innerText = coef.toFixed(4);
-        document.getElementById('resRt6Pct').innerText = pct.toFixed(2) + '%';
-        document.getElementById('resRt6Recpam').innerText = fmtMoneda(recpam);
-    };
-
-    // 14. CONCILIADOR BANCARIO EXPRESS
+    // 13. CONCILIADOR BANCARIO EXPRESS
     let ultimaConciliacion = null;
 
     function leerMovimientosExcel(file) {
@@ -2011,16 +2114,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloMayor), "Solo_en_Contabilidad");
         XLSX.writeFile(wb, `Conciliacion_Bancaria_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
-
-    // Inicializar calculadoras al cargar
-    setTimeout(() => {
-        calcularInversion();
-        calcularPrestamo();
-        calcularCM();
-        calcularMonotributo();
-        calcularDesgloseIVA();
-        calcularRT6();
-    }, 500);
 </script>
 </body>
 </html>
