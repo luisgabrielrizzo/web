@@ -546,12 +546,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         #sello-auditoria { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); font-size: 2.2rem; color: #ef4444 !important; border: 6px double #ef4444 !important; padding: 20px; font-weight: 800; text-transform: uppercase; z-index: 9999; pointer-events: none; text-align: center; background: rgba(0,0,0,0.9) !important; }
         body.auditor-mode #sello-auditoria { display: block; }
 
-        /* EASTER EGG ARCA */
-        #arca-glitch { display: none; position: fixed; inset: 0; background: #f8fafc; z-index: 99999; flex-direction: column; align-items: center; justify-content: center; color: #334155; }
-        #arca-glitch.active { display: flex; }
-        .arca-spinner { width: 48px; height: 48px; border: 5px solid #cbd5e1; border-top-color: #0ea5e9; border-radius: 50%; animation: spin 1s linear infinite; margin-top: 20px; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-
         /* RESPONSIVE DRAWER MÓVIL */
         @media (max-width: 900px) {
             .sidebar {
@@ -924,16 +918,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <h3 style="color: var(--azul-corporativo);">Datos de la Partida</h3>
                         <div class="input-grupo">
                             <label>Importe Histórico ($)</label>
-                            <input type="number" id="rt6Importe" value="0" placeholder="0.00" oninput="calcularRT6()" />
+                            <input type="number" id="rt6Importe" value="0" class="input-cero" oninput="calcularRT6()" />
                         </div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                             <div class="input-grupo" style="flex: 1;">
                                 <label>Índice FACPCE Origen</label>
-                                <input type="number" id="rt6IndOrigen" value="0" step="0.01" placeholder="0.00" oninput="calcularRT6()" />
+                                <input type="number" id="rt6IndOrigen" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
                             </div>
                             <div class="input-grupo" style="flex: 1;">
                                 <label>Índice FACPCE Cierre</label>
-                                <input type="number" id="rt6IndCierre" value="0" step="0.01" placeholder="0.00" oninput="calcularRT6()" />
+                                <input type="number" id="rt6IndCierre" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
                             </div>
                         </div>
                         <small style="color: var(--texto-suave);">Ingresá los índices de la serie empalmada FACPCE del mes de origen y del mes de cierre.</small>
@@ -975,7 +969,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
                         <div class="input-grupo">
                             <label>Importe ($)</label>
-                            <input type="number" id="ivaImporte" value="0" placeholder="0.00" oninput="calcularDesgloseIVA()" />
+                            <input type="number" id="ivaImporte" value="0" class="input-cero" oninput="calcularDesgloseIVA()" />
                         </div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
                             <div class="input-grupo" style="flex: 1;">
@@ -989,7 +983,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                             </div>
                             <div class="input-grupo" style="flex: 1;">
                                 <label>Percep. IIBB / Otros (%)</label>
-                                <input type="number" id="ivaPercep" value="0" step="0.1" min="0" oninput="calcularDesgloseIVA()" />
+                                <input type="number" id="ivaPercep" value="0" step="0.1" min="0" class="input-cero" oninput="calcularDesgloseIVA()" />
                             </div>
                         </div>
                     </div>
@@ -1010,13 +1004,14 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div class="calculadora-grid">
                     <div class="calc-controles">
                         <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-store"></i> Categorizador Monotributo Express</h3>
-                        <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="0" min="0" oninput="calcularMonotributo()" /></div>
+                        <div class="input-grupo"><label>Ingresos Brutos Anuales ($)</label><input type="number" id="monoIngresos" value="0" min="0" class="input-cero" oninput="calcularMonotributo()" /></div>
                         <div class="input-grupo"><label>Actividad Principal</label>
                             <select id="monoActividad" onchange="calcularMonotributo()">
                                 <option value="servicios">Prestación de Servicios</option>
                                 <option value="comercio">Venta de Cosas Muebles</option>
                             </select>
                         </div>
+                        <small style="color: var(--texto-suave);">Parámetros referenciales; verificar escala vigente en ARCA.</small>
                     </div>
                     <div class="calc-resultados" id="box-mono" style="border-left-color: #f59e0b;">
                         <div class="resultado-card"><h4>Categoría Sugerida</h4><div class="monto" id="resMonoCat" style="color: #f59e0b; font-size: 3.5rem;">-</div></div>
@@ -1030,10 +1025,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div class="calculadora-grid">
                     <div class="calc-controles">
                         <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-map-location-dot"></i> Convenio Multilateral (Art. 2)</h3>
-                        <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="0" min="0" oninput="calcularCM()" /></div>
+                        <div class="input-grupo"><label>Base Imponible Total ($)</label><input type="number" id="cmBaseTotal" value="0" min="0" class="input-cero" oninput="calcularCM()" /></div>
                         <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                            <div class="input-grupo" style="flex: 1;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0" step="0.0001" min="0" max="1" oninput="calcularCM()" /></div>
-                            <div class="input-grupo" style="flex: 1;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="0" step="0.1" min="0" oninput="calcularCM()" /></div>
+                            <div class="input-grupo" style="flex: 1;"><label>Coeficiente Unificado</label><input type="number" id="cmCoeficiente" value="0" step="0.0001" min="0" max="1" class="input-cero" oninput="calcularCM()" /></div>
+                            <div class="input-grupo" style="flex: 1;"><label>Alícuota (%)</label><input type="number" id="cmAlicuota" value="0" step="0.1" min="0" class="input-cero" oninput="calcularCM()" /></div>
                         </div>
                     </div>
                     <div class="calc-resultados" id="box-cm" style="border-left-color: #10b981;">
@@ -1047,7 +1042,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <!-- VALIDADOR DE CUIT / CBU -->
                 <div class="calculadora-grid">
                     <div class="calc-controles">
-                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-shield-check"></i> Validador de CUIT y CBU</h3>
+                        <h3 style="color: var(--azul-corporativo);"><i class="fa-solid fa-shield-halved"></i> Validador de CUIT y CBU</h3>
                         <div class="input-grupo">
                             <label>CUIT / CUIL (11 dígitos, con o sin guiones)</label>
                             <input type="text" id="inputCuitVal" maxlength="13" placeholder="Ej: 20123456789" oninput="validarCuitCbu()" />
@@ -1184,15 +1179,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 <!-- SELLO MODO AUDITOR -->
 <div id="sello-auditoria">AUDITORÍA WEB:<br>ESTRUCTURA SIN DESVÍOS</div>
 
-<!-- EASTER EGG ARCA CAÍDA -->
-<div id="arca-glitch">
-    <h1 style="color: #0ea5e9; font-size: 4em; margin: 0; letter-spacing: -2px; font-weight: 800;">ARCA</h1>
-    <h2 style="color: #ef4444; margin-top: 10px; font-size: 1.8em;">Error 503 - Gateway Timeout</h2>
-    <p style="text-align: center; max-width: 500px; font-size: 1.1em; margin-top: 20px;">El sistema experimenta inconsistencias en el nodo de validación CUIT. Aguarde mientras intentamos reconectar...</p>
-    <div class="arca-spinner"></div>
-    <button onclick="document.getElementById('arca-glitch').classList.remove('active')" style="margin-top: 32px; padding: 12px 24px; border: 1px solid #cbd5e1; background: white; cursor: pointer; border-radius: 6px; font-weight: bold;">Forzar Salida (Cerrar)</button>
-</div>
-
 <!-- CHATBOT FLOTANTE -->
 <div class="chat-container">
     <div id="chat-window" class="chat-window oculto">
@@ -1223,6 +1209,14 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script is:inline>
+    const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    // Limpia el 0 al enfocar un campo numérico y lo restaura si queda vacío
+    document.querySelectorAll('.input-cero').forEach(inp => {
+        inp.addEventListener('focus', () => { if (inp.value === '0') inp.value = ''; });
+        inp.addEventListener('blur', () => { if (inp.value === '') inp.value = '0'; });
+    });
+
     // 1. NAVEGACIÓN POR PESTAÑAS Y DRAWER MÓVIL
     window.toggleSidebar = function(abrir) {
         const sb = document.getElementById('sidebar');
@@ -1322,7 +1316,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
                 ${uva ? `
                 <div class="kpi-card" style="border-top-color: #10b981;">
-                    <small>Valor UVA (${uva.fecha || 'Hoy'})</small>
+                    <small>Valor UVA (${esc(uva.fecha || 'Hoy')})</small>
                     <div class="valor">${fmtARS(uva.valor)}</div>
                     <div class="sub">Índice BCRA</div>
                 </div>` : ''}
@@ -1408,7 +1402,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
             const filasAsiento = (data.asientoSugerido || []).map(a => `
                 <tr style="border-bottom: 1px solid var(--borde);">
-                    <td style="padding: 6px 4px; font-weight: 500;">${a.cuenta}</td>
+                    <td style="padding: 6px 4px; font-weight: 500;">${esc(a.cuenta)}</td>
                     <td style="padding: 6px 4px; text-align: right; color: #10b981;">${a.debe ? fmt(a.debe) : '-'}</td>
                     <td style="padding: 6px 4px; text-align: right; color: #f43f5e;">${a.haber ? fmt(a.haber) : '-'}</td>
                 </tr>
@@ -1426,10 +1420,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             resDiv.innerHTML = `
                 <div style="text-align: left; font-size: 0.9em;">
                     <h4 style="color: #8b5cf6; margin-top: 0; border-bottom: 1px solid var(--borde); padding-bottom: 8px;">
-                        <i class="fa-solid fa-check-double"></i> ${data.tipoComprobante || 'Comprobante'} ${data.numeroComprobante || ''}
+                        <i class="fa-solid fa-check-double"></i> ${esc(data.tipoComprobante || 'Comprobante')} ${esc(data.numeroComprobante || '')}
                     </h4>
-                    <p style="margin: 6px 0;"><strong>Emisor:</strong> ${data.razonSocial || 'No detectado'}</p>
-                    <p style="margin: 6px 0;"><strong>CUIT:</strong> ${data.cuit || 'No detectado'} ${badgeCuit} | <strong>Fecha:</strong> ${data.fecha || '-'}</p>
+                    <p style="margin: 6px 0;"><strong>Emisor:</strong> ${esc(data.razonSocial || 'No detectado')}</p>
+                    <p style="margin: 6px 0;"><strong>CUIT:</strong> ${esc(data.cuit || 'No detectado')} ${badgeCuit} | <strong>Fecha:</strong> ${esc(data.fecha || '-')}</p>
 
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(139, 92, 246, 0.08); padding: 10px; border-radius: 8px; margin: 12px 0;">
                         <div>Neto: <strong>${fmt(data.netoGravado)}</strong></div>
@@ -1468,7 +1462,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 <div style="text-align: center; color: #ef4444;">
                     <i class="fa-solid fa-triangle-exclamation" style="font-size: 2em; margin-bottom: 10px;"></i>
                     <p style="margin: 0; font-weight: bold;">No se pudo analizar el comprobante</p>
-                    <p style="font-size: 0.82em; margin-top: 5px;">${error.message}</p>
+                    <p style="font-size: 0.82em; margin-top: 5px;">${esc(error.message)}</p>
                 </div>
             `;
         }
@@ -1554,7 +1548,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const elCbu = document.getElementById('resCbuEstado');
         const elBanco = document.getElementById('resCbuBanco');
 
-        // Validación CUIT (Módulo 11)
         if (!cuitRaw) {
             elCuit.innerHTML = 'CUIT: Sin ingresar';
             elCuit.style.color = 'var(--texto-suave)';
@@ -1574,7 +1567,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             elCuit.style.color = ok ? '#10b981' : '#ef4444';
         }
 
-        // Validación CBU (22 dígitos + 2 dígitos verificadores)
         const bancos = {
             '007': 'Banco Galicia', '011': 'Banco Nación', '014': 'Banco Provincia',
             '015': 'ICBC', '017': 'BBVA', '027': 'Banco Supervielle',
@@ -1702,29 +1694,13 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }, 900);
     };
 
-    // 11. EASTER EGGS Y PROTECCIÓN
+    // 11. ACCESO DIRECTO EN FOTO DE PERFIL
     let contadorClics = 0;
     document.querySelectorAll('.foto-perfil-trigger').forEach(foto => {
         foto.addEventListener('click', () => {
             if (++contadorClics === 35) { contadorClics = 0; window.open('https://www.facebook.com/rizzoluisgabriel', '_blank'); }
         });
     });
-
-    let bufferTeclas = '';
-    document.addEventListener('keydown', (e) => {
-        if (e.key.length === 1) {
-            bufferTeclas = (bufferTeclas + e.key.toLowerCase()).slice(-4);
-            if (bufferTeclas === 'afip' || bufferTeclas === 'arca') {
-                document.getElementById('arca-glitch')?.classList.add('active');
-                bufferTeclas = '';
-            }
-        }
-    });
-
-    document.addEventListener('contextmenu', e => e.preventDefault());
-    document.onkeydown = (e) => {
-        if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || (e.ctrlKey && e.keyCode === 85)) return false;
-    };
 
     // 12. MOTOR DE REVISIÓN ANALÍTICA (BENFORD + FINES DE SEMANA + PAPEL DE TRABAJO)
     let graficoBenfordInst = null;
@@ -1813,8 +1789,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 selFec.innerHTML = '<option value="-1">-- No analizar fechas --</option>';
 
                 forenseEncabezados.forEach((nombre, idx) => {
-                    selImp.innerHTML += `<option value="${idx}">${nombre}</option>`;
-                    selFec.innerHTML += `<option value="${idx}">${nombre}</option>`;
+                    selImp.innerHTML += `<option value="${idx}">${esc(nombre)}</option>`;
+                    selFec.innerHTML += `<option value="${idx}">${esc(nombre)}</option>`;
                     if (/total|importe|monto|haber|debe|neto/i.test(nombre)) selImp.value = idx;
                     if (/fecha|date|emisi/i.test(nombre)) selFec.value = idx;
                 });
@@ -2083,7 +2059,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const conciliados = [], soloBanco = [];
 
         banco.forEach(b => {
-            const match = mayorDisp.find(m => !m.usado && Math.abs(Math.abs(m.importe) - Math.abs(b.importe)) < 0.05);
+            let match = mayorDisp.find(m => !m.usado && Math.abs(m.importe - b.importe) < 0.05);
+            if (!match) {
+                match = mayorDisp.find(m => !m.usado && Math.abs(Math.abs(m.importe) - Math.abs(b.importe)) < 0.05);
+            }
             if (match) { match.usado = true; conciliados.push({ banco: b, mayor: match }); }
             else soloBanco.push(b);
         });
@@ -2100,7 +2079,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('concil-suma-mayor').innerText = fmtMoneda(soloMayor.reduce((a, b) => a + b.importe, 0));
 
         const renderLista = (arr, color) => arr.length
-            ? arr.map(x => `<div class="vencimiento-item" style="border-left-color:${color};"><div><div class="vencimiento-item-dia">${x.detalle}</div><div class="vencimiento-item-titulo">Fila ${x.fila}</div></div><strong>${fmtMoneda(x.importe)}</strong></div>`).join('')
+            ? arr.map(x => `<div class="vencimiento-item" style="border-left-color:${color};"><div><div class="vencimiento-item-dia">${esc(x.detalle)}</div><div class="vencimiento-item-titulo">Fila ${x.fila}</div></div><strong>${fmtMoneda(x.importe)}</strong></div>`).join('')
             : '<p style="color:#10b981;">Sin partidas pendientes.</p>';
 
         document.getElementById('tabla-solo-banco').innerHTML = renderLista(soloBanco, '#f59e0b');
