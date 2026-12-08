@@ -977,48 +977,66 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-            <!-- ==================== PESTAÑA: AJUSTE POR INFLACIÓN (RT 6 / NUA) ==================== -->
-            <section id="tab-inflacion" class="tab-content">
-                <div class="page-header">
-                    <div>
-                        <h2><i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i> Ajuste por Inflación (RT 6 / NUA)</h2>
-                        <p class="page-subtitle">Cálculo rápido de coeficiente de reexpresión, valor ajustado y RECPAM.</p>
-                    </div>
-                </div>
+<!-- ==================== PESTAÑA: AJUSTE POR INFLACIÓN (RT 6 / NUA) ==================== -->
+<section id="tab-inflacion" class="tab-content">
+    <div class="page-header">
+        <div>
+            <h2><i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i> Ajuste por Inflación (RT 6 / NUA)</h2>
+            <p class="page-subtitle">Serie empalmada FACPCE / IPC Nacional INDEC (Res. JG 539/18), coeficiente y cálculo de RECPAM.</p>
+        </div>
+    </div>
 
-                <div class="calculadora-grid">
-                    <div class="calc-controles">
-                        <h3 style="color: var(--azul-corporativo);">Datos de la Partida</h3>
-                        <div class="input-grupo">
-                            <label>Importe Histórico ($)</label>
-                            <input type="number" id="rt6Importe" value="0" class="input-cero" oninput="calcularRT6()" />
-                        </div>
-                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                            <div class="input-grupo" style="flex: 1;">
-                                <label>Índice FACPCE Origen</label>
-                                <input type="number" id="rt6IndOrigen" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
-                            </div>
-                            <div class="input-grupo" style="flex: 1;">
-                                <label>Índice FACPCE Cierre</label>
-                                <input type="number" id="rt6IndCierre" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
-                            </div>
-                        </div>
-                        <small style="color: var(--texto-suave);">Ingresá los índices de la serie empalmada FACPCE del mes de origen y del mes de cierre.</small>
-                    </div>
+    <div class="calculadora-grid">
+        <div class="calc-controles">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                <h3 style="color: var(--azul-corporativo); margin: 0;">Datos de la Partida</h3>
+                <span id="rt6-fuente-badge" style="font-size: 0.78rem; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600;">
+                    Cargando serie FACPCE...
+                </span>
+            </div>
 
-                    <div class="calc-resultados" style="border-left-color: #10b981;">
-                        <div class="resultado-card">
-                            <h4>Valor Reexpresado al Cierre</h4>
-                            <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
-                        </div>
-                        <div class="resultado-desglose">
-                            <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">0.0000</strong></div>
-                            <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
-                            <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
-                        </div>
-                    </div>
+            <div class="input-grupo">
+                <label>Importe Histórico ($)</label>
+                <input type="number" id="rt6Importe" value="100000" class="input-cero" oninput="calcularRT6()" />
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                <div class="input-grupo">
+                    <label>Período de Origen</label>
+                    <select id="rt6SelOrigen" onchange="aplicarSeleccionFACPCE()"></select>
                 </div>
-            </section>
+                <div class="input-grupo">
+                    <label>Período de Cierre</label>
+                    <select id="rt6SelCierre" onchange="aplicarSeleccionFACPCE()"></select>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <div class="input-grupo" style="flex: 1;">
+                    <label>Índice FACPCE Origen</label>
+                    <input type="number" id="rt6IndOrigen" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
+                </div>
+                <div class="input-grupo" style="flex: 1;">
+                    <label>Índice FACPCE Cierre</label>
+                    <input type="number" id="rt6IndCierre" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
+                </div>
+            </div>
+            <small style="color: var(--texto-suave);">Al elegir los meses se completan los índices oficiales automáticamente, pero podés editarlos manualmente si necesitás usar un índice provisorio.</small>
+        </div>
+
+        <div class="calc-resultados" style="border-left-color: #10b981;">
+            <div class="resultado-card">
+                <h4>Valor Reexpresado al Cierre</h4>
+                <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
+            </div>
+            <div class="resultado-desglose">
+                <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">0.0000</strong></div>
+                <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
+                <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
+            </div>
+        </div>
+    </div>
+</section>
 
             <!-- ==================== PESTAÑA: CALCULADORAS FISCALES ==================== -->
             <section id="tab-calculadoras" class="tab-content">
@@ -1684,7 +1702,86 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
     };
 
-    // 7. AJUSTE POR INFLACIÓN (RT 6 / NUA)
+// 7. AJUSTE POR INFLACIÓN (RT 6 / NUA CON SERIE FACPCE / IPC INDEC)
+    const FACPCE_RESPALDO = [
+        { periodo: "2026-10", indice: 12785.93 },
+        { periodo: "2026-09", indice: 12514.15 },
+        { periodo: "2026-08", indice: 12276.77 },
+        { periodo: "2026-07", indice: 12076.39 },
+        { periodo: "2026-06", indice: 11826.41 },
+        { periodo: "2026-05", indice: 11607.39 },
+        { periodo: "2026-04", indice: 11363.09 },
+        { periodo: "2026-03", indice: 11077.06 },
+        { periodo: "2026-02", indice: 10714.63 },
+        { periodo: "2026-01", indice: 10413.03 },
+        { periodo: "2025-12", indice: 10121.37 },
+        { periodo: "2025-11", indice: 9841.36 },
+        { periodo: "2025-10", indice: 9603.86 },
+        { periodo: "2025-09", indice: 9384.09 },
+        { periodo: "2025-08", indice: 9193.24 },
+        { periodo: "2025-07", indice: 9023.97 },
+        { periodo: "2025-06", indice: 8855.57 },
+        { periodo: "2025-05", indice: 8714.49 },
+        { periodo: "2025-04", indice: 8585.61 },
+        { periodo: "2025-03", indice: 8353.32 },
+        { periodo: "2025-02", indice: 8052.99 },
+        { periodo: "2025-01", indice: 7864.13 }
+    ];
+
+    function formatearMesRT6(ym) {
+        const [anio, mes] = ym.split('-');
+        const nombres = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+        return `${nombres[parseInt(mes, 10) - 1]} ${anio}`;
+    }
+
+    async function inicializarIndicesFACPCE() {
+        const selO = document.getElementById('rt6SelOrigen');
+        const selC = document.getElementById('rt6SelCierre');
+        const badge = document.getElementById('rt6-fuente-badge');
+        if (!selO || !selC) return;
+
+        let serie = FACPCE_RESPALDO;
+        try {
+            const url = 'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&limit=36&sort=desc&format=json';
+            const res = await fetch(url);
+            if (res.ok) {
+                const json = await res.json();
+                if (Array.isArray(json.data) && json.data.length > 0) {
+                    serie = json.data
+                        .filter(fila => fila[1] != null)
+                        .map(fila => ({
+                            periodo: String(fila[0]).slice(0, 7),
+                            indice: Number(Number(fila[1]).toFixed(2))
+                        }));
+                    if (badge) badge.innerText = '✓ Serie INDEC / FACPCE en vivo';
+                }
+            }
+        } catch (e) {
+            if (badge) badge.innerText = 'Tabla FACPCE local (Oct 2026)';
+        }
+
+        const opciones = serie.map(item =>
+            `<option value="${item.indice}">${formatearMesRT6(item.periodo)} (${item.indice.toLocaleString('es-AR', { minimumFractionDigits: 2 })})</option>`
+        ).join('');
+
+        selO.innerHTML = opciones;
+        selC.innerHTML = opciones;
+
+        // Por defecto: Cierre = último mes publicado, Origen = 12 meses atrás (o el último disponible)
+        selC.selectedIndex = 0;
+        selO.selectedIndex = Math.min(12, serie.length - 1);
+        aplicarSeleccionFACPCE();
+    }
+
+    window.aplicarSeleccionFACPCE = function() {
+        const selO = document.getElementById('rt6SelOrigen');
+        const selC = document.getElementById('rt6SelCierre');
+        if (!selO || !selC) return;
+        document.getElementById('rt6IndOrigen').value = selO.value;
+        document.getElementById('rt6IndCierre').value = selC.value;
+        calcularRT6();
+    };
+
     window.calcularRT6 = function() {
         const imp = parseFloat(document.getElementById('rt6Importe')?.value) || 0;
         const indO = parseFloat(document.getElementById('rt6IndOrigen')?.value) || 0;
@@ -1708,6 +1805,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('resRt6Pct').innerText = pct.toFixed(2) + '%';
         document.getElementById('resRt6Recpam').innerText = fmtMoneda(recpam);
     };
+
+    inicializarIndicesFACPCE();
 
     // 8. MODO OSCURO Y MODO AUDITOR
     const btnD = document.getElementById('btn-dark-mode');
