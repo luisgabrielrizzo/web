@@ -11,6 +11,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Luis Gabriel Rizzo | Hub Contable & Perfil Profesional</title>
     <meta name="description" content="Hub contable interactivo y CV profesional de Luis Gabriel Rizzo, Contador Público y Auditor Externo en Salta." />
+    <meta property="og:title" content="Luis Gabriel Rizzo | Hub Contable & Perfil Profesional" />
+    <meta property="og:description" content="Herramientas de auditoría, conciliación bancaria, ajuste por inflación RT 6 y perfil profesional." />
+    <meta property="og:image" content="/fotoperfil.jpg" />
     <link rel="icon" type="image/jpeg" href="/fotoperfil.jpg" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,6 +22,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     <style>
         :root {
             --azul-corporativo: #0F172A;
+            --azul-fondo-ui: #0F172A;
             --azul-claro: #0891B2;
             --celeste-acento: #06B6D4;
             --violeta: #8b5cf6;
@@ -60,7 +64,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         /* SIDEBAR */
         .sidebar {
             width: 255px;
-            background: var(--azul-corporativo);
+            background: var(--azul-fondo-ui);
             color: #f8fafc;
             display: flex;
             flex-direction: column;
@@ -86,9 +90,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
         .btn-mobile-menu {
             display: none;
-            background: var(--azul-corporativo);
+            background: var(--azul-fondo-ui);
             color: #ffffff;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
             padding: 8px 12px;
             border-radius: 8px;
             font-size: 0.9rem;
@@ -365,6 +369,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 10px;
             padding: 10px 14px;
             background: var(--gris-fondo);
             border-left: 4px solid var(--azul-claro);
@@ -373,8 +378,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             transition: transform 0.2s;
         }
         .vencimiento-item:hover { transform: translateX(4px); }
-        .vencimiento-item-dia { font-weight: 700; color: var(--azul-corporativo); font-size: 0.95rem; }
-        .vencimiento-item-titulo { color: var(--texto-suave); font-size: 0.84rem; }
+        .vencimiento-item-dia { font-weight: 700; color: var(--azul-corporativo); font-size: 0.92rem; }
+        .vencimiento-item-titulo { color: var(--texto-suave); font-size: 0.82rem; }
 
         /* CALCULADORAS Y ESCÁNER */
         .calculadora-grid {
@@ -390,12 +395,12 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
         .calc-controles { display: flex; flex-direction: column; gap: 14px; }
         .input-grupo { display: flex; flex-direction: column; }
-        .input-grupo label { font-weight: 600; color: var(--azul-corporativo); font-size: 0.88rem; margin-bottom: 5px; }
+        .input-grupo label { font-weight: 600; color: var(--azul-corporativo); font-size: 0.86rem; margin-bottom: 5px; }
         .input-grupo input, .input-grupo select {
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 0.98rem;
+            font-size: 0.95rem;
             outline: none;
             font-family: inherit;
             background: var(--superficie);
@@ -409,16 +414,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             background: linear-gradient(135deg, var(--dorado), #d97706);
             color: white;
             border: none;
-            padding: 13px 18px;
+            padding: 12px 18px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.96rem;
             cursor: pointer;
             transition: all 0.25s;
-            display: flex;
+            display: inline-flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .btn-calc:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 23, 42, 0.15); }
 
@@ -475,7 +480,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .card-perfil { background: var(--gris-fondo); padding: 22px; border-radius: 10px; border: 1px solid var(--borde); border-left: 4px solid var(--azul-claro); }
         .card-perfil h3 { color: var(--azul-claro); margin-bottom: 8px; font-size: 1.15rem; }
         .badge-actual { display: inline-block; background: var(--verde-exito); color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: bold; margin-bottom: 10px; }
-        .badge-sistema { display: inline-block; background: #f0f9ff; color: var(--azul-corporativo); padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin: 4px 4px 4px 0; border: 1px solid #bae6fd; }
+        .badge-sistema { display: inline-block; background: #f0f9ff; color: #0F172A; padding: 6px 12px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; margin: 4px 4px 4px 0; border: 1px solid #bae6fd; }
 
         .botonera-contacto { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
         .btn-perfil { display: inline-flex; align-items: center; gap: 8px; padding: 12px 26px; text-decoration: none; font-weight: 700; border-radius: 50px; color: white; transition: transform 0.2s; }
@@ -499,11 +504,11 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
         /* CHATBOT */
         .chat-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; }
-        .chat-btn-flotante { background: var(--azul-corporativo); color: white; border: none; width: 56px; height: 56px; border-radius: 50%; font-size: 22px; cursor: pointer; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
+        .chat-btn-flotante { background: var(--azul-fondo-ui); color: white; border: 2px solid var(--celeste-acento); width: 56px; height: 56px; border-radius: 50%; font-size: 22px; cursor: pointer; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3); display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
         .chat-btn-flotante:hover { transform: scale(1.08); background: var(--azul-claro); }
         .chat-window { position: absolute; bottom: 72px; right: 0; width: 340px; background: var(--superficie); border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; display: flex; flex-direction: column; transition: all 0.25s ease; transform-origin: bottom right; border: 1px solid var(--borde); }
         .chat-window.oculto { transform: scale(0); opacity: 0; pointer-events: none; }
-        .chat-header { background: linear-gradient(135deg, var(--azul-corporativo), var(--azul-claro)); color: white; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
+        .chat-header { background: linear-gradient(135deg, var(--azul-fondo-ui), var(--azul-claro)); color: white; padding: 14px; display: flex; justify-content: space-between; align-items: center; }
         .chat-header-info { display: flex; align-items: center; gap: 10px; }
         .chat-avatar { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--dorado); object-fit: cover; }
         .chat-header-info span { font-size: 0.75rem; color: #bae6fd; display: flex; align-items: center; gap: 4px; }
@@ -512,10 +517,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .chat-messages { height: 290px; padding: 14px; overflow-y: auto; background: var(--gris-fondo); display: flex; flex-direction: column; gap: 10px; }
         .mensaje { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 0.9rem; line-height: 1.4; }
         .mensaje.bot { background: var(--superficie); color: var(--texto-principal); align-self: flex-start; border: 1px solid var(--borde); }
-        .mensaje.usuario { background: var(--azul-corporativo); color: white; align-self: flex-end; }
+        .mensaje.usuario { background: var(--azul-fondo-ui); color: #ffffff; align-self: flex-end; border: 1px solid var(--borde); }
         .chat-input-area { padding: 12px; background: var(--superficie); border-top: 1px solid var(--borde); }
         .chat-opciones { display: flex; flex-direction: column; gap: 6px; }
-        .chat-opcion { background: #f0f9ff; color: var(--azul-corporativo); border: 1px solid #bae6fd; padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+        .chat-opcion { background: #f0f9ff; color: #0F172A; border: 1px solid #bae6fd; padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; cursor: pointer; font-weight: 600; text-align: left; display: flex; justify-content: space-between; align-items: center; }
         .chat-opcion:hover { background: var(--azul-claro); color: white; }
         .escribiendo { display: flex; gap: 5px; padding: 10px 14px; background: var(--superficie); border-radius: 14px; align-self: flex-start; }
         .escribiendo span { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
@@ -699,7 +704,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                             <div class="action-card" onclick="cambiarTab('conciliador')">
                                 <i class="fa-solid fa-building-columns" style="color: var(--azul-claro);"></i>
                                 <h4>Conciliador Bancario</h4>
-                                <p>Cruzá Extracto vs. Mayor Contable y exportá partidas pendientes.</p>
+                                <p>Mapeo de columnas Débito/Crédito, cruce automático y ajuste contable.</p>
                             </div>
                             <div class="action-card" onclick="cambiarTab('inflacion')">
                                 <i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i>
@@ -786,7 +791,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <label>Columna de Fechas (Opcional — Fines de semana)</label>
                                 <select id="sel-col-fecha"></select>
                             </div>
-                            <button onclick="analizarColumnasSeleccionadas()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); margin: 0; height: 44px;">
+                            <button onclick="analizarColumnasSeleccionadas()" class="btn-calc" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); margin: 0; height: 42px;">
                                 <i class="fa-solid fa-play"></i> Ejecutar Revisión
                             </button>
                         </div>
@@ -843,22 +848,84 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             <section id="tab-conciliador" class="tab-content">
                 <div class="page-header">
                     <div>
-                        <h2><i class="fa-solid fa-building-columns" style="color: var(--azul-claro);"></i> Conciliador Bancario Express</h2>
-                        <p class="page-subtitle">Cruzá el Extracto Bancario contra tu Mayor Contable en segundos. Procesamiento 100% local.</p>
+                        <h2><i class="fa-solid fa-building-columns" style="color: var(--azul-claro);"></i> Conciliador Bancario Inteligente</h2>
+                        <p class="page-subtitle">Soporta extractos con columna única o Débito/Crédito separados (ignorando saldos acumulados). 100% local.</p>
                     </div>
                 </div>
 
                 <div class="panel-box" style="margin-bottom: 24px;">
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px;">
-                        <div class="input-grupo">
-                            <label>1. Extracto Bancario (.xlsx / .csv)</label>
-                            <input type="file" id="fileBanco" accept=".xlsx,.xls,.csv" />
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 18px;">
+                        <!-- ARCHIVO 1: EXTRACTO BANCARIO -->
+                        <div style="background: var(--gris-fondo); padding: 16px; border-radius: 10px; border: 1px solid var(--borde);">
+                            <div class="input-grupo">
+                                <label><i class="fa-solid fa-landmark" style="color: var(--azul-claro);"></i> 1. Extracto Bancario (.xlsx / .csv)</label>
+                                <input type="file" id="fileBanco" accept=".xlsx,.xls,.csv" onchange="cargarEncabezadosConcil('banco', event)" />
+                            </div>
+                            <div id="map-banco" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); display: none; flex-direction: column; gap: 8px;">
+                                <div class="input-grupo">
+                                    <label>Columna Concepto / Descripción</label>
+                                    <select id="banco-col-det"></select>
+                                </div>
+                                <div class="input-grupo">
+                                    <label>Formato de Importes</label>
+                                    <select id="banco-modo" onchange="toggleModoConcil('banco')">
+                                        <option value="unico">Columna Única (+/-)</option>
+                                        <option value="doble">Débito y Crédito separados</option>
+                                    </select>
+                                </div>
+                                <div id="banco-box-unico" class="input-grupo">
+                                    <label>Columna Importe</label>
+                                    <select id="banco-col-imp"></select>
+                                </div>
+                                <div id="banco-box-doble" style="display: none; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                    <div class="input-grupo">
+                                        <label>Débitos (Salidas -)</label>
+                                        <select id="banco-col-deb"></select>
+                                    </div>
+                                    <div class="input-grupo">
+                                        <label>Créditos (Ingresos +)</label>
+                                        <select id="banco-col-cred"></select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="input-grupo">
-                            <label>2. Mayor Contable (.xlsx / .csv)</label>
-                            <input type="file" id="fileMayor" accept=".xlsx,.xls,.csv" />
+
+                        <!-- ARCHIVO 2: MAYOR CONTABLE -->
+                        <div style="background: var(--gris-fondo); padding: 16px; border-radius: 10px; border: 1px solid var(--borde);">
+                            <div class="input-grupo">
+                                <label><i class="fa-solid fa-book" style="color: var(--dorado);"></i> 2. Mayor Contable (.xlsx / .csv)</label>
+                                <input type="file" id="fileMayor" accept=".xlsx,.xls,.csv" onchange="cargarEncabezadosConcil('mayor', event)" />
+                            </div>
+                            <div id="map-mayor" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); flex-direction: column; gap: 8px;">
+                                <div class="input-grupo">
+                                    <label>Columna Concepto / Leyenda</label>
+                                    <select id="mayor-col-det"></select>
+                                </div>
+                                <div class="input-grupo">
+                                    <label>Formato de Importes</label>
+                                    <select id="mayor-modo" onchange="toggleModoConcil('mayor')">
+                                        <option value="doble">Debe y Haber separados</option>
+                                        <option value="unico">Columna Única (+/-)</option>
+                                    </select>
+                                </div>
+                                <div id="mayor-box-unico" style="display: none;" class="input-grupo">
+                                    <label>Columna Importe</label>
+                                    <select id="mayor-col-imp"></select>
+                                </div>
+                                <div id="mayor-box-doble" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                                    <div class="input-grupo">
+                                        <label>Debe (Ingresos +)</label>
+                                        <select id="mayor-col-deb"></select>
+                                    </div>
+                                    <div class="input-grupo">
+                                        <label>Haber (Salidas -)</label>
+                                        <select id="mayor-col-cred"></select>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
+
                     <div style="display: flex; flex-wrap: wrap; gap: 10px;">
                         <button onclick="ejecutarConciliacionArchivos()" class="btn-calc" style="background: linear-gradient(135deg, #0891B2, #0F172A); margin: 0;">
                             <i class="fa-solid fa-code-compare"></i> Conciliar Archivos
@@ -877,7 +944,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <div class="kpi-card" style="border-top-color: #10b981;">
                             <small>Partidas Conciliadas</small>
                             <div class="valor" id="concil-ok">0</div>
-                            <div class="sub">Cruce exacto 1 a 1</div>
+                            <div class="sub">Cruce exacto por signo e importe</div>
                         </div>
                         <div class="kpi-card" style="border-top-color: #f59e0b;">
                             <small>Solo en Banco</small>
@@ -891,7 +958,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         </div>
                     </div>
 
-                    <div class="dashboard-two-col">
+                    <div class="dashboard-two-col" style="margin-bottom: 24px;">
                         <div class="panel-box">
                             <h3><i class="fa-solid fa-landmark" style="color: #f59e0b;"></i> Pendientes en Contabilidad (Solo en Banco)</h3>
                             <div id="tabla-solo-banco" style="max-height: 300px; overflow-y: auto; font-size: 0.88rem;"></div>
@@ -900,6 +967,12 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                             <h3><i class="fa-solid fa-book" style="color: #ef4444;"></i> Pendientes en Banco (Solo en Mayor)</h3>
                             <div id="tabla-solo-mayor" style="max-height: 300px; overflow-y: auto; font-size: 0.88rem;"></div>
                         </div>
+                    </div>
+
+                    <!-- ASIENTO DE AJUSTE SUGERIDO PARA PARTIDAS DEL BANCO -->
+                    <div class="panel-box" id="panel-asiento-concil" style="display: none;">
+                        <h3><i class="fa-solid fa-scale-balanced" style="color: var(--verde-exito);"></i> Asiento de Ajuste Sugerido (Partidas Solo en Banco)</h3>
+                        <div id="tabla-asiento-concil" style="overflow-x: auto; font-size: 0.9rem;"></div>
                     </div>
                 </div>
             </section>
@@ -1088,7 +1161,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                             <p>Me destaco por mi enfoque metódico para resolver inconsistencias de forma independiente y asegurar la confiabilidad financiera, con el objetivo de continuar mi crecimiento profesional dentro de equipos corporativos y estructuras organizacionales exigentes.</p>
                         </div>
                         <div class="perfil-imagen-container">
-                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Análisis y Auditoría Profesional" />
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Análisis y Auditoría Profesional" loading="lazy" />
                         </div>
                     </div>
                 </div>
@@ -1158,7 +1231,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                     {publicaciones.length > 0 ? (
                         publicaciones.map((post) => (
                             <article class="blog-card">
-                                <img src={post.frontmatter.image} alt="Portada del artículo" class="blog-img" />
+                                <img src={post.frontmatter.image} alt="Portada del artículo" class="blog-img" loading="lazy" />
                                 <div class="blog-content">
                                     <div class="blog-fecha">{post.frontmatter.date}</div>
                                     <h3>{post.frontmatter.title}</h3>
@@ -1204,20 +1277,19 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     <button id="abrir-chat" class="chat-btn-flotante" title="Hablar con Asistente Virtual"><i class="fa-solid fa-comment-dots"></i></button>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 
 <script is:inline>
     const esc = (str) => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-    // Limpia el 0 al enfocar un campo numérico y lo restaura si queda vacío
     document.querySelectorAll('.input-cero').forEach(inp => {
         inp.addEventListener('focus', () => { if (inp.value === '0') inp.value = ''; });
         inp.addEventListener('blur', () => { if (inp.value === '') inp.value = '0'; });
     });
 
-    // 1. NAVEGACIÓN POR PESTAÑAS Y DRAWER MÓVIL
+    // 1. NAVEGACIÓN POR PESTAÑAS, URL HASH Y DRAWER MÓVIL
     window.toggleSidebar = function(abrir) {
         const sb = document.getElementById('sidebar');
         const ov = document.getElementById('sidebar-overlay');
@@ -1228,11 +1300,13 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     };
 
     window.cambiarTab = function(tabId, btnClickeado) {
+        const target = document.getElementById('tab-' + tabId);
+        if (!target) return;
+
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
 
-        const target = document.getElementById('tab-' + tabId);
-        if (target) target.classList.add('active');
+        target.classList.add('active');
 
         if (btnClickeado) {
             btnClickeado.classList.add('active');
@@ -1240,9 +1314,18 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             const matchBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
             if (matchBtn) matchBtn.classList.add('active');
         }
+        if (history.replaceState) {
+            history.replaceState(null, '', '#' + tabId);
+        }
         toggleSidebar(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
+
+    // Cargar pestaña desde el hash de URL si existe
+    const hashInicial = window.location.hash.replace('#', '');
+    if (hashInicial && document.getElementById('tab-' + hashInicial)) {
+        cambiarTab(hashInicial);
+    }
 
     // 2. INDICADORES EN VIVO (/api/indicadores con respaldo directo)
     async function cargarIndicadores() {
@@ -1646,26 +1729,28 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     }
 
     // 9. EFECTO ESCRITURA Y PARTÍCULAS (PESTAÑA CV)
-    try {
-        const frases = ["Contador Público Nacional", "Auditoría Externa"];
-        let fActual = 0, cActual = 0, borrando = false;
-        const eTexto = document.getElementById("texto-animado");
-        function escribir() {
-            if (!eTexto) return;
-            const f = frases[fActual];
-            eTexto.textContent = f.substring(0, borrando ? --cActual : ++cActual);
-            let vel = borrando ? 50 : 100;
-            if (!borrando && cActual === f.length) { vel = 2000; borrando = true; }
-            else if (borrando && cActual === 0) { borrando = false; fActual = (fActual + 1) % frases.length; vel = 500; }
-            setTimeout(escribir, vel);
-        }
-        setTimeout(escribir, 800);
-        if (typeof particlesJS !== "undefined") {
-            particlesJS("particles-js", {
-                particles: { number: { value: 30 }, color: { value: "#06B6D4" }, size: { value: 3 }, line_linked: { enable: true, color: "#06B6D4", opacity: 0.4 }, move: { enable: true, speed: 1.5 } }
-            });
-        }
-    } catch (e) {}
+    window.addEventListener('load', () => {
+        try {
+            const frases = ["Contador Público Nacional", "Auditoría Externa"];
+            let fActual = 0, cActual = 0, borrando = false;
+            const eTexto = document.getElementById("texto-animado");
+            function escribir() {
+                if (!eTexto) return;
+                const f = frases[fActual];
+                eTexto.textContent = f.substring(0, borrando ? --cActual : ++cActual);
+                let vel = borrando ? 50 : 100;
+                if (!borrando && cActual === f.length) { vel = 2000; borrando = true; }
+                else if (borrando && cActual === 0) { borrando = false; fActual = (fActual + 1) % frases.length; vel = 500; }
+                setTimeout(escribir, vel);
+            }
+            setTimeout(escribir, 600);
+            if (typeof particlesJS !== "undefined") {
+                particlesJS("particles-js", {
+                    particles: { number: { value: 30 }, color: { value: "#06B6D4" }, size: { value: 3 }, line_linked: { enable: true, color: "#06B6D4", opacity: 0.4 }, move: { enable: true, speed: 1.5 } }
+                });
+            }
+        } catch (e) {}
+    });
 
     // 10. CHATBOT
     const btnAb = document.getElementById('abrir-chat'), btnCe = document.getElementById('cerrar-chat');
@@ -1678,7 +1763,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         experiencia: "Luis se desempeña actualmente como Auditor Externo en el Estudio Simón O. Montes (2026-Presente). Previamente trabajó en Consultora Pluss.",
         educacion: "Es Contador Público Nacional graduado de la UNSa y tiene un 65% de avance en Lic. en Administración de Empresas.",
         sistemas: "Dominio avanzado en Excel, Google Workspace, herramientas IA y Tango Gestión.",
-        contacto: "WhatsApp: <strong>+54 9 387 652 4189</strong><br>Email: <strong>contacto@luisrizzo.com.ar</strong>"
+        contacto: `<a href="https://wa.me/5493876524189?text=Hola%20Luis,%20me%20comunico%20desde%20tu%20web%20profesional" target="_blank" style="color:#10b981;font-weight:bold;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> +54 9 387 652 4189 (Abrir chat)</a><br>Email: <strong>contacto@luisrizzo.com.ar</strong>`
     };
     const tagB = { experiencia: "Resumen de Experiencia", educacion: "Estudios y Formación", sistemas: "Sistemas que maneja", contacto: "Solicitar WhatsApp" };
     window.enviarMensaje = function(t) {
@@ -1691,7 +1776,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje bot">${resB[t]}</div>`);
             msgCo.scrollTop = msgCo.scrollHeight;
             boxOp.style.display = 'flex';
-        }, 900);
+        }, 700);
     };
 
     // 11. ACCESO DIRECTO EN FOTO DE PERFIL
@@ -1707,6 +1792,25 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     let forenseFilasRaw = [];
     let forenseEncabezados = [];
     let ultimoInformeForense = null;
+
+    function parsearNumeroContable(v) {
+        if (typeof v === 'number') return isNaN(v) ? 0 : v;
+        if (!v) return 0;
+        let s = String(v).trim().replace(/[^0-9.,-]/g, '');
+        if (!s) return 0;
+        // Formato argentino 1.234,56 -> 1234.56
+        if (s.includes(',') && s.includes('.')) {
+            if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
+                s = s.replace(/\./g, '').replace(',', '.');
+            } else {
+                s = s.replace(/,/g, '');
+            }
+        } else if (s.includes(',')) {
+            s = s.replace(',', '.');
+        }
+        const n = parseFloat(s);
+        return isNaN(n) ? 0 : n;
+    }
 
     function parsearFechaExcel(valor) {
         if (!valor) return null;
@@ -1810,12 +1914,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const registros = [];
 
         forenseFilasRaw.forEach((fila, i) => {
-            const valRaw = fila[idxImp];
-            let num = typeof valRaw === 'number'
-                ? valRaw
-                : parseFloat(String(valRaw || '').replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, ''));
-
-            if (!isNaN(num) && Math.abs(num) >= 10) {
+            const num = parsearNumeroContable(fila[idxImp]);
+            if (Math.abs(num) >= 10) {
                 const objRaw = {};
                 forenseEncabezados.forEach((h, j) => objRaw[h] = fila[j]);
                 registros.push({
@@ -1999,40 +2099,129 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         XLSX.writeFile(wb, `Papel_Trabajo_Revision_Analitica_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
 
-    // 13. CONCILIADOR BANCARIO EXPRESS
+    // 13. CONCILIADOR BANCARIO INTELIGENTE (CON MAPEO DE COLUMNAS Y ASIENTO DE AJUSTE)
+    const datosConcilRaw = { banco: null, mayor: null };
     let ultimaConciliacion = null;
 
-    function leerMovimientosExcel(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
-                    const filas = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
-                    const movs = [];
-                    filas.slice(1).forEach((fila, idx) => {
-                        let monto = null;
-                        for (let c = fila.length - 1; c >= 0; c--) {
-                            const v = fila[c];
-                            const num = typeof v === 'number' ? v : parseFloat(String(v).replace(/\./g, '').replace(',', '.').replace(/[^0-9.-]/g, ''));
-                            if (!isNaN(num) && Math.abs(num) > 0) { monto = Math.round(num * 100) / 100; break; }
-                        }
-                        if (monto !== null) {
-                            movs.push({ fila: idx + 2, detalle: String(fila[1] || fila[0] || `Mov #${idx + 1}`).slice(0, 45), importe: monto });
-                        }
-                    });
-                    resolve(movs);
-                } catch (err) { reject(err); }
-            };
-            reader.readAsArrayBuffer(file);
+    window.toggleModoConcil = function(tipo) {
+        const modo = document.getElementById(`${tipo}-modo`).value;
+        document.getElementById(`${tipo}-box-unico`).style.display = modo === 'unico' ? 'flex' : 'none';
+        document.getElementById(`${tipo}-box-doble`).style.display = modo === 'doble' ? 'grid' : 'none';
+    };
+
+    window.cargarEncabezadosConcil = function(tipo, event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            try {
+                const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+                const filas = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '' });
+                if (filas.length < 2) {
+                    alert("El archivo está vacío o no tiene encabezados.");
+                    return;
+                }
+
+                // Buscar la primera fila con al menos 2 celdas con texto como fila de encabezados
+                let headerRowIdx = 0;
+                for (let r = 0; r < Math.min(10, filas.length); r++) {
+                    const noVacias = filas[r].filter(c => String(c).trim() !== '');
+                    if (noVacias.length >= 2) { headerRowIdx = r; break; }
+                }
+
+                const headers = filas[headerRowIdx].map((h, i) => String(h || `Columna ${i + 1}`).trim());
+                datosConcilRaw[tipo] = { headers, rows: filas.slice(headerRowIdx + 1) };
+
+                const opts = headers.map((h, i) => `<option value="${i}">${esc(h)}</option>`).join('');
+                const selDet = document.getElementById(`${tipo}-col-det`);
+                const selImp = document.getElementById(`${tipo}-col-imp`);
+                const selDeb = document.getElementById(`${tipo}-col-deb`);
+                const selCred = document.getElementById(`${tipo}-col-cred`);
+
+                selDet.innerHTML = opts;
+                selImp.innerHTML = opts;
+                selDeb.innerHTML = opts;
+                selCred.innerHTML = opts;
+
+                let idxDeb = -1, idxCred = -1, idxImp = -1;
+                headers.forEach((h, i) => {
+                    if (/concepto|detalle|descrip|leyenda|movimiento|referencia/i.test(h)) selDet.value = i;
+                    if (/^d[eé]bito|^debe|egreso|cargo|salida/i.test(h)) idxDeb = i;
+                    if (/^cr[eé]dito|^haber|ingreso|abono|entrada/i.test(h)) idxCred = i;
+                    if (/importe|monto|valor/i.test(h) && !/saldo/i.test(h)) idxImp = i;
+                });
+
+                const selModo = document.getElementById(`${tipo}-modo`);
+                if (idxDeb !== -1 && idxCred !== -1) {
+                    selModo.value = 'doble';
+                    selDeb.value = idxDeb;
+                    selCred.value = idxCred;
+                } else {
+                    selModo.value = 'unico';
+                    if (idxImp !== -1) selImp.value = idxImp;
+                }
+
+                toggleModoConcil(tipo);
+                document.getElementById(`map-${tipo}`).style.display = 'flex';
+            } catch (err) {
+                alert("Error al leer el archivo: " + err.message);
+            }
+        };
+        reader.readAsArrayBuffer(file);
+    };
+
+    function extraerMovimientosMapeados(tipo) {
+        const dataset = datosConcilRaw[tipo];
+        if (!dataset) return [];
+        const idxDet = parseInt(document.getElementById(`${tipo}-col-det`).value, 10);
+        const modo = document.getElementById(`${tipo}-modo`).value;
+        const movs = [];
+
+        dataset.rows.forEach((fila, i) => {
+            const detalle = String(fila[idxDet] || '').trim();
+            if (/^saldo\s*(anterior|inicial|final|actual)/i.test(detalle)) return;
+
+            let monto = 0;
+            if (modo === 'unico') {
+                const idxImp = parseInt(document.getElementById(`${tipo}-col-imp`).value, 10);
+                monto = parsearNumeroContable(fila[idxImp]);
+            } else {
+                const idxDeb = parseInt(document.getElementById(`${tipo}-col-deb`).value, 10);
+                const idxCred = parseInt(document.getElementById(`${tipo}-col-cred`).value, 10);
+                const vDeb = Math.abs(parsearNumeroContable(fila[idxDeb]));
+                const vCred = Math.abs(parsearNumeroContable(fila[idxCred]));
+                // En banco: Débito resta (-), Crédito suma (+). En Mayor: Debe suma (+), Haber resta (-)
+                if (tipo === 'banco') {
+                    monto = vCred > 0 ? vCred : (vDeb > 0 ? -vDeb : 0);
+                } else {
+                    monto = vDeb > 0 ? vDeb : (vCred > 0 ? -vCred : 0);
+                }
+            }
+
+            monto = Math.round(monto * 100) / 100;
+            if (Math.abs(monto) > 0) {
+                movs.push({
+                    fila: i + 2,
+                    detalle: (detalle || `Movimiento #${i + 1}`).slice(0, 55),
+                    importe: monto
+                });
+            }
         });
+        return movs;
     }
 
-    window.ejecutarConciliacionArchivos = async function() {
-        const fBanco = document.getElementById('fileBanco').files[0];
-        const fMayor = document.getElementById('fileMayor').files[0];
-        if (!fBanco || !fMayor) { alert("Subí ambos archivos (Extracto Bancario y Mayor Contable) para conciliar."); return; }
-        const [banco, mayor] = await Promise.all([leerMovimientosExcel(fBanco), leerMovimientosExcel(fMayor)]);
+    window.ejecutarConciliacionArchivos = function() {
+        if (!datosConcilRaw.banco || !datosConcilRaw.mayor) {
+            alert("Subí ambos archivos (Extracto Bancario y Mayor Contable) antes de conciliar.");
+            return;
+        }
+        const banco = extraerMovimientosMapeados('banco');
+        const mayor = extraerMovimientosMapeados('mayor');
+        if (banco.length === 0 || mayor.length === 0) {
+            alert("No se encontraron importes válidos con las columnas seleccionadas. Revisá el mapeo.");
+            return;
+        }
         cruzarConciliacion(banco, mayor);
     };
 
@@ -2058,17 +2247,44 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const mayorDisp = mayor.map((m, i) => ({ ...m, usado: false, id: i }));
         const conciliados = [], soloBanco = [];
 
+        // 1ra pasada: coincidencia exacta por signo e importe
         banco.forEach(b => {
-            let match = mayorDisp.find(m => !m.usado && Math.abs(m.importe - b.importe) < 0.05);
-            if (!match) {
-                match = mayorDisp.find(m => !m.usado && Math.abs(Math.abs(m.importe) - Math.abs(b.importe)) < 0.05);
+            const matchExacto = mayorDisp.find(m => !m.usado && Math.abs(m.importe - b.importe) < 0.05);
+            if (matchExacto) {
+                matchExacto.usado = true;
+                conciliados.push({ banco: b, mayor: matchExacto });
+            } else {
+                soloBanco.push(b);
             }
-            if (match) { match.usado = true; conciliados.push({ banco: b, mayor: match }); }
-            else soloBanco.push(b);
         });
+
         const soloMayor = mayorDisp.filter(m => !m.usado);
 
-        ultimaConciliacion = { conciliados, soloBanco, soloMayor };
+        // Generar propuesta de asiento de ajuste para gastos/acreditaciones solo en banco
+        const asientoAjuste = [];
+        let netoBanco = 0;
+        soloBanco.forEach(item => {
+            netoBanco += item.importe;
+            let cuenta = item.importe < 0 ? "Gastos y Comisiones Bancarias" : "Acreditaciones Bancarias a Imputar";
+            if (/25\.?413|ley|impuesto|sellos|sircreb|iibb|iva/i.test(item.detalle)) {
+                cuenta = "Impuestos y Retenciones Bancarias";
+            }
+            asientoAjuste.push({
+                cuenta: `${cuenta} (${item.detalle.slice(0, 28)})`,
+                debe: item.importe < 0 ? Math.abs(item.importe) : 0,
+                haber: item.importe > 0 ? item.importe : 0
+            });
+        });
+
+        if (Math.abs(netoBanco) >= 0.01) {
+            asientoAjuste.push({
+                cuenta: "Banco Cuenta Corriente",
+                debe: netoBanco > 0 ? netoBanco : 0,
+                haber: netoBanco < 0 ? Math.abs(netoBanco) : 0
+            });
+        }
+
+        ultimaConciliacion = { conciliados, soloBanco, soloMayor, asientoAjuste };
         document.getElementById('concil-resultados').style.display = 'block';
         document.getElementById('btn-export-concil').style.display = 'inline-flex';
 
@@ -2079,11 +2295,47 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         document.getElementById('concil-suma-mayor').innerText = fmtMoneda(soloMayor.reduce((a, b) => a + b.importe, 0));
 
         const renderLista = (arr, color) => arr.length
-            ? arr.map(x => `<div class="vencimiento-item" style="border-left-color:${color};"><div><div class="vencimiento-item-dia">${esc(x.detalle)}</div><div class="vencimiento-item-titulo">Fila ${x.fila}</div></div><strong>${fmtMoneda(x.importe)}</strong></div>`).join('')
+            ? arr.map(x => `<div class="vencimiento-item" style="border-left-color:${color};"><div><div class="vencimiento-item-dia">${esc(x.detalle)}</div><div class="vencimiento-item-titulo">Fila ${x.fila}</div></div><strong style="white-space:nowrap;">${fmtMoneda(x.importe)}</strong></div>`).join('')
             : '<p style="color:#10b981;">Sin partidas pendientes.</p>';
 
         document.getElementById('tabla-solo-banco').innerHTML = renderLista(soloBanco, '#f59e0b');
         document.getElementById('tabla-solo-mayor').innerHTML = renderLista(soloMayor, '#ef4444');
+
+        const panelAsiento = document.getElementById('panel-asiento-concil');
+        if (asientoAjuste.length > 0) {
+            panelAsiento.style.display = 'block';
+            const totDebe = asientoAjuste.reduce((a, b) => a + b.debe, 0);
+            const totHaber = asientoAjuste.reduce((a, b) => a + b.haber, 0);
+            document.getElementById('tabla-asiento-concil').innerHTML = `
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid var(--borde); text-align: left;">
+                            <th style="padding: 8px;">Cuenta Contable Sugerida</th>
+                            <th style="padding: 8px; text-align: right;">Debe</th>
+                            <th style="padding: 8px; text-align: right;">Haber</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${asientoAjuste.map(r => `
+                            <tr style="border-bottom: 1px solid var(--borde);">
+                                <td style="padding: 8px;">${esc(r.cuenta)}</td>
+                                <td style="padding: 8px; text-align: right; color: #10b981;">${r.debe ? fmtMoneda(r.debe) : '-'}</td>
+                                <td style="padding: 8px; text-align: right; color: #f43f5e;">${r.haber ? fmtMoneda(r.haber) : '-'}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                    <tfoot>
+                        <tr style="border-top: 2px solid var(--borde); font-weight: bold;">
+                            <td style="padding: 8px;">Sumas Iguales</td>
+                            <td style="padding: 8px; text-align: right; color: #10b981;">${fmtMoneda(totDebe)}</td>
+                            <td style="padding: 8px; text-align: right; color: #f43f5e;">${fmtMoneda(totHaber)}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            `;
+        } else {
+            panelAsiento.style.display = 'none';
+        }
     }
 
     window.exportarConciliacion = function() {
@@ -2091,6 +2343,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloBanco), "Solo_en_Banco");
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloMayor), "Solo_en_Contabilidad");
+        if (ultimaConciliacion.asientoAjuste?.length) {
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.asientoAjuste), "Asiento_Ajuste");
+        }
         XLSX.writeFile(wb, `Conciliacion_Bancaria_${new Date().toISOString().slice(0, 10)}.xlsx`);
     };
 </script>
