@@ -525,6 +525,20 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .escribiendo { display: flex; gap: 5px; padding: 10px 14px; background: var(--superficie); border-radius: 14px; align-self: flex-start; }
         .escribiendo span { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
         @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+        .chat-chip {
+        background: #f0f9ff;
+        color: #0F172A;
+        border: 1px solid #bae6fd;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: all 0.2s;
+        }
+    .chat-chip:hover { background: var(--azul-claro); color: #ffffff; border-color: var(--azul-claro); }
+    body.dark-mode .chat-chip { background: #0F172A; color: #38BDF8; border-color: #334155; }
 
         /* MODO OSCURO */
         body.dark-mode {
@@ -1270,29 +1284,40 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 <!-- SELLO MODO AUDITOR -->
 <div id="sello-auditoria">AUDITORÍA WEB:<br>ESTRUCTURA SIN DESVÍOS</div>
 
-<!-- CHATBOT FLOTANTE -->
+<!-- CHATBOT FLOTANTE CON IA -->
 <div class="chat-container">
     <div id="chat-window" class="chat-window oculto">
         <div class="chat-header">
             <div class="chat-header-info">
                 <img src="/fotoperfil.jpg" alt="IA" class="chat-avatar" />
-                <div><strong>Asistente Virtual</strong><span><span class="punto-verde"></span> En línea ahora</span></div>
+                <div><strong>Asistente IA • Luis Rizzo</strong><span><span class="punto-verde"></span> Conectado a Workers AI</span></div>
             </div>
-            <button id="cerrar-chat"><i class="fa-solid fa-times"></i></button>
+            <button id="cerrar-chat" aria-label="Cerrar chat"><i class="fa-solid fa-times"></i></button>
         </div>
         <div id="chat-messages" class="chat-messages">
-            <div class="mensaje bot">¡Hola! Soy el asistente virtual de Luis Gabriel Rizzo. ¿Qué información te gustaría consultar?</div>
+            <div class="mensaje bot">¡Hola! Soy el asistente con IA de Luis Gabriel Rizzo. Podés consultarme sobre su experiencia, auditoría, impuestos o las herramientas de esta web.</div>
         </div>
         <div class="chat-input-area">
-            <div class="chat-opciones" id="caja-opciones">
-                <button class="chat-opcion" onclick="enviarMensaje('experiencia')">Resumen de Experiencia <i class="fa-solid fa-chevron-right"></i></button>
-                <button class="chat-opcion" onclick="enviarMensaje('educacion')">Estudios y Formación <i class="fa-solid fa-chevron-right"></i></button>
-                <button class="chat-opcion" onclick="enviarMensaje('sistemas')">Sistemas que maneja <i class="fa-solid fa-chevron-right"></i></button>
-                <button class="chat-opcion" onclick="enviarMensaje('contacto')" style="border-color: #22c55e; color: #166534; background: #f0fdf4;">Solicitar WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+            <div class="chat-chips" id="caja-opciones" style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px;">
+                <button type="button" class="chat-chip" onclick="enviarPreguntaRapida('¿Cuál es la experiencia de Luis en auditoría?')">Experiencia</button>
+                <button type="button" class="chat-chip" onclick="enviarPreguntaRapida('¿Qué herramientas contables tiene esta web?')">Herramientas</button>
+                <button type="button" class="chat-chip" onclick="enviarPreguntaRapida('¿Cómo contacto a Luis por WhatsApp o email?')">Contacto</button>
             </div>
+            <form id="form-chat-ia" onsubmit="enviarMensajeIA(event)" style="display: flex; gap: 8px;">
+                <input
+                    type="text"
+                    id="input-chat-ia"
+                    placeholder="Escribí tu consulta..."
+                    autocomplete="off"
+                    style="flex: 1; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 0.88rem; background: var(--gris-fondo); color: var(--texto-principal); outline: none;"
+                />
+                <button type="submit" id="btn-enviar-chat" aria-label="Enviar" style="background: var(--azul-claro); color: white; border: none; padding: 0 14px; border-radius: 8px; cursor: pointer; font-size: 0.95rem;">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
         </div>
     </div>
-    <button id="abrir-chat" class="chat-btn-flotante" title="Hablar con Asistente Virtual"><i class="fa-solid fa-comment-dots"></i></button>
+    <button id="abrir-chat" class="chat-btn-flotante" title="Hablar con Asistente IA"><i class="fa-solid fa-comment-dots"></i></button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/particles.js/2.0.0/particles.min.js" defer></script>
@@ -1851,31 +1876,76 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         } catch (e) {}
     });
 
-    // 10. CHATBOT
-    const btnAb = document.getElementById('abrir-chat'), btnCe = document.getElementById('cerrar-chat');
-    const winCh = document.getElementById('chat-window'), msgCo = document.getElementById('chat-messages'), boxOp = document.getElementById('caja-opciones');
+    // 10. CHATBOT CON WORKERS AI
+    const btnAb = document.getElementById('abrir-chat');
+    const btnCe = document.getElementById('cerrar-chat');
+    const winCh = document.getElementById('chat-window');
+    const msgCo = document.getElementById('chat-messages');
+    const inpChat = document.getElementById('input-chat-ia');
+    const btnEnvChat = document.getElementById('btn-enviar-chat');
+    const historialChat = [];
+
     if (btnAb && btnCe) {
-        btnAb.addEventListener('click', () => { winCh.classList.remove('oculto'); btnAb.style.transform = 'scale(0)'; });
-        btnCe.addEventListener('click', () => { winCh.classList.add('oculto'); btnAb.style.transform = 'scale(1)'; });
+        btnAb.addEventListener('click', () => {
+            winCh.classList.remove('oculto');
+            btnAb.style.transform = 'scale(0)';
+            setTimeout(() => inpChat?.focus(), 150);
+        });
+        btnCe.addEventListener('click', () => {
+            winCh.classList.add('oculto');
+            btnAb.style.transform = 'scale(1)';
+        });
     }
-    const resB = {
-        experiencia: "Luis se desempeña actualmente como Auditor Externo en el Estudio Simón O. Montes (2026-Presente). Previamente trabajó en Consultora Pluss.",
-        educacion: "Es Contador Público Nacional graduado de la UNSa y tiene un 65% de avance en Lic. en Administración de Empresas.",
-        sistemas: "Dominio avanzado en Excel, Google Workspace, herramientas IA y Tango Gestión.",
-        contacto: `<a href="https://wa.me/5493876524189?text=Hola%20Luis,%20me%20comunico%20desde%20tu%20web%20profesional" target="_blank" style="color:#10b981;font-weight:bold;text-decoration:none;"><i class="fa-brands fa-whatsapp"></i> +54 9 387 652 4189 (Abrir chat)</a><br>Email: <strong>contacto@luisrizzo.com.ar</strong>`
+
+    function formatearTextoBot(texto) {
+        return esc(texto)
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n/g, '<br>')
+            .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:var(--azul-claro);font-weight:600;">$1</a>');
+    }
+
+    window.enviarPreguntaRapida = function(texto) {
+        if (!inpChat) return;
+        inpChat.value = texto;
+        enviarMensajeIA(new Event('submit'));
     };
-    const tagB = { experiencia: "Resumen de Experiencia", educacion: "Estudios y Formación", sistemas: "Sistemas que maneja", contacto: "Solicitar WhatsApp" };
-    window.enviarMensaje = function(t) {
-        boxOp.style.display = 'none';
-        msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje usuario">${tagB[t]}</div>`);
+
+    window.enviarMensajeIA = async function(e) {
+        if (e) e.preventDefault();
+        const texto = (inpChat?.value || '').trim();
+        if (!texto) return;
+
+        inpChat.value = '';
+        inpChat.disabled = true;
+        btnEnvChat.disabled = true;
+
+        msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje usuario">${esc(texto)}</div>`);
         msgCo.insertAdjacentHTML('beforeend', `<div class="escribiendo" id="typing-ind"><span></span><span></span><span></span></div>`);
         msgCo.scrollTop = msgCo.scrollHeight;
-        setTimeout(() => {
+
+        try {
+            const res = await fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mensaje: texto, historial: historialChat })
+            });
+            const data = await res.json();
+            const respuesta = data.respuesta || 'No pude procesar tu consulta.';
+
             document.getElementById('typing-ind')?.remove();
-            msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje bot">${resB[t]}</div>`);
+            msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje bot">${formatearTextoBot(respuesta)}</div>`);
+
+            historialChat.push({ role: 'user', content: texto });
+            historialChat.push({ role: 'assistant', content: respuesta });
+        } catch (err) {
+            document.getElementById('typing-ind')?.remove();
+            msgCo.insertAdjacentHTML('beforeend', `<div class="mensaje bot">No se pudo conectar con el asistente. Podés escribirle a Luis a <strong>contacto@luisrizzo.com.ar</strong>.</div>`);
+        } finally {
+            inpChat.disabled = false;
+            btnEnvChat.disabled = false;
+            inpChat.focus();
             msgCo.scrollTop = msgCo.scrollHeight;
-            boxOp.style.display = 'flex';
-        }, 700);
+        }
     };
 
     // 11. ACCESO DIRECTO EN FOTO DE PERFIL
