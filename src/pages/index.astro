@@ -524,21 +524,23 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         .chat-opcion:hover { background: var(--azul-claro); color: white; }
         .escribiendo { display: flex; gap: 5px; padding: 10px 14px; background: var(--superficie); border-radius: 14px; align-self: flex-start; }
         .escribiendo span { width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; animation: typing 1.4s infinite ease-in-out both; }
+        .escribiendo span:nth-child(2) { animation-delay: 0.2s; }
+        .escribiendo span:nth-child(3) { animation-delay: 0.4s; }
         @keyframes typing { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
         .chat-chip {
-        background: #f0f9ff;
-        color: #0F172A;
-        border: 1px solid #bae6fd;
-        padding: 4px 10px;
-        border-radius: 20px;
-        font-size: 0.76rem;
-        font-weight: 600;
-        white-space: nowrap;
-        cursor: pointer;
-        transition: all 0.2s;
+            background: #f0f9ff;
+            color: #0F172A;
+            border: 1px solid #bae6fd;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
         }
-    .chat-chip:hover { background: var(--azul-claro); color: #ffffff; border-color: var(--azul-claro); }
-    body.dark-mode .chat-chip { background: #0F172A; color: #38BDF8; border-color: #334155; }
+        .chat-chip:hover { background: var(--azul-claro); color: #ffffff; border-color: var(--azul-claro); }
+        body.dark-mode .chat-chip { background: #0F172A; color: #38BDF8; border-color: #334155; }
 
         /* MODO OSCURO */
         body.dark-mode {
@@ -553,6 +555,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         body.dark-mode .ticker-pill { background: #0F172A; }
         body.dark-mode .badge-sistema { background: #0F172A; color: #38BDF8; border-color: #334155; }
         body.dark-mode .chat-opcion { background: #0F172A; color: #38BDF8; border-color: #334155; }
+        body.dark-mode .skeleton-card { background: #1E293B; }
 
         /* MODO AUDITOR */
         body.auditor-mode { background-color: #000 !important; font-family: 'Courier New', monospace !important; color: #22c55e !important; }
@@ -786,10 +789,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <i class="fa-solid fa-file-excel"></i> Subir Excel / CSV
                             </button>
                             <button onclick="cargarDemoForense('limpio')" class="btn-calc" style="background: linear-gradient(135deg, #10b981, #059669); margin: 0; font-size: 0.9rem;">
-                                <i class="fa-solid fa-check"></i> Demo: Mayor Normal
+                                <i class="fa-solid fa-check"></i> Demo Mayor Normal
                             </button>
                             <button onclick="cargarDemoForense('fraude')" class="btn-calc" style="background: linear-gradient(135deg, #ef4444, #b91c1c); margin: 0; font-size: 0.9rem;">
-                                <i class="fa-solid fa-triangle-exclamation"></i> Demo: Mayor con Desvíos
+                                <i class="fa-solid fa-triangle-exclamation"></i> Demo Mayor con Desvíos
                             </button>
                         </div>
                         <small id="forense-archivo-info" style="color: var(--texto-suave);">Ningún archivo cargado aún</small>
@@ -875,7 +878,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <label><i class="fa-solid fa-landmark" style="color: var(--azul-claro);"></i> 1. Extracto Bancario (.xlsx / .csv)</label>
                                 <input type="file" id="fileBanco" accept=".xlsx,.xls,.csv" onchange="cargarEncabezadosConcil('banco', event)" />
                             </div>
-                            <div id="map-banco" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); display: none; flex-direction: column; gap: 8px;">
+                            <div id="map-banco" style="display: none; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borde); flex-direction: column; gap: 8px;">
                                 <div class="input-grupo">
                                     <label>Columna Concepto / Descripción</label>
                                     <select id="banco-col-det"></select>
@@ -991,66 +994,66 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 </div>
             </section>
 
-<!-- ==================== PESTAÑA: AJUSTE POR INFLACIÓN (RT 6 / NUA) ==================== -->
-<section id="tab-inflacion" class="tab-content">
-    <div class="page-header">
-        <div>
-            <h2><i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i> Ajuste por Inflación (RT 6 / NUA)</h2>
-            <p class="page-subtitle">Serie empalmada FACPCE / IPC Nacional INDEC (Res. JG 539/18), coeficiente y cálculo de RECPAM.</p>
-        </div>
-    </div>
-
-    <div class="calculadora-grid">
-        <div class="calc-controles">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
-                <h3 style="color: var(--azul-corporativo); margin: 0;">Datos de la Partida</h3>
-                <span id="rt6-fuente-badge" style="font-size: 0.78rem; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600;">
-                    Cargando serie FACPCE...
-                </span>
-            </div>
-
-            <div class="input-grupo">
-                <label>Importe Histórico ($)</label>
-                <input type="number" id="rt6Importe" value="100000" class="input-cero" oninput="calcularRT6()" />
-            </div>
-
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                <div class="input-grupo">
-                    <label>Período de Origen</label>
-                    <select id="rt6SelOrigen" onchange="aplicarSeleccionFACPCE()"></select>
+            <!-- ==================== PESTAÑA: AJUSTE POR INFLACIÓN (RT 6 / NUA) ==================== -->
+            <section id="tab-inflacion" class="tab-content">
+                <div class="page-header">
+                    <div>
+                        <h2><i class="fa-solid fa-arrow-trend-up" style="color: var(--verde-exito);"></i> Ajuste por Inflación (RT 6 / NUA)</h2>
+                        <p class="page-subtitle">Serie empalmada FACPCE / IPC Nacional INDEC (Res. JG 539/18), coeficiente y cálculo de RECPAM.</p>
+                    </div>
                 </div>
-                <div class="input-grupo">
-                    <label>Período de Cierre</label>
-                    <select id="rt6SelCierre" onchange="aplicarSeleccionFACPCE()"></select>
-                </div>
-            </div>
 
-            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <div class="input-grupo" style="flex: 1;">
-                    <label>Índice FACPCE Origen</label>
-                    <input type="number" id="rt6IndOrigen" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
-                </div>
-                <div class="input-grupo" style="flex: 1;">
-                    <label>Índice FACPCE Cierre</label>
-                    <input type="number" id="rt6IndCierre" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
-                </div>
-            </div>
-            <small style="color: var(--texto-suave);">Al elegir los meses se completan los índices oficiales automáticamente, pero podés editarlos manualmente si necesitás usar un índice provisorio.</small>
-        </div>
+                <div class="calculadora-grid">
+                    <div class="calc-controles">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <h3 style="color: var(--azul-corporativo); margin: 0;">Datos de la Partida</h3>
+                            <span id="rt6-fuente-badge" style="font-size: 0.78rem; padding: 3px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.12); color: #10b981; font-weight: 600;">
+                                Cargando serie FACPCE...
+                            </span>
+                        </div>
 
-        <div class="calc-resultados" style="border-left-color: #10b981;">
-            <div class="resultado-card">
-                <h4>Valor Reexpresado al Cierre</h4>
-                <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
-            </div>
-            <div class="resultado-desglose">
-                <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">0.0000</strong></div>
-                <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
-                <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
-            </div>
-        </div>
-    </div>
-</section>
+                        <div class="input-grupo">
+                            <label>Importe Histórico ($)</label>
+                            <input type="number" id="rt6Importe" value="100000" class="input-cero" oninput="calcularRT6()" />
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <div class="input-grupo">
+                                <label>Período de Origen</label>
+                                <select id="rt6SelOrigen" onchange="aplicarSeleccionFACPCE()"></select>
+                            </div>
+                            <div class="input-grupo">
+                                <label>Período de Cierre</label>
+                                <select id="rt6SelCierre" onchange="aplicarSeleccionFACPCE()"></select>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Índice FACPCE Origen</label>
+                                <input type="number" id="rt6IndOrigen" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
+                            </div>
+                            <div class="input-grupo" style="flex: 1;">
+                                <label>Índice FACPCE Cierre</label>
+                                <input type="number" id="rt6IndCierre" value="0" step="0.01" class="input-cero" oninput="calcularRT6()" />
+                            </div>
+                        </div>
+                        <small style="color: var(--texto-suave);">Al elegir los meses se completan los índices oficiales automáticamente, pero podés editarlos manualmente si necesitás usar un índice provisorio.</small>
+                    </div>
+
+                    <div class="calc-resultados" style="border-left-color: #10b981;">
+                        <div class="resultado-card">
+                            <h4>Valor Reexpresado al Cierre</h4>
+                            <div class="monto" id="resRt6Ajustado" style="color: #10b981;">$ 0,00</div>
+                        </div>
+                        <div class="resultado-desglose">
+                            <div><span>Coeficiente de Reexpresión:</span><strong id="resRt6Coef">0.0000</strong></div>
+                            <div><span>Variación Inflacionaria:</span><strong id="resRt6Pct">0,00%</strong></div>
+                            <div><span>RECPAM del Período:</span><strong id="resRt6Recpam" style="color: var(--azul-claro);">$ 0,00</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
             <!-- ==================== PESTAÑA: CALCULADORAS FISCALES ==================== -->
             <section id="tab-calculadoras" class="tab-content">
@@ -1179,7 +1182,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                         <h1>Luis Gabriel Rizzo</h1>
                         <div class="typing-container"><span id="texto-animado"></span><span class="cursor"></span></div>
                         <div class="botonera-contacto">
-                            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" class="btn-perfil btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                            <a href="https://www.linkedin.com/in/luis-rizzo-cpn/" target="_blank" rel="noopener noreferrer" class="btn-perfil btn-linkedin"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
                             <a href="/cv.pdf" download="CV_Luis_Rizzo.pdf" class="btn-perfil btn-cv"><i class="fa-solid fa-file-pdf"></i> Descargar CV</a>
                         </div>
                     </div>
@@ -1267,7 +1270,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                                 <div class="blog-content">
                                     <div class="blog-fecha">{post.frontmatter.date}</div>
                                     <h3>{post.frontmatter.title}</h3>
-                                    <p>{post.frontmatter.description || "Haz clic para leer el artículo completo."}</p>
+                                    <p>{post.frontmatter.description || 'Haz clic para leer el artículo completo.'}</p>
                                     <a href={post.url} class="btn-leer">Leer artículo completo <i class="fa-solid fa-arrow-right"></i></a>
                                 </div>
                             </article>
@@ -1282,7 +1285,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 </div>
 
 <!-- SELLO MODO AUDITOR -->
-<div id="sello-auditoria">AUDITORÍA WEB:<br>ESTRUCTURA SIN DESVÍOS</div>
+<div id="sello-auditoria">AUDITORÍA WEB<br>ESTRUCTURA SIN DESVÍOS</div>
 
 <!-- CHATBOT FLOTANTE CON IA -->
 <div class="chat-container">
@@ -1354,13 +1357,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (btnClickeado) {
             btnClickeado.classList.add('active');
         } else {
-            const matchBtn = document.querySelector(`.nav-btn[onclick*="'${tabId}'"]`);
+            const matchBtn = document.querySelector(`.nav-btn[onclick*='${tabId}']`);
             if (matchBtn) matchBtn.classList.add('active');
         }
         if (history.replaceState) {
             history.replaceState(null, '', '#' + tabId);
         }
         toggleSidebar(false);
+        if (tabId === 'cv') {
+            window.dispatchEvent(new Event('resize'));
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     };
 
@@ -1407,11 +1413,11 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             const uva = data.uva;
 
             tickerEl.innerHTML = `
-                <span class="ticker-pill"><strong>Oficial:</strong> ${fmtARS(oficial?.venta)}</span>
-                <span class="ticker-pill"><strong>Blue:</strong> ${fmtARS(blue?.venta)}</span>
-                <span class="ticker-pill"><strong>MEP:</strong> ${fmtARS(mep?.venta)}</span>
-                <span class="ticker-pill"><strong>CCL:</strong> ${fmtARS(ccl?.venta)}</span>
-                ${uva ? `<span class="ticker-pill"><strong>UVA:</strong> ${fmtARS(uva.valor)}</span>` : ''}
+                <span class="ticker-pill"><strong>Oficial</strong> ${fmtARS(oficial?.venta)}</span>
+                <span class="ticker-pill"><strong>Blue</strong> ${fmtARS(blue?.venta)}</span>
+                <span class="ticker-pill"><strong>MEP</strong> ${fmtARS(mep?.venta)}</span>
+                <span class="ticker-pill"><strong>CCL</strong> ${fmtARS(ccl?.venta)}</span>
+                ${uva ? `<span class="ticker-pill"><strong>UVA</strong> ${fmtARS(uva?.valor)}</span>` : ''}
             `;
 
             if (data.actualizado) {
@@ -1464,14 +1470,16 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     // 4. VENCIMIENTOS AUTOMÁTICOS
     function cargarVencimientos() {
         try {
-            const hoy = new Date(), m = hoy.getMonth(), a = hoy.getFullYear();
+            const ahora = new Date();
+            const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+            const m = hoy.getMonth(), a = hoy.getFullYear();
             let vencs = [
-                { dia: 13, tit: "Anticipos Ganancias PJ (CUIT 0-3)" },
-                { dia: 14, tit: "Anticipos Ganancias PJ (CUIT 4-6)" },
-                { dia: 15, tit: "Ingresos Brutos (CM03) y Ganancias PJ (7-9)" },
-                { dia: 18, tit: "IVA y Cargas Sociales (0-3)" },
-                { dia: 20, tit: "IVA y Cargas Sociales (4-6)" },
-                { dia: 22, tit: "IVA y Cargas Sociales (7-9)" }
+                { dia: 13, tit: 'Anticipos Ganancias PJ (CUIT 0-3)' },
+                { dia: 14, tit: 'Anticipos Ganancias PJ (CUIT 4-6)' },
+                { dia: 15, tit: 'Ingresos Brutos (CM03) y Ganancias PJ (7-9)' },
+                { dia: 18, tit: 'IVA y Cargas Sociales (0-3)' },
+                { dia: 20, tit: 'IVA y Cargas Sociales (4-6)' },
+                { dia: 22, tit: 'IVA y Cargas Sociales (7-9)' }
             ];
             vencs.sort((x, y) => x.dia - y.dia);
             let h = '';
@@ -1481,7 +1489,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 const fv = new Date(av, mv, v.dia);
                 if (fv.getDay() === 6) fv.setDate(fv.getDate() + 2);
                 if (fv.getDay() === 0) fv.setDate(fv.getDate() + 1);
-                const diff = Math.ceil((fv - hoy) / (1000 * 60 * 60 * 24));
+                const diff = Math.round((fv - hoy) / (1000 * 60 * 60 * 24));
                 let bg = `<span style="background: var(--celeste-acento); color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">En ${diff}d</span>`;
                 if (diff === 0) bg = `<span style="background: #ef4444; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">¡HOY!</span>`;
                 else if (diff <= 5) bg = `<span style="background: #f59e0b; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75em; font-weight: bold;">En ${diff}d</span>`;
@@ -1521,8 +1529,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 body: JSON.stringify({ imageBase64: base64, mimeType: file.type || 'image/jpeg' })
             });
 
+            if (!res.ok) throw new Error(`Error del servidor (HTTP ${res.status})`);
             const data = await res.json();
-            if (!res.ok || data.error) throw new Error(data.error || 'Error en el servidor');
+            if (data.error) throw new Error(data.error);
 
             const fmt = (n) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(n || 0);
 
@@ -1560,7 +1569,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
                     ${filasAsiento ? `
                         <div style="display: flex; justify-content: space-between; align-items: center; margin: 10px 0 6px;">
-                            <span style="font-weight: bold; color: var(--azul-corporativo);">Asiento Contable Sugerido:</span>
+                            <span style="font-weight: bold; color: var(--azul-corporativo);">Asiento Contable Sugerido</span>
                             ${badgeBalanceo}
                         </div>
                         <table style="width: 100%; border-collapse: collapse; font-size: 0.86em;">
@@ -1598,10 +1607,10 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     const fmtMoneda = (val) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' }).format(val || 0);
 
     window.calcularDesgloseIVA = function() {
-        const modo = document.getElementById('ivaModo')?.value;
-        const imp = parseFloat(document.getElementById('ivaImporte')?.value) || 0;
-        const alicIva = (parseFloat(document.getElementById('ivaAlicuota')?.value) || 0) / 100;
-        const alicPercep = (parseFloat(document.getElementById('ivaPercep')?.value) || 0) / 100;
+        const modo = document.getElementById('ivaModo').value;
+        const imp = parseFloat(document.getElementById('ivaImporte').value) || 0;
+        const alicIva = (parseFloat(document.getElementById('ivaAlicuota').value) || 0) / 100;
+        const alicPercep = (parseFloat(document.getElementById('ivaPercep').value) || 0) / 100;
 
         let neto = 0, iva = 0, percep = 0, total = 0;
         if (modo === 'desdeTotal') {
@@ -1623,9 +1632,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     };
 
     window.calcularCM = function() {
-        const b = parseFloat(document.getElementById('cmBaseTotal')?.value) || 0;
-        const c = parseFloat(document.getElementById('cmCoeficiente')?.value) || 0;
-        const a = parseFloat(document.getElementById('cmAlicuota')?.value) || 0;
+        const b = parseFloat(document.getElementById('cmBaseTotal').value) || 0;
+        const c = parseFloat(document.getElementById('cmCoeficiente').value) || 0;
+        const a = parseFloat(document.getElementById('cmAlicuota').value) || 0;
 
         const ba = b * c, imp = ba * (a / 100);
         document.getElementById('resCmBase').innerText = fmtMoneda(ba);
@@ -1633,8 +1642,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     };
 
     window.calcularMonotributo = function() {
-        const i = parseFloat(document.getElementById('monoIngresos')?.value) || 0;
-        const act = document.getElementById('monoActividad')?.value;
+        const i = parseFloat(document.getElementById('monoIngresos').value) || 0;
+        const act = document.getElementById('monoActividad').value;
 
         if (i <= 0) {
             document.getElementById('resMonoCat').innerText = '-';
@@ -1645,6 +1654,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             return;
         }
 
+        // Topes de referencia heredados (actualizar periódicamente con la escala vigente de ARCA)
         let cat = '', msg = 'Límite anual dentro de los parámetros del régimen.', color = '#f59e0b';
         if (i <= 6450000) cat = 'A';
         else if (i <= 9450000) cat = 'B';
@@ -1668,8 +1678,8 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     };
 
     window.validarCuitCbu = function() {
-        const cuitRaw = (document.getElementById('inputCuitVal')?.value || '').replace(/\D/g, '');
-        const cbuRaw = (document.getElementById('inputCbuVal')?.value || '').replace(/\D/g, '');
+        const cuitRaw = (document.getElementById('inputCuitVal').value || '').replace(/\D/g, '');
+        const cbuRaw = (document.getElementById('inputCbuVal').value || '').replace(/\D/g, '');
         const elCuit = document.getElementById('resCuitEstado');
         const elCbu = document.getElementById('resCbuEstado');
         const elBanco = document.getElementById('resCbuBanco');
@@ -1727,7 +1737,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         }
     };
 
-// 7. AJUSTE POR INFLACIÓN (RT 6 / NUA CON SERIE FACPCE / IPC INDEC)
+    // 7. AJUSTE POR INFLACIÓN (RT 6 / NUA CON SERIE FACPCE / IPC INDEC)
     const FACPCE_RESPALDO = [
         { periodo: "2026-10", indice: 12785.93 },
         { periodo: "2026-09", indice: 12514.15 },
@@ -1766,23 +1776,31 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (!selO || !selC) return;
 
         let serie = FACPCE_RESPALDO;
+        let usandoEnVivo = false;
         try {
             const url = 'https://apis.datos.gob.ar/series/api/series/?ids=148.3_INIVELNAL_DICI_M_26&limit=36&sort=desc&format=json';
             const res = await fetch(url);
             if (res.ok) {
                 const json = await res.json();
                 if (Array.isArray(json.data) && json.data.length > 0) {
-                    serie = json.data
+                    const limpia = json.data
                         .filter(fila => fila[1] != null)
                         .map(fila => ({
                             periodo: String(fila[0]).slice(0, 7),
                             indice: Number(Number(fila[1]).toFixed(2))
                         }));
-                    if (badge) badge.innerText = '✓ Serie INDEC / FACPCE en vivo';
+                    if (limpia.length > 0) {
+                        serie = limpia;
+                        usandoEnVivo = true;
+                    }
                 }
             }
         } catch (e) {
-            if (badge) badge.innerText = 'Tabla FACPCE local (Oct 2026)';
+            usandoEnVivo = false;
+        }
+
+        if (badge) {
+            badge.innerText = usandoEnVivo ? '✓ Serie INDEC / FACPCE en vivo' : 'Tabla FACPCE local (respaldo)';
         }
 
         const opciones = serie.map(item =>
@@ -1868,7 +1886,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 setTimeout(escribir, vel);
             }
             setTimeout(escribir, 600);
-            if (typeof particlesJS !== "undefined") {
+            if (typeof particlesJS !== 'undefined') {
                 particlesJS("particles-js", {
                     particles: { number: { value: 30 }, color: { value: "#06B6D4" }, size: { value: 3 }, line_linked: { enable: true, color: "#06B6D4", opacity: 0.4 }, move: { enable: true, speed: 1.5 } }
                 });
@@ -1901,7 +1919,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         return esc(texto)
             .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
             .replace(/\n/g, '<br>')
-            .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:var(--azul-claro);font-weight:600;">$1</a>');
+            .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:var(--azul-claro);font-weight:600;">$1</a>');
     }
 
     window.enviarPreguntaRapida = function(texto) {
@@ -1929,6 +1947,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ mensaje: texto, historial: historialChat })
             });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             const respuesta = data.respuesta || 'No pude procesar tu consulta.';
 
@@ -1943,7 +1962,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         } finally {
             inpChat.disabled = false;
             btnEnvChat.disabled = false;
-            inpChat.focus();
+            inpChat?.focus();
             msgCo.scrollTop = msgCo.scrollHeight;
         }
     };
@@ -1952,7 +1971,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     let contadorClics = 0;
     document.querySelectorAll('.foto-perfil-trigger').forEach(foto => {
         foto.addEventListener('click', () => {
-            if (++contadorClics === 35) { contadorClics = 0; window.open('https://www.facebook.com/rizzoluisgabriel', '_blank'); }
+            if (++contadorClics === 35) { contadorClics = 0; window.open('https://www.facebook.com/rizzoluisgabriel', '_blank', 'noopener,noreferrer'); }
         });
     });
 
@@ -1967,7 +1986,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         if (!v) return 0;
         let s = String(v).trim().replace(/[^0-9.,-]/g, '');
         if (!s) return 0;
-        // Formato argentino 1.234,56 -> 1234.56
+        // Formato argentino: 1.234,56 -> 1234.56
         if (s.includes(',') && s.includes('.')) {
             if (s.lastIndexOf(',') > s.lastIndexOf('.')) {
                 s = s.replace(/\./g, '').replace(',', '.');
@@ -1984,10 +2003,15 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
     function parsearFechaExcel(valor) {
         if (!valor) return null;
         if (typeof valor === 'number' && valor > 20000 && valor < 60000) {
-            return new Date(Math.round((valor - 25569) * 86400 * 1000));
+            const utc = new Date(Math.round((valor - 25569) * 86400 * 1000));
+            return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
         }
         const str = String(valor).trim();
-        const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+        const iso = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (iso) {
+            return new Date(parseInt(iso[1], 10), parseInt(iso[2], 10) - 1, parseInt(iso[3], 10));
+        }
+        const m = str.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{2,4})/);
         if (m) {
             const anio = m[3].length === 2 ? 2000 + parseInt(m[3], 10) : parseInt(m[3], 10);
             return new Date(anio, parseInt(m[2], 10) - 1, parseInt(m[1], 10));
@@ -2058,15 +2082,23 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
 
                 const selImp = document.getElementById('sel-col-importe');
                 const selFec = document.getElementById('sel-col-fecha');
-                selImp.innerHTML = '';
-                selFec.innerHTML = '<option value="-1">-- No analizar fechas --</option>';
+                let optsImp = '';
+                let optsFec = '<option value="-1">-- No analizar fechas --</option>';
+                let idxImpAuto = -1;
+                let idxFecAuto = -1;
 
                 forenseEncabezados.forEach((nombre, idx) => {
-                    selImp.innerHTML += `<option value="${idx}">${esc(nombre)}</option>`;
-                    selFec.innerHTML += `<option value="${idx}">${esc(nombre)}</option>`;
-                    if (/total|importe|monto|haber|debe|neto/i.test(nombre)) selImp.value = idx;
-                    if (/fecha|date|emisi/i.test(nombre)) selFec.value = idx;
+                    const optionHtml = `<option value="${idx}">${esc(nombre)}</option>`;
+                    optsImp += optionHtml;
+                    optsFec += optionHtml;
+                    if (/total|importe|monto|haber|debe|neto/i.test(nombre)) idxImpAuto = idx;
+                    if (/fecha|date|emisi/i.test(nombre)) idxFecAuto = idx;
                 });
+
+                selImp.innerHTML = optsImp;
+                selFec.innerHTML = optsFec;
+                if (idxImpAuto !== -1) selImp.value = String(idxImpAuto);
+                if (idxFecAuto !== -1) selFec.value = String(idxFecAuto);
 
                 document.getElementById('forense-selector-cols').style.display = 'block';
                 analizarColumnasSeleccionadas();
@@ -2242,9 +2274,9 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const wb = XLSX.utils.book_new();
         const resumenRows = [
             ["PAPEL DE TRABAJO — REVISIÓN ANALÍTICA Y CONTROL DE MAYORES"],
-            ["Elaborado por:", "Luis Gabriel Rizzo — Contador Público"],
-            ["Fecha de Análisis:", inf.fechaAnalisis],
-            ["Fuente Analizada:", inf.fuente],
+            ["Elaborado por", "Luis Gabriel Rizzo — Contador Público"],
+            ["Fecha de Análisis", inf.fechaAnalisis],
+            ["Fuente Analizada", inf.fuente],
             [],
             ["INDICADOR", "RESULTADO", "OBSERVACIÓN"],
             ["Índice de Riesgo", `${inf.score} / 100`, inf.scoreLabel],
@@ -2300,7 +2332,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 }
 
                 const headers = filas[headerRowIdx].map((h, i) => String(h || `Columna ${i + 1}`).trim());
-                datosConcilRaw[tipo] = { headers, rows: filas.slice(headerRowIdx + 1) };
+                datosConcilRaw[tipo] = { headerRowIdx, headers, rows: filas.slice(headerRowIdx + 1) };
 
                 const opts = headers.map((h, i) => `<option value="${i}">${esc(h)}</option>`).join('');
                 const selDet = document.getElementById(`${tipo}-col-det`);
@@ -2361,17 +2393,13 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
                 const vDeb = Math.abs(parsearNumeroContable(fila[idxDeb]));
                 const vCred = Math.abs(parsearNumeroContable(fila[idxCred]));
                 // En banco: Débito resta (-), Crédito suma (+). En Mayor: Debe suma (+), Haber resta (-)
-                if (tipo === 'banco') {
-                    monto = vCred > 0 ? vCred : (vDeb > 0 ? -vDeb : 0);
-                } else {
-                    monto = vDeb > 0 ? vDeb : (vCred > 0 ? -vCred : 0);
-                }
+                monto = tipo === 'banco' ? (vCred - vDeb) : (vDeb - vCred);
             }
 
             monto = Math.round(monto * 100) / 100;
             if (Math.abs(monto) > 0) {
                 movs.push({
-                    fila: i + 2,
+                    fila: (dataset.headerRowIdx ?? 0) + i + 2,
                     detalle: (detalle || `Movimiento #${i + 1}`).slice(0, 55),
                     importe: monto
                 });
@@ -2445,6 +2473,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             });
         });
 
+        netoBanco = Math.round(netoBanco * 100) / 100;
         if (Math.abs(netoBanco) >= 0.01) {
             asientoAjuste.push({
                 cuenta: "Banco Cuenta Corriente",
@@ -2512,7 +2541,7 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloBanco), "Solo_en_Banco");
         XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.soloMayor), "Solo_en_Contabilidad");
-        if (ultimaConciliacion.asientoAjuste?.length) {
+        if (ultimaConciliacion.asientoAjuste.length) {
             XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ultimaConciliacion.asientoAjuste), "Asiento_Ajuste");
         }
         XLSX.writeFile(wb, `Conciliacion_Bancaria_${new Date().toISOString().slice(0, 10)}.xlsx`);
