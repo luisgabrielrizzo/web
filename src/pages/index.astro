@@ -607,6 +607,67 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
             }
         }
     </style>
+    <style is:global>
+    #hubx-nav-legajo {
+        box-sizing: border-box;
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: #cbd5e1;
+        padding: 11px 14px;
+        border-radius: 10px;
+        text-align: left;
+        font-size: 0.92rem;
+        font-family: var(--fuente-titulos, 'Inter', sans-serif);
+        font-weight: 500;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s ease;
+    }
+    #hubx-nav-legajo i {
+        width: 18px;
+        text-align: center;
+        font-size: 1rem;
+    }
+    #hubx-nav-legajo:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+    }
+    #hubx-nav-legajo.active {
+        background: linear-gradient(135deg, var(--azul-claro, #0891B2), var(--celeste-acento, #06B6D4));
+        color: #ffffff;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+    #tab-legajo {
+        display: none;
+    }
+    #tab-legajo.active {
+        display: block;
+    }
+    #tab-legajo .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+    #tab-legajo .page-header h2 {
+        color: var(--azul-corporativo, #0F172A);
+        font-size: 1.75rem;
+        margin: 0;
+        border: none;
+        padding: 0;
+    }
+    #tab-legajo .page-subtitle {
+        color: var(--texto-suave, #64748B);
+        margin: 4px 0 0;
+        font-size: 0.95rem;
+    }
+</style>
 </head>
 <body>
 
