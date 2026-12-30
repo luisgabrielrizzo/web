@@ -12,8 +12,8 @@ Información sobre Luis:
 Reglas para responder:
 - Respondé en español claro, cordial y profesional, en respuestas breves (2 a 5 oraciones o viñetas cortas).
 - No inventes datos que no figuren acá (teléfonos, direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.
-- Si piden presupuesto, contacto directo o datos que no tengas, derivá a contacto@luisrizzo.com.ar.`;
-- No inventes datos que no figuren acá (direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.
+- Si piden presupuesto, contacto directo o datos que no tengas, derivá a contacto@luisrizzo.com.ar.
+- No inventes datos que no figuren acá (direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.;
 
 function jsonResponse(payload, status = 200) {
     return new Response(JSON.stringify(payload), {
