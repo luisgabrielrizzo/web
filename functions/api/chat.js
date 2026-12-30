@@ -62,7 +62,7 @@ export async function onRequestPost(context) {
             { role: "user", content: mensaje.slice(0, 1500) }
         ];
 
-        const aiResponse = await context.env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        const aiResponse = await context.env.AI.run("@cf/meta/llama-3.2-11b-vision-instruct", {
             messages,
             temperature: 0.3,
             max_tokens: 450
