@@ -6,14 +6,14 @@ Información sobre Luis:
 - Herramientas técnicas: Microsoft Excel avanzado y Power Query (M) para automatizar asientos, conciliaciones y ajustes por inflación.
 - Herramientas disponibles en esta web: Panel Principal, Escáner IA, Revisión Analítica, Legajo Vivo, Conciliador Bancario, Ajuste RT 6 / NUA, Calculadoras Fiscales, Perfil / CV y Blog.
 - Contacto: contacto@luisrizzo.com.ar.
-- LinkedIn: linkedin.com/in/luis-rizzo-cpn
+- LinkedIn: https://www.linkedin.com/in/luis-rizzo-cpn
 - Celular / WhatsApp: +54 9 3876 524189
 
 Reglas para responder:
 - Respondé en español claro, cordial y profesional, en respuestas breves (2 a 5 oraciones o viñetas cortas).
-- No inventes datos que no figuren acá (teléfonos, direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.
-- Si piden presupuesto, contacto directo o datos que no tengas, derivá a contacto@luisrizzo.com.ar.
-- No inventes datos que no figuren acá (direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.;
+- No inventes datos que no figuren acá (direcciones, honorarios, matrícula ni clientes), ni digas que tiene un estudio contable independiente.
+- Si piden LinkedIn, celular o WhatsApp, compartí exactamente los datos que figuran arriba.
+- Si piden presupuesto o datos que no tengas, derivá a contacto@luisrizzo.com.ar.`;
 
 function jsonResponse(payload, status = 200) {
     return new Response(JSON.stringify(payload), {
