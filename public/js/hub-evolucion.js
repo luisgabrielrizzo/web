@@ -417,11 +417,6 @@
       .hubx-toast-err { border-left-color: #ef4444; }
       .hubx-toast.out { opacity: 0; transform: translateX(20px); }
 
-      .hubx-print-head { display: none; }
-      body.auditor-mode .hubx-card, body.auditor-mode .hubx-modal, body.auditor-mode .hubx-table td, body.auditor-mode .hubx-table th,
-      body.auditor-mode .hubx-field input, body.auditor-mode .hubx-field select, body.auditor-mode .hubx-field textarea {
-        background: #000 !important; color: #22c55e !important; border-color: rgba(34,197,94,0.45) !important;
-        font-family: 'Courier New', monospace !important;
       }
       @media (max-width: 780px) {
         .hubx-grid-2 { grid-template-columns: 1fr; }

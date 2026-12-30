@@ -557,17 +557,6 @@ const publicaciones = posts.sort((a, b) => new Date(b.frontmatter.date).valueOf(
         body.dark-mode .chat-opcion { background: #0F172A; color: #38BDF8; border-color: #334155; }
         body.dark-mode .skeleton-card { background: #1E293B; }
 
-        /* MODO AUDITOR */
-        body.auditor-mode { background-color: #000 !important; font-family: 'Courier New', monospace !important; color: #22c55e !important; }
-        body.auditor-mode div, body.auditor-mode aside, body.auditor-mode header, body.auditor-mode section, body.auditor-mode article {
-            border: 1px dashed rgba(34, 197, 94, 0.4) !important; background-color: transparent !important; box-shadow: none !important;
-        }
-        body.auditor-mode h1, body.auditor-mode h2, body.auditor-mode h3, body.auditor-mode p, body.auditor-mode span, body.auditor-mode a, body.auditor-mode strong, body.auditor-mode small, body.auditor-mode button {
-            font-family: 'Courier New', monospace !important; color: #22c55e !important;
-        }
-        #sello-auditoria { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); font-size: 2.2rem; color: #ef4444 !important; border: 6px double #ef4444 !important; padding: 20px; font-weight: 800; text-transform: uppercase; z-index: 9999; pointer-events: none; text-align: center; background: rgba(0,0,0,0.9) !important; }
-        body.auditor-mode #sello-auditoria { display: block; }
-
         /* RESPONSIVE DRAWER MÓVIL */
         @media (max-width: 900px) {
             .sidebar {
@@ -1954,12 +1943,11 @@ div.mensaje.bot ol {
 
     inicializarIndicesFACPCE();
 
-    // 8. MODO OSCURO Y MODO AUDITOR
+    // 8. MODO OSCURO
     const btnD = document.getElementById('btn-dark-mode');
     if (localStorage.getItem('tema-oscuro') === 'activado') document.body.classList.add('dark-mode');
     if (btnD) {
         btnD.addEventListener('click', () => {
-            document.body.classList.remove('auditor-mode');
             document.body.classList.toggle('dark-mode');
             localStorage.setItem('tema-oscuro', document.body.classList.contains('dark-mode') ? 'activado' : 'desactivado');
         });
